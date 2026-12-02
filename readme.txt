@@ -1,0 +1,157 @@
+=== Lumena Slider – Slider & Carousel Block ===
+Tags: slider, carousel, slideshow, blocks, gutenberg
+Requires at least: 6.5
+Tested up to: 7.1
+Requires PHP: 7.4
+Stable tag: 2.0.1
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+A Gutenberg slider and carousel block where every slide is a free-form "page" that can contain any other block.
+
+== Description ==
+
+Lumena Slider adds two blocks:
+
+* **Slider** (`lumena/slider`) – the container. Handles transitions, navigation and autoplay.
+* **Slide** (`lumena/slide`) – a single slide. It accepts any block (headings, images, columns, buttons, groups, embeds...), so every slide works like a small page.
+
+= Slider options =
+
+The block settings are organized in Mode, Layout, Transitions (with a live preview of the selected effect, duration, easing and content entrance, plus autoplay and loop), Arrows and Dots.
+
+
+* Width: default (content width), wide, full width or custom maximum width (px, %, vw, rem), centered
+* Mode: slider (one slide at a time) or carousel (several slides at once)
+* Carousel: slides per view for desktop, tablet (≤ 1024px) and mobile (≤ 600px), slides to scroll, gap
+* Transition effect: slide, fade, zoom in, zoom out, vertical slide, cover, reveal, wipe, flip (3D). Direction-aware when going back; carousel mode always slides
+* Easing: ease, linear, ease in-out, smooth, slight bounce
+* Content entrance: the blocks of the active slide appear one after the other (fade up, fade, zoom), with adjustable duration and delay; a single wrapper Group/Columns is looked through so its blocks are staggered
+* Arrows: show/hide, size, horizontal position (left, center, right, apart), vertical position (top, center, bottom), outside the slides, opacity, colors (normal, hover, dark slides)
+* Dots: show/hide, style (dots or pills), size, horizontal position (left, center, right), vertical position (top, bottom), opacity, colors (normal, active, dark slides)
+* Arrows and dots placed in the same position are grouped automatically (prev, dots, next)
+* Transition duration
+* Height mode:
+  * Auto: all slides match the tallest one, with a minimum height for desktop, tablet (≤ 1024px) and mobile (≤ 600px)
+  * Aspect ratio: 16:9, 21:9, 3:2, 4:3, 1:1, 4:5, 9:16 or custom, with optional tablet and mobile ratios; slides grow when the content does not fit
+  * Screen height: full-screen slides (uses svh on mobile), with an optional offset per device (desktop, tablet, mobile) such as a sticky header height
+* Loop
+* Autoplay with interval, pause on hover and a play/pause button
+
+= Slide options =
+
+The slide Settings tab holds Content (width, vertical alignment) and Link. Background image (focal point, size, repeat, image area), Overlay, Effects and Dark background are in the Styles tab, inside the core Background panel next to the background color, and can be shown, hidden and reset from its menu.
+
+
+* Background color, gradient and text color
+* Background image with focal point
+* Background size and repeat per device (cover, contain, original, custom width)
+* Image area per device: whole slide or one side (right, left, bottom, top) with adjustable size, fading towards the content
+* Scroll effects per device: fixed background or parallax with adjustable intensity
+* Slow zoom in/out on the active slide ("Ken Burns") per device, with adjustable duration
+* Background image and focal point per device (desktop, tablet ≤ 1024px, mobile ≤ 600px); empty values inherit from the larger screen
+* Overlay with color or gradient, and opacity; with a background image it covers only the image (following its area, fade, parallax and zoom), otherwise the slide background, always below the content
+* Vertical content alignment (top, center, bottom)
+* Padding
+* Full-slide link with "open in new tab" and an accessible label; buttons and links inside the slide keep working
+* Dark background: switches the slider controls to their "on dark slides" colors while the slide is active
+* Content width: full, theme content width, theme wide width or custom; the content is centered while the background stays full width
+
+= Editor workflow =
+
+Per-device settings (minimum height, aspect ratio, screen height offset, slides per view, background image, focal point, size and image area) show a single field with the value of the device currently previewed in the editor. The device button next to the label switches the editor preview (Desktop, Tablet, Mobile). A dot marks values changed from the default, a dot on the device button means other devices have their own value, and the reset button restores the default; for tablet and mobile this means "inherit from the larger screen", so no CSS is generated.
+
+The slider controls (arrows and dots) are previewed in the editor with the selected options and colors, including the dark slide colors, and can be clicked to change slide. Only the active slide is shown in the editor, in carousel mode too: the carousel layout is applied on the frontend. Slide links are shown as a badge in the editor so the content stays editable. Use the floating toolbar below the slider (previous/next, one button per slide, add slide) or select any block inside a slide to switch slides. The block toolbar offers add, duplicate, move left/right and delete actions for the current slide.
+
+= Frontend =
+
+* Swipe (touch and mouse), keyboard arrows
+* WAI-ARIA carousel semantics, inactive slides are `inert`
+* Autoplay, parallax and zoom are disabled and transitions become a cross-fade when the user prefers reduced motion
+* No dependencies, no build step
+
+= JavaScript API =
+
+Each initialized slider element exposes `element.lumenaSlider` with `goTo(index)`, `next()`, `prev()`, `play()` and `pause()`, and dispatches a `lumena-slider:change` event with `event.detail.index`.
+
+== Changelog ==
+
+= 2.0.1 =
+* Fixed: with autoplay on, the play/pause button no longer overlaps arrows or dots placed in the bottom-right corner; it joins them in the same group.
+
+= 2.0.0 =
+* Changed: the plugin is now called Lumena Slider. The blocks are `lumena/slider` and `lumena/slide`, the text domain is `lumena-slider` and CSS classes and custom properties use the `lumena-` prefix (for example `.lumena-slider`, `--lumena-arrow-color`). The JavaScript API is `element.lumenaSlider`.
+
+= 1.19.0 =
+* Changed: the slide background image, overlay, effects and dark background moved to the Styles tab, inside the core Background panel.
+
+= 1.18.0 =
+* Changed: with a background image the overlay is placed inside the image layer, so it covers only the image area and never the content area. Slides saved with earlier versions stay valid and are updated when the post is next saved.
+
+= 1.17.0 =
+* New: background repeat, scroll effect and zoom per device.
+* Changed: modern floating toolbar below the slider in the editor, replacing the gray bars.
+
+= 1.16.0 =
+* Changed: slide settings reorganized in Content, Background, Overlay, Effects and Link; vertical alignment is also in the sidebar; overlay type and effects use segmented controls; "Dark slide" is now "Dark background" in the Background panel.
+
+= 1.15.0 =
+* Changed: block settings reorganized in Mode (slider/carousel icons), Layout, Transitions, Arrows and Dots.
+* New: live transition preview in the block settings.
+* New: arrows and dots size, position, opacity and outside placement; automatic grouping when they share a position. Sliders created with earlier versions keep their layout.
+
+= 1.14.0 =
+* New: editor preview of the slider controls with the selected options and colors.
+* Changed: controls colors are inside the Controls panel.
+* Removed: the slide "Label (editor only)" setting; the editor navigation shows slide numbers.
+
+= 1.13.0 =
+* New: slide "Content width" setting (full, theme content, theme wide, custom).
+
+= 1.12.0 =
+* New: "Dark slide" option and controls colors on dark slides.
+
+= 1.11.0 =
+* New: controls position (sides or grouped at the bottom center), pill-shaped dots and controls colors.
+* New: content entrance animation.
+* New: background image area per device (whole slide, right, left, bottom, top) with fade.
+
+= 1.10.0 =
+* Changed: the slide background size is a responsive field (desktop, tablet, mobile), with its own custom width per device.
+
+= 1.9.0 =
+* Changed: the slide background image and focal point use the responsive fields (desktop, tablet, mobile); the separate "Mobile background" panel is gone. Existing mobile images and focal points are kept.
+* New: tablet background image and focal point.
+
+= 1.8.0 =
+* New: zoom in, zoom out, vertical slide, cover, reveal, wipe and flip transitions.
+* New: easing setting.
+
+= 1.7.0 =
+* Changed: per-device settings use a single field bound to the editor device preview, with a device switcher, a "modified" indicator and a reset button.
+* New: tablet aspect ratio.
+
+= 1.6.0 =
+* New: per-device "Subtract from screen height" values for the screen height mode; empty values inherit from the larger breakpoint.
+
+= 1.5.0 =
+* New: Height panel with height mode (auto, aspect ratio, screen height) and per-device minimum heights.
+
+= 1.4.0 =
+* New: Width setting in the Layout panel (default, wide, full width, custom). Wide and full use the native block alignment and stay in sync with the toolbar.
+
+= 1.3.0 =
+* Removed: background image filters (opacity, blur, grayscale, brightness, contrast). Slides saved with 1.2.0 stay valid and lose the filters when the post is next saved.
+
+= 1.2.0 =
+* New: fine-grained background image controls (size, repeat, fixed/parallax, zoom, image filters, mobile image and focal point).
+* New: gradient overlay.
+* The background image is now rendered in a dedicated layer. Slides saved with earlier versions are migrated automatically when the post is next saved.
+
+= 1.1.0 =
+* New: carousel mode with responsive slides per view, slides to scroll and gap.
+* New: full-slide link.
+* Existing slider-mode blocks are saved with identical markup, so no block recovery is needed.
+
+= 1.0.0 =
+* Initial release.
