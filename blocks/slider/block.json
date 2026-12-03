@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "lumena/slider",
-	"version": "2.0.1",
+	"version": "2.1.0",
 	"title": "Lumena Slider",
 	"category": "design",
 	"icon": "slides",
@@ -72,6 +72,14 @@
 			"type": "boolean",
 			"default": true
 		},
+		"wheel": {
+			"type": "boolean",
+			"default": false
+		},
+		"lazyImages": {
+			"type": "boolean",
+			"default": true
+		},
 		"showArrows": {
 			"type": "boolean",
 			"default": true
@@ -80,14 +88,6 @@
 			"type": "boolean",
 			"default": true
 		},
-		"controlsLayout": {
-			"type": "string",
-			"default": "sides",
-			"enum": [
-				"sides",
-				"bottom"
-			]
-		},
 		"dotStyle": {
 			"type": "string",
 			"default": "dots",
@@ -95,10 +95,6 @@
 				"dots",
 				"pills"
 			]
-		},
-		"navCustom": {
-			"type": "boolean",
-			"default": false
 		},
 		"arrowsH": {
 			"type": "string",
@@ -120,8 +116,7 @@
 			]
 		},
 		"arrowsOutside": {
-			"type": "boolean",
-			"default": false
+			"type": "boolean"
 		},
 		"arrowsSize": {
 			"type": "number",
@@ -227,6 +222,7 @@
 			"default": "auto",
 			"enum": [
 				"auto",
+				"slide",
 				"ratio",
 				"screen"
 			]

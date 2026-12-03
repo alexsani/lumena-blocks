@@ -39,16 +39,17 @@
 	/**
 	 * Height settings as a class suffix and custom properties. Everything is
 	 * left undefined in the default "auto" mode without per-device values, so
-	 * the saved markup of existing blocks stays identical.
+	 * the saved markup of existing blocks stays identical. The minimum height
+	 * applies to both auto modes ("tallest slide" and "each slide").
 	 */
 	function heightProps( a ) {
 		var mode = a.heightMode || 'auto';
-		var isAuto = mode === 'auto';
+		var isAuto = mode === 'auto' || mode === 'slide';
 		var ratio = mode === 'ratio' ? ratioValue( a.aspectRatio, a.aspectRatioCustom ) || '16/9' : '';
 		var tabletRatio = mode === 'ratio' ? ratioValue( a.tabletAspectRatio, '' ) : '';
 		var mobileRatio = mode === 'ratio' ? ratioValue( a.mobileAspectRatio, '' ) : '';
 		return {
-			className: isAuto ? '' : ' is-height-' + mode,
+			className: mode === 'auto' ? '' : ' is-height-' + mode,
 			style: {
 				'--lumena-min-height-tablet': isAuto && a.tabletMinHeight ? a.tabletMinHeight : undefined,
 				'--lumena-min-height-mobile': isAuto && a.mobileMinHeight ? a.mobileMinHeight : undefined,
@@ -66,24 +67,17 @@
 	 * Navigation (arrows + dots) placement. Same logic as view.js.
 	 * ---------------------------------------------------------------------- */
 
-	/** Effective navigation settings (1.x blocks are mapped to the new model). */
+	/**
+	 * Navigation settings. Arrows outside the slides: when not set, carousels
+	 * have them outside and sliders inside.
+	 */
 	function navSettings( a ) {
-		if ( a.navCustom ) {
-			return {
-				aH: a.arrowsH || 'apart',
-				aV: a.arrowsV || 'center',
-				aOut: !! a.arrowsOutside,
-				dH: a.dotsH || 'center',
-				dV: a.dotsV || 'bottom',
-			};
-		}
-		var bottom = a.controlsLayout === 'bottom';
 		return {
-			aH: bottom ? 'center' : 'apart',
-			aV: bottom ? 'bottom' : 'center',
-			aOut: ! bottom && a.mode === 'carousel',
-			dH: 'center',
-			dV: 'bottom',
+			aH: a.arrowsH || 'apart',
+			aV: a.arrowsV || 'center',
+			aOut: a.arrowsOutside === undefined ? a.mode === 'carousel' : !! a.arrowsOutside,
+			dH: a.dotsH || 'center',
+			dV: a.dotsV || 'bottom',
 		};
 	}
 
@@ -496,7 +490,6 @@
 				'lumena-slider is-editor' +
 				( customWidth ? ' has-custom-width' : '' ) +
 				height.className +
-				( attributes.controlsLayout === 'bottom' ? ' has-controls-bottom' : '' ) +
 				( attributes.dotStyle === 'pills' ? ' has-dots-pills' : '' ) +
 				( activeIsDark ? ' is-dark' : '' ) +
 				( hasGutters ? ' has-nav-gutters' : '' ),
@@ -765,12 +758,14 @@
 				label: __( 'Height mode', 'lumena-slider' ),
 				help: {
 					auto: __( 'All slides match the tallest one, with a minimum height per device.', 'lumena-slider' ),
+					slide: __( 'The slider takes the height of the slide in view and resizes smoothly when the slide changes. The content below the slider moves.', 'lumena-slider' ),
 					ratio: __( 'Height follows the width with a fixed proportion. Slides grow if the content does not fit.', 'lumena-slider' ),
 					screen: __( 'Each slide fills the screen height (full-screen hero).', 'lumena-slider' ),
 				}[ heightMode ],
 				value: heightMode,
 				options: [
 					{ label: __( 'Auto (tallest slide)', 'lumena-slider' ), value: 'auto' },
+					{ label: __( 'Auto (each slide)', 'lumena-slider' ), value: 'slide' },
 					{ label: __( 'Aspect ratio', 'lumena-slider' ), value: 'ratio' },
 					{ label: __( 'Screen height', 'lumena-slider' ), value: 'screen' },
 				],
@@ -781,7 +776,7 @@
 				__next40pxDefaultSize: true,
 			} ),
 			el( 'div', { style: { height: '16px' } } ),
-			heightMode === 'auto' &&
+			( heightMode === 'auto' || heightMode === 'slide' ) &&
 				responsive( {
 					label: __( 'Minimum height', 'lumena-slider' ),
 					keys: { desktop: 'minHeight', tablet: 'tabletMinHeight', mobile: 'mobileMinHeight' },
@@ -1015,7 +1010,17 @@
 			c.PanelBody,
 			{ title: __( 'Layout', 'lumena-slider' ), initialOpen: true },
 			widthControls,
-			heightControls
+			heightControls,
+			el( 'div', { style: { height: '16px' } } ),
+			el( c.ToggleControl, {
+				label: __( 'Load images when needed', 'lumena-slider' ),
+				help: __( 'The images of the other slides load shortly before they are shown, not all with the page. Best with many slides.', 'lumena-slider' ),
+				checked: attributes.lazyImages !== false,
+				onChange: function ( v ) {
+					setAttributes( { lazyImages: v } );
+				},
+				__nextHasNoMarginBottom: true,
+			} )
 		);
 
 		/* Transitions ---------------------------------------------------------- */
@@ -1125,10 +1130,23 @@
 			sectionTitle( __( 'Autoplay & loop', 'lumena-slider' ) ),
 			el( c.ToggleControl, {
 				label: __( 'Loop', 'lumena-slider' ),
-				help: __( 'After the last slide, go back to the first one.', 'lumena-slider' ),
+				help:
+					isCarousel || attributes.effect === 'slide'
+						? __( 'After the last slide comes the first one, moving on in the same direction.', 'lumena-slider' )
+						: __( 'After the last slide, go back to the first one.', 'lumena-slider' ),
 				checked: attributes.loop,
 				onChange: function ( v ) {
 					setAttributes( { loop: v } );
+				},
+				__nextHasNoMarginBottom: true,
+			} ),
+			gap( 12 ),
+			el( c.ToggleControl, {
+				label: __( 'Mouse wheel', 'lumena-slider' ),
+				help: __( 'The mouse wheel or the touchpad changes slide while the pointer is over the slider. At the first and last slide (without loop) the page scrolls.', 'lumena-slider' ),
+				checked: !! attributes.wheel,
+				onChange: function ( v ) {
+					setAttributes( { wheel: v } );
 				},
 				__nextHasNoMarginBottom: true,
 			} ),
@@ -1168,23 +1186,8 @@
 
 		/* Arrows & dots -------------------------------------------------------- */
 
-		// Changing any position switches the block to explicit navigation
-		// settings, starting from what is currently shown.
 		function setNav( update ) {
-			setAttributes(
-				Object.assign(
-					{
-						navCustom: true,
-						controlsLayout: 'sides',
-						arrowsH: navCfg.aH,
-						arrowsV: navCfg.aV,
-						arrowsOutside: navCfg.aOut,
-						dotsH: navCfg.dH,
-						dotsV: navCfg.dV,
-					},
-					update
-				)
-			);
+			setAttributes( update );
 		}
 
 		function colorSettings( items, suffix ) {
@@ -1436,7 +1439,6 @@
 				( isCarousel ? 'lumena-slider is-mode-carousel is-effect-slide' : 'lumena-slider is-effect-' + a.effect ) +
 				( customWidth ? ' has-custom-width' : '' ) +
 				height.className +
-				( a.controlsLayout === 'bottom' ? ' has-controls-bottom' : '' ) +
 				( a.dotStyle === 'pills' ? ' has-dots-pills' : '' ) +
 				( a.contentAnimation && a.contentAnimation !== 'none' ? ' has-content-anim has-content-anim-' + a.contentAnimation : '' ),
 			style: {
@@ -1478,9 +1480,9 @@
 					a.contentAnimation && a.contentAnimation !== 'none' && a.contentAnimStagger !== 100 ? a.contentAnimStagger + 'ms' : undefined,
 			},
 			'data-mode': isCarousel ? 'carousel' : undefined,
-			'data-nav': a.navCustom
-				? [ a.arrowsH || 'apart', a.arrowsV || 'center', a.arrowsOutside ? 1 : 0, a.dotsH || 'center', a.dotsV || 'bottom' ].join( ',' )
-				: undefined,
+			'data-nav': ( function ( n ) {
+				return [ n.aH, n.aV, n.aOut ? 1 : 0, n.dH, n.dV ].join( ',' );
+			} )( navSettings( a ) ),
 			'data-scroll': isCarousel ? a.slidesToScroll : undefined,
 			'data-effect': isCarousel ? 'slide' : a.effect,
 			'data-speed': a.speed,
@@ -1488,6 +1490,7 @@
 			'data-interval': a.interval,
 			'data-pause-on-hover': a.pauseOnHover ? 'true' : 'false',
 			'data-loop': a.loop ? 'true' : 'false',
+			'data-wheel': a.wheel ? 'true' : undefined,
 			'data-arrows': a.showArrows ? 'true' : 'false',
 			'data-dots': a.showDots ? 'true' : 'false',
 		} );

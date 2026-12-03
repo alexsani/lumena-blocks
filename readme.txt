@@ -3,7 +3,7 @@ Tags: slider, carousel, slideshow, blocks, gutenberg
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.0.1
+Stable tag: 2.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,10 +32,13 @@ The block settings are organized in Mode, Layout, Transitions (with a live previ
 * Arrows and dots placed in the same position are grouped automatically (prev, dots, next)
 * Transition duration
 * Height mode:
-  * Auto: all slides match the tallest one, with a minimum height for desktop, tablet (≤ 1024px) and mobile (≤ 600px)
+  * Auto (tallest slide): all slides match the tallest one, with a minimum height for desktop, tablet (≤ 1024px) and mobile (≤ 600px)
+  * Auto (each slide): the slider takes the height of the slide in view and resizes smoothly when the slide changes, with the same minimum height
   * Aspect ratio: 16:9, 21:9, 3:2, 4:3, 1:1, 4:5, 9:16 or custom, with optional tablet and mobile ratios; slides grow when the content does not fit
   * Screen height: full-screen slides (uses svh on mobile), with an optional offset per device (desktop, tablet, mobile) such as a sticky header height
-* Loop
+* Loop: with the slide effect and in carousel mode the slides run on continuously, in the same direction (the first slides follow the last ones)
+* Mouse wheel (optional): the wheel or the touchpad changes slide, one slide per gesture; at the first and last slide without loop the page scrolls
+* Images loaded when needed (on by default): the first slide loads with the page, the images of the other slides (background images and images in the content) load shortly before they are shown
 * Autoplay with interval, pause on hover and a play/pause button
 
 = Slide options =
@@ -65,9 +68,10 @@ The slider controls (arrows and dots) are previewed in the editor with the selec
 
 = Frontend =
 
-* Swipe (touch and mouse), keyboard arrows
+* Swipe (touch and mouse), keyboard arrows, optional mouse wheel
 * WAI-ARIA carousel semantics, inactive slides are `inert`
 * Autoplay, parallax and zoom are disabled and transitions become a cross-fade when the user prefers reduced motion
+* The loop uses copies of the first and last slides; the copies are hidden from screen readers and cannot be focused
 * No dependencies, no build step
 
 = JavaScript API =
@@ -75,6 +79,13 @@ The slider controls (arrows and dots) are previewed in the editor with the selec
 Each initialized slider element exposes `element.lumenaSlider` with `goTo(index)`, `next()`, `prev()`, `play()` and `pause()`, and dispatches a `lumena-slider:change` event with `event.detail.index`.
 
 == Changelog ==
+
+= 2.1.0 =
+* New: images loaded when needed. The first slide loads with the page; the background images and the images in the content of the other slides load shortly before they are shown (the slides in view, the previous one and the next ones). On by default, "Load images when needed" in the Layout panel. The saved content does not change.
+* New: "Auto (each slide)" height mode. The slider takes the height of the slide in view and resizes smoothly when the slide changes.
+* New: "Mouse wheel" option. The mouse wheel or the touchpad changes slide, one slide per gesture; at the first and last slide (without loop) the page scrolls.
+* Changed: with the slide effect and in carousel mode the loop is continuous. After the last slide comes the first one moving on in the same direction, instead of going back across all the slides.
+* Removed: support for content saved with versions 1.x: slides saved before 1.18 and sliders with the former navigation settings ("Controls layout") are no longer converted. The unused slide "label" attribute is gone too.
 
 = 2.0.1 =
 * Fixed: with autoplay on, the play/pause button no longer overlaps arrows or dots placed in the bottom-right corner; it joins them in the same group.

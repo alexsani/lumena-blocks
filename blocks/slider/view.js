@@ -5,9 +5,43 @@
 		window.matchMedia && window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
 
 	var SWIPE_THRESHOLD = 50;
+	var WHEEL_THRESHOLD = 30;
 
 	function bool( v ) {
 		return v === 'true';
+	}
+
+	/** Index in 0..n-1, also for negative values. */
+	function wrap( i, n ) {
+		return ( ( i % n ) + n ) % n;
+	}
+
+	/**
+	 * Images of a slide that is not shown yet are deferred on the server (see
+	 * lumena_slider_defer_images()): the background image values wait in
+	 * data-lumena-bg-style and the image sources in data-lumena-src and
+	 * data-lumena-srcset. This puts them back, so the browser loads them.
+	 */
+	function loadImages( slide ) {
+		if ( ! slide.hasAttribute( 'data-lumena-lazy' ) ) {
+			return;
+		}
+		slide.removeAttribute( 'data-lumena-lazy' );
+		slide.querySelectorAll( '[data-lumena-bg-style]' ).forEach( function ( layer ) {
+			layer.style.cssText += ';' + layer.getAttribute( 'data-lumena-bg-style' );
+			layer.removeAttribute( 'data-lumena-bg-style' );
+		} );
+		slide.querySelectorAll( 'img[data-lumena-src], img[data-lumena-srcset]' ).forEach( function ( img ) {
+			// srcset first, so the browser does not fetch src before it knows the candidates.
+			if ( img.hasAttribute( 'data-lumena-srcset' ) ) {
+				img.setAttribute( 'srcset', img.getAttribute( 'data-lumena-srcset' ) );
+				img.removeAttribute( 'data-lumena-srcset' );
+			}
+			if ( img.hasAttribute( 'data-lumena-src' ) ) {
+				img.setAttribute( 'src', img.getAttribute( 'data-lumena-src' ) );
+				img.removeAttribute( 'data-lumena-src' );
+			}
+		} );
 	}
 
 	function createButton( cls, label, html ) {
@@ -72,20 +106,13 @@
 		return list;
 	}
 
-	/** Navigation settings from data-nav, or derived from the 1.x classes. */
+	/** Navigation settings from data-nav: arrows H, V, outside (1/0), dots H, V. */
 	function readNav( root, isCarousel ) {
 		var parts = ( root.dataset.nav || '' ).split( ',' );
 		if ( parts.length === 5 ) {
 			return { aH: parts[ 0 ], aV: parts[ 1 ], aOut: parts[ 2 ] === '1', dH: parts[ 3 ], dV: parts[ 4 ] };
 		}
-		var bottom = root.classList.contains( 'has-controls-bottom' );
-		return {
-			aH: bottom ? 'center' : 'apart',
-			aV: bottom ? 'bottom' : 'center',
-			aOut: ! bottom && isCarousel,
-			dH: 'center',
-			dV: 'bottom',
-		};
+		return { aH: 'apart', aV: 'center', aOut: isCarousel, dH: 'center', dV: 'bottom' };
 	}
 
 	function initSlider( root ) {
@@ -118,6 +145,7 @@
 			loop: bool( root.dataset.loop ),
 			arrows: bool( root.dataset.arrows ),
 			dots: bool( root.dataset.dots ),
+			wheel: bool( root.dataset.wheel ),
 		};
 
 		// Stacked effects (all but "slide") animate each slide in place: the
@@ -126,7 +154,25 @@
 		var speed = Math.max( 0, parseInt( root.dataset.speed, 10 ) || 500 );
 		var leavingTimer = null;
 
-		var index = 0; // Index of the first visible slide.
+		// "Auto (each slide)" height: the viewport follows the visible slides.
+		var autoHeight = root.classList.contains( 'is-height-slide' );
+
+		/*
+		 * Seamless loop with the slide effect: copies of the last slides are
+		 * placed before the first one and copies of the first slides after the
+		 * last one. Going past an end moves onto the copies, then jumps without
+		 * animation to the matching real slide, so the track always moves in
+		 * the same direction.
+		 */
+		var loopClones = opts.loop && opts.effect === 'slide' && count > 1;
+		var cloneCount = 0; // Copies on each side.
+		var clonesOf = slides.map( function () {
+			return [];
+		} );
+		var domSlides = slides.slice(); // Copies and real slides, in track order.
+		var jumpTimer = null;
+
+		var index = 0; // Index of the first visible slide (outside 0..count-1 only while moving onto the copies).
 		var perView = 1;
 		var maxIndex = count - 1;
 		var timer = null;
@@ -208,11 +254,133 @@
 
 		function computePages() {
 			var starts = [];
-			for ( var i = 0; i < maxIndex; i += opts.scroll ) {
+			var i;
+			if ( cloneCount ) {
+				// Looping: every slide can start a page.
+				for ( i = 0; i < count; i += opts.scroll ) {
+					starts.push( i );
+				}
+				return starts;
+			}
+			for ( i = 0; i < maxIndex; i += opts.scroll ) {
 				starts.push( i );
 			}
 			starts.push( maxIndex );
 			return starts;
+		}
+
+		function realIndex() {
+			return cloneCount ? wrap( index, count ) : index;
+		}
+
+		function makeClone( i ) {
+			var copy = slides[ i ].cloneNode( true );
+			copy.classList.add( 'is-clone' );
+			copy.classList.remove( 'is-active', 'is-leaving' );
+			copy.setAttribute( 'aria-hidden', 'true' );
+			copy.setAttribute( 'inert', '' );
+			[ 'id', 'role', 'aria-roledescription', 'aria-label' ].forEach( function ( name ) {
+				copy.removeAttribute( name );
+			} );
+			copy.querySelectorAll( '[id]' ).forEach( function ( n ) {
+				n.removeAttribute( 'id' );
+			} );
+			clonesOf[ i ].push( copy );
+			return copy;
+		}
+
+		/** (Re)creates the copies for the current number of visible slides. */
+		function buildClones() {
+			domSlides.forEach( function ( s ) {
+				if ( s.classList.contains( 'is-clone' ) ) {
+					s.remove();
+				}
+			} );
+			clonesOf = slides.map( function () {
+				return [];
+			} );
+			cloneCount = loopClones && count > perView ? perView + opts.scroll : 0;
+			if ( cloneCount ) {
+				var before = document.createDocumentFragment();
+				var k;
+				for ( k = 0; k < cloneCount; k++ ) {
+					before.appendChild( makeClone( wrap( count - cloneCount + k, count ) ) );
+				}
+				track.insertBefore( before, slides[ 0 ] );
+				for ( k = 0; k < cloneCount; k++ ) {
+					track.appendChild( makeClone( wrap( k, count ) ) );
+				}
+			}
+			domSlides = Array.prototype.filter.call( track.children, function ( n ) {
+				return n.classList.contains( 'lumena-slide' );
+			} );
+			observeHeights();
+		}
+
+		/** Loads the images of slide i and of its copies. */
+		function loadSlide( i ) {
+			loadImages( slides[ i ] );
+			clonesOf[ i ].forEach( loadImages );
+		}
+
+		/** Loads "n" slides from "first" (wrapping around when looping). */
+		function loadRange( first, n ) {
+			for ( var k = 0; k < n && k < count; k++ ) {
+				var i = first + k;
+				if ( opts.loop ) {
+					i = wrap( i, count );
+				} else if ( i < 0 || i >= count ) {
+					continue;
+				}
+				loadSlide( i );
+			}
+		}
+
+		/** Visible slides, plus the previous one and the next page, so they are ready in time. */
+		function loadAround() {
+			var i = realIndex();
+			loadRange( i - opts.scroll, perView + opts.scroll * 2 );
+		}
+
+		/* Height of the visible slides ("Auto (each slide)" height mode). */
+		var heightObserver = null;
+		var heightFrame = null;
+
+		function updateHeight() {
+			if ( ! autoHeight ) {
+				return;
+			}
+			var first = index + cloneCount;
+			var h = 0;
+			for ( var p = first; p < first + perView && p < domSlides.length; p++ ) {
+				h = Math.max( h, domSlides[ p ].offsetHeight );
+			}
+			viewport.style.height = h ? h + 'px' : '';
+		}
+
+		function requestHeight() {
+			if ( heightFrame ) {
+				return;
+			}
+			heightFrame = window.requestAnimationFrame( function () {
+				heightFrame = null;
+				updateHeight();
+			} );
+		}
+
+		// Content can change height later (images, fonts, window width).
+		function observeHeights() {
+			if ( ! autoHeight || ! window.ResizeObserver ) {
+				return;
+			}
+			if ( heightObserver ) {
+				heightObserver.disconnect();
+			} else {
+				heightObserver = new window.ResizeObserver( requestHeight );
+			}
+			domSlides.forEach( function ( s ) {
+				heightObserver.observe( s );
+			} );
 		}
 
 		function buildDots() {
@@ -228,6 +396,11 @@
 					stopByUser();
 					goTo( start );
 				} );
+				var preload = function () {
+					loadRange( start, perView );
+				};
+				d.addEventListener( 'pointerenter', preload );
+				d.addEventListener( 'focus', preload );
 				dotsWrap.appendChild( d );
 				return d;
 			} );
@@ -235,8 +408,9 @@
 		}
 
 		function activePage() {
+			var current = realIndex();
 			for ( var p = pageStarts.length - 1; p >= 0; p-- ) {
-				if ( index >= pageStarts[ p ] ) {
+				if ( current >= pageStarts[ p ] ) {
 					return p;
 				}
 			}
@@ -268,17 +442,21 @@
 		}
 
 		function update( animate ) {
+			var first = index + cloneCount; // Position of the first visible slide in the track.
 			if ( opts.effect === 'slide' ) {
 				track.style.transition = animate === false ? 'none' : '';
-				if ( isCarousel ) {
-					track.style.transform = 'translateX(' + -slides[ index ].offsetLeft + 'px)';
+				if ( isCarousel || cloneCount ) {
+					track.style.transform = 'translateX(' + -domSlides[ first ].offsetLeft + 'px)';
 				} else {
 					track.style.transform = 'translateX(' + -index * 100 + '%)';
 				}
 			}
-			slides.forEach( function ( s, i ) {
-				var visible = i >= index && i < index + perView;
+			domSlides.forEach( function ( s, p ) {
+				var visible = p >= first && p < first + perView;
 				s.classList.toggle( 'is-active', visible );
+				if ( s.classList.contains( 'is-clone' ) ) {
+					return;
+				}
 				s.setAttribute( 'aria-hidden', visible ? 'false' : 'true' );
 				if ( visible ) {
 					s.removeAttribute( 'inert' );
@@ -286,6 +464,8 @@
 					s.setAttribute( 'inert', '' );
 				}
 			} );
+			loadAround();
+			updateHeight();
 			var page = activePage();
 			dots.forEach( function ( d, p ) {
 				d.classList.toggle( 'is-active', p === page );
@@ -296,7 +476,7 @@
 				}
 			} );
 			// A dark active slide switches the controls to their "on dark" colors.
-			root.classList.toggle( 'is-dark', slides[ index ].classList.contains( 'is-dark-slide' ) );
+			root.classList.toggle( 'is-dark', slides[ realIndex() ].classList.contains( 'is-dark-slide' ) );
 			var navigable = maxIndex > 0;
 			navContainers.forEach( function ( box ) {
 				box.hidden = ! navigable;
@@ -326,8 +506,35 @@
 		 * @param {number} i         Target index.
 		 * @param {string} direction "next" or "prev"; derived from the indexes when omitted.
 		 */
-		function goTo( i, direction ) {
-			i = Math.max( 0, Math.min( maxIndex, i ) );
+		/**
+		 * After moving onto the copies, jumps without animation to the real
+		 * slides that look the same.
+		 */
+		function settleLoop() {
+			if ( jumpTimer ) {
+				window.clearTimeout( jumpTimer );
+				jumpTimer = null;
+			}
+			if ( ! cloneCount || ( index >= 0 && index < count ) ) {
+				return;
+			}
+			index = wrap( index, count );
+			root.classList.add( 'is-jumping' );
+			update( false );
+			void track.offsetWidth;
+			root.classList.remove( 'is-jumping' );
+		}
+
+		/**
+		 * @param {number}  i         Target index.
+		 * @param {string}  direction "next" or "prev"; derived from the indexes when omitted.
+		 * @param {boolean} onCopies  Allow an index outside the real slides (looping onto the copies).
+		 */
+		function goTo( i, direction, onCopies ) {
+			settleLoop();
+			if ( ! onCopies ) {
+				i = Math.max( 0, Math.min( maxIndex, i ) );
+			}
 			if ( i === index ) {
 				return;
 			}
@@ -342,10 +549,18 @@
 			}
 			index = i;
 			update();
-			root.dispatchEvent( new CustomEvent( 'lumena-slider:change', { detail: { index: index } } ) );
+			if ( index < 0 || index >= count ) {
+				jumpTimer = window.setTimeout( settleLoop, speed + 30 );
+			}
+			root.dispatchEvent( new CustomEvent( 'lumena-slider:change', { detail: { index: realIndex() } } ) );
 		}
 
 		function next() {
+			settleLoop();
+			if ( cloneCount ) {
+				goTo( index + opts.scroll, 'next', true );
+				return;
+			}
 			if ( index >= maxIndex ) {
 				if ( opts.loop ) {
 					goTo( 0, 'next' );
@@ -356,6 +571,11 @@
 		}
 
 		function prev() {
+			settleLoop();
+			if ( cloneCount ) {
+				goTo( index - opts.scroll, 'prev', true );
+				return;
+			}
 			if ( index <= 0 ) {
 				if ( opts.loop ) {
 					goTo( maxIndex, 'prev' );
@@ -369,11 +589,18 @@
 		 * Recomputes the layout-dependent state (slides per view, last index,
 		 * dots). Called on init and whenever the viewport size changes.
 		 */
+		var layoutDone = false;
+
 		function layout() {
 			var pv = readPerView();
-			var changed = pv !== perView || dots.length === 0;
+			var changed = pv !== perView || ! layoutDone;
+			layoutDone = true;
 			perView = pv;
-			maxIndex = Math.max( 0, count - perView );
+			if ( changed ) {
+				settleLoop();
+				buildClones();
+			}
+			maxIndex = cloneCount ? count - 1 : Math.max( 0, count - perView );
 			if ( index > maxIndex ) {
 				index = maxIndex;
 			}
@@ -452,6 +679,67 @@
 			}
 		} );
 
+		/*
+		 * Mouse wheel and touchpad: one slide per gesture. The wheel events that
+		 * keep coming while the gesture fades out are ignored, and at the first
+		 * or last slide (without loop) the page scrolls as usual.
+		 */
+		if ( opts.wheel ) {
+			var wheelTotal = 0;
+			var wheelLocked = false;
+			var wheelUnlockAt = 0;
+			var wheelQuiet = null;
+			var releaseWheel = function () {
+				var wait = wheelUnlockAt - Date.now();
+				if ( wait > 0 ) {
+					wheelQuiet = window.setTimeout( releaseWheel, wait );
+					return;
+				}
+				wheelQuiet = null;
+				wheelLocked = false;
+				wheelTotal = 0;
+			};
+			root.addEventListener(
+				'wheel',
+				function ( e ) {
+					if ( maxIndex === 0 || e.ctrlKey ) {
+						return;
+					}
+					var d = Math.abs( e.deltaX ) > Math.abs( e.deltaY ) ? e.deltaX : e.deltaY;
+					if ( e.deltaMode === 1 ) {
+						d *= 16;
+					}
+					if ( ! d ) {
+						return;
+					}
+					var forward = d > 0;
+					var canMove = opts.loop || ( forward ? index < maxIndex : index > 0 );
+					if ( ! canMove && ! wheelLocked ) {
+						return;
+					}
+					e.preventDefault();
+					window.clearTimeout( wheelQuiet );
+					wheelQuiet = window.setTimeout( releaseWheel, 200 );
+					if ( wheelLocked || ! canMove ) {
+						return;
+					}
+					wheelTotal += d;
+					if ( Math.abs( wheelTotal ) < WHEEL_THRESHOLD ) {
+						return;
+					}
+					wheelLocked = true;
+					wheelUnlockAt = Date.now() + Math.max( speed, 300 );
+					stopByUser();
+					if ( forward ) {
+						next();
+					} else {
+						prev();
+					}
+				},
+				{ passive: false }
+			);
+		}
+
 		// Swipe (touch, pen and mouse).
 		var startX = null;
 		var startY = 0;
@@ -503,8 +791,9 @@
 			}
 		} );
 
-		// Keep the carousel aligned when the viewport is resized.
-		if ( isCarousel ) {
+		// Keep the track aligned when the viewport is resized (carousel, or
+		// slider looping over copies: both are positioned in pixels).
+		if ( isCarousel || loopClones ) {
 			var resizeFrame = null;
 			var onResize = function () {
 				if ( resizeFrame ) {
@@ -535,11 +824,10 @@
 			}
 			return w <= 1024 ? tablet : desktop;
 		}
-		var parallaxCandidates = reducedMotion
-			? []
-			: slides.filter( function ( s ) {
-					return s.querySelector( '.lumena-slide__bg' ) && / has-bg-parallax|has-bg-scroll-(tablet|mobile)-parallax/.test( ' ' + s.className );
-			  } );
+		function isParallaxCandidate( s ) {
+			return s.querySelector( '.lumena-slide__bg' ) && / has-bg-parallax|has-bg-scroll-(tablet|mobile)-parallax/.test( ' ' + s.className );
+		}
+		var parallaxCandidates = reducedMotion ? [] : slides.filter( isParallaxCandidate );
 		if ( parallaxCandidates.length ) {
 			var parallaxTicking = false;
 			var updateParallax = function () {
@@ -550,7 +838,8 @@
 				// -1 when the slider leaves at the top, 1 when it enters at the bottom.
 				var progress = ( r.top + r.height / 2 - vh / 2 ) / ( vh / 2 + r.height / 2 );
 				progress = Math.max( -1, Math.min( 1, progress ) );
-				parallaxCandidates.forEach( function ( s ) {
+				// domSlides includes the copies used by the loop.
+				domSlides.filter( isParallaxCandidate ).forEach( function ( s ) {
 					var layer = s.querySelector( '.lumena-slide__bg' );
 					if ( scrollEffectFor( s ) !== 'parallax' ) {
 						layer.style.translate = '';

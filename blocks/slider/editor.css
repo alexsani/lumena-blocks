@@ -142,8 +142,7 @@
 
 /* Controls preview: positioned inside the viewport so it does not cover the
    editor status bar; dots stay clickable above the slide content. */
-.lumena-slider.is-editor .lumena-slider__dots,
-.lumena-slider.is-editor .lumena-slider__controls {
+.lumena-slider.is-editor .lumena-slider__dots {
 	z-index: 5;
 }
 

@@ -28,24 +28,6 @@
 		return Math.round( fp.x * 100 ) + '% ' + Math.round( fp.y * 100 ) + '%';
 	}
 
-	// Image filters existed in 1.2.0 only; kept to reproduce that markup.
-	function imageFilter( a ) {
-		var parts = [];
-		if ( a.bgBlur ) {
-			parts.push( 'blur(' + a.bgBlur + 'px)' );
-		}
-		if ( a.bgGrayscale ) {
-			parts.push( 'grayscale(' + a.bgGrayscale + '%)' );
-		}
-		if ( a.bgBrightness !== undefined && a.bgBrightness !== 100 ) {
-			parts.push( 'brightness(' + a.bgBrightness + '%)' );
-		}
-		if ( a.bgContrast !== undefined && a.bgContrast !== 100 ) {
-			parts.push( 'contrast(' + a.bgContrast + '%)' );
-		}
-		return parts.length ? parts.join( ' ' ) : undefined;
-	}
-
 	function bgSizeValue( a ) {
 		if ( a.bgSize === 'custom' ) {
 			return a.bgSizeCustom || 'auto';
@@ -68,9 +50,8 @@
 	 * Background layer: a dedicated element so that zoom and parallax never
 	 * affect the slide content. Values are passed as custom properties so the
 	 * stylesheet can swap image and focal point on mobile.
-	 * `withFilters` reproduces the 1.2.0 markup, used by the deprecation only.
 	 */
-	function backgroundLayer( a, withFilters, child ) {
+	function backgroundLayer( a, child ) {
 		if ( ! a.bgImageUrl ) {
 			return null;
 		}
@@ -94,15 +75,12 @@
 				'--lumena-bg-repeat': a.bgRepeat && a.bgRepeat !== 'no-repeat' ? a.bgRepeat : undefined,
 				'--lumena-bg-repeat-tablet': a.bgRepeatTablet || undefined,
 				'--lumena-bg-repeat-mobile': a.bgRepeatMobile || undefined,
-				'--lumena-bg-blur': withFilters && a.bgBlur ? a.bgBlur + 'px' : undefined,
 				'--lumena-parallax': [ a.bgScrollEffect, a.bgScrollEffectTablet, a.bgScrollEffectMobile ].indexOf( 'parallax' ) !== -1 ? String( a.bgParallax ) : undefined,
 				'--lumena-zoom-duration': [ a.bgZoom, a.bgZoomTablet, a.bgZoomMobile ].some( function ( z ) {
 					return z === 'in' || z === 'out';
 				} )
 					? a.bgZoomDuration + 's'
 					: undefined,
-				opacity: withFilters && a.bgOpacity !== undefined && a.bgOpacity < 100 ? a.bgOpacity / 100 : undefined,
-				filter: withFilters ? imageFilter( a ) : undefined,
 			},
 		}, child || null );
 	}
@@ -114,7 +92,7 @@
 	 */
 	function backgroundWithOverlay( a ) {
 		if ( a.bgImageUrl ) {
-			return [ el( Fragment, { key: 'bg' }, backgroundLayer( a, false, overlay( a ) ) ) ];
+			return [ el( Fragment, { key: 'bg' }, backgroundLayer( a, overlay( a ) ) ) ];
 		}
 		return [ el( Fragment, { key: 'ov' }, overlay( a ) ) ];
 	}
@@ -1085,127 +1063,8 @@
 		);
 	}
 
-	/* -------------------------------------------------------------------------
-	 * Deprecations.
-	 * ---------------------------------------------------------------------- */
-
-	/**
-	 * Version 1.0–1.1: the background image was an inline style on the slide
-	 * wrapper. Blocks saved that way are migrated to the background layer the
-	 * next time the post is saved; all attributes keep their meaning.
-	 */
-	var v1 = {
-		attributes: {
-			label: { type: 'string', default: '' },
-			bgImageId: { type: 'number' },
-			bgImageUrl: { type: 'string' },
-			focalPoint: { type: 'object', default: { x: 0.5, y: 0.5 } },
-			overlayColor: { type: 'string', default: '#000000' },
-			overlayOpacity: { type: 'number', default: 0 },
-			verticalAlign: { type: 'string', default: 'center' },
-			link: { type: 'string', default: '' },
-			linkOpensInNewTab: { type: 'boolean', default: false },
-			linkLabel: { type: 'string', default: '' },
-		},
-		supports: {
-			html: false,
-			reusable: false,
-			color: { background: true, text: true, gradients: true, link: true },
-			spacing: { padding: true },
-		},
-		save: function ( props ) {
-			var a = props.attributes;
-			var style = {};
-			if ( a.bgImageUrl ) {
-				style = {
-					backgroundImage: 'url(' + a.bgImageUrl + ')',
-					backgroundPosition: focalToPosition( a.focalPoint ),
-				};
-			}
-			var blockProps = be.useBlockProps.save( {
-				className:
-					'lumena-slide is-valign-' +
-					( a.verticalAlign || 'center' ) +
-					( a.bgImageUrl ? ' has-bg-image' : '' ) +
-					( a.link ? ' has-link' : '' ),
-				style: style,
-			} );
-			var innerBlocksProps = be.useInnerBlocksProps.save( { className: 'lumena-slide__inner' } );
-			var ov = a.overlayOpacity
-				? el( 'span', {
-						className: 'lumena-slide__overlay',
-						'aria-hidden': 'true',
-						style: { backgroundColor: a.overlayColor, opacity: a.overlayOpacity / 100 },
-				  } )
-				: null;
-			return el( 'div', blockProps, ov, slideLink( a ), el( 'div', innerBlocksProps ) );
-		},
-	};
-
-	/**
-	 * Version 1.2: background layer with image filters (opacity, blur,
-	 * grayscale, brightness, contrast). Filters were removed in 1.3; the
-	 * migration drops them and keeps every other attribute.
-	 */
-	var FILTER_ATTRIBUTES = [ 'bgOpacity', 'bgBlur', 'bgGrayscale', 'bgBrightness', 'bgContrast' ];
-	/**
-	 * Version 1.3–1.17: the overlay was a sibling of the background layer and
-	 * covered the whole slide. Same attributes as the current version.
-	 */
-	var v3 = {
-		save: function ( props ) {
-			var a = props.attributes;
-			var blockProps = be.useBlockProps.save( { className: classes( a ) } );
-			var innerBlocksProps = be.useInnerBlocksProps.save( innerProps( a ) );
-			return el( 'div', blockProps, backgroundLayer( a ), overlay( a ), slideLink( a ), el( 'div', innerBlocksProps ) );
-		},
-	};
-
-	var v2 = {
-		attributes: Object.assign( {}, v1.attributes, {
-			bgSize: { type: 'string', default: 'cover', enum: [ 'cover', 'contain', 'auto', 'custom' ] },
-			bgSizeCustom: { type: 'string', default: '100%' },
-			bgRepeat: { type: 'string', default: 'no-repeat', enum: [ 'no-repeat', 'repeat', 'repeat-x', 'repeat-y' ] },
-			bgScrollEffect: { type: 'string', default: 'none', enum: [ 'none', 'fixed', 'parallax' ] },
-			bgParallax: { type: 'number', default: 30 },
-			bgZoom: { type: 'string', default: 'none', enum: [ 'none', 'in', 'out' ] },
-			bgZoomDuration: { type: 'number', default: 8 },
-			bgOpacity: { type: 'number', default: 100 },
-			bgBlur: { type: 'number', default: 0 },
-			bgGrayscale: { type: 'number', default: 0 },
-			bgBrightness: { type: 'number', default: 100 },
-			bgContrast: { type: 'number', default: 100 },
-			bgMobileImageId: { type: 'number' },
-			bgMobileImageUrl: { type: 'string' },
-			focalPointMobile: { type: 'object' },
-			overlayGradient: { type: 'string', default: '' },
-		} ),
-		supports: v1.supports,
-		save: function ( props ) {
-			var a = props.attributes;
-			var blockProps = be.useBlockProps.save( { className: classes( a ) } );
-			var innerBlocksProps = be.useInnerBlocksProps.save( { className: 'lumena-slide__inner' } );
-			return el(
-				'div',
-				blockProps,
-				backgroundLayer( a, true ),
-				overlay( a ),
-				slideLink( a ),
-				el( 'div', innerBlocksProps )
-			);
-		},
-		migrate: function ( attributes ) {
-			var next = Object.assign( {}, attributes );
-			FILTER_ATTRIBUTES.forEach( function ( key ) {
-				delete next[ key ];
-			} );
-			return next;
-		},
-	};
-
 	registerBlockType( 'lumena/slide', {
 		edit: Edit,
 		save: save,
-		deprecated: [ v3, v2, v1 ],
 	} );
 } )( window.wp );

@@ -260,21 +260,13 @@
 	padding: 1.5rem;
 }
 
-/* Carousel controls: arrows outside the slides, dots below them in the text color. */
-.lumena-slider.is-mode-carousel.has-outer-arrows {
-	padding-inline: 3.5rem;
-}
-
+/* Carousel controls: dots below the slides in the text color. */
 .lumena-slider.is-mode-carousel .lumena-slider__arrow--prev {
 	left: 0;
 }
 
 .lumena-slider.is-mode-carousel .lumena-slider__arrow--next {
 	right: 0;
-}
-
-.lumena-slider.is-mode-carousel.has-dots-below .lumena-slider__arrow {
-	top: calc(50% - 0.875rem);
 }
 
 .lumena-slider.is-mode-carousel .lumena-slider__dots {
@@ -362,6 +354,28 @@
 	min-height: calc(100svh - var(--lumena-so, 0px));
 }
 
+/* Auto (each slide): slides keep their own height and the viewport follows
+   the visible ones (height set by view.js), with a smooth transition. */
+.lumena-slider.is-height-slide .lumena-slider__viewport {
+	transition: height var(--lumena-speed) var(--lumena-easing, ease);
+}
+
+.lumena-slider.is-height-slide .lumena-slider__track {
+	align-items: flex-start;
+}
+
+.lumena-slider.is-height-slide .lumena-slider__track > .lumena-slide {
+	align-self: start;
+}
+
+/* Loop: after moving onto the copies, view.js jumps to the real slides
+   with no visible animation. */
+.lumena-slider.is-jumping .lumena-slider__track,
+.lumena-slider.is-jumping .lumena-slide,
+.lumena-slider.is-jumping .lumena-slide * {
+	transition: none !important;
+}
+
 /* Slide. */
 .lumena-slide {
 	position: relative;
@@ -398,8 +412,7 @@
 
 .lumena-slide__bg {
 	position: absolute;
-	/* Legacy (1.2.0 blur filter, until the post is re-saved): bleed the layer out by twice the blur radius. */
-	inset: calc(var(--lumena-bg-blur, 0px) * -2);
+	inset: 0;
 	background-image: var(--lumena-bg-image);
 	background-position: var(--lumena-bg-pos, 50% 50%);
 	background-size: var(--lumena-bg-size, cover);
@@ -650,8 +663,8 @@
 
 	.lumena-slide.has-bg-scroll-tablet-none .lumena-slide__bg,
 	.lumena-slide.has-bg-scroll-tablet-fixed .lumena-slide__bg {
-		top: calc(var(--lumena-bg-blur, 0px) * -2);
-		bottom: calc(var(--lumena-bg-blur, 0px) * -2);
+		top: 0;
+		bottom: 0;
 	}
 
 	.lumena-slide.has-bg-scroll-tablet-parallax .lumena-slide__bg {
@@ -693,8 +706,8 @@
 
 	.lumena-slide.has-bg-scroll-mobile-none .lumena-slide__bg,
 	.lumena-slide.has-bg-scroll-mobile-fixed .lumena-slide__bg {
-		top: calc(var(--lumena-bg-blur, 0px) * -2);
-		bottom: calc(var(--lumena-bg-blur, 0px) * -2);
+		top: 0;
+		bottom: 0;
 	}
 
 	.lumena-slide.has-bg-scroll-mobile-parallax .lumena-slide__bg {
@@ -899,41 +912,6 @@
 	transform: none;
 }
 
-/* Controls grouped at the bottom center: prev, dots, next. */
-.lumena-slider__controls {
-	position: absolute;
-	z-index: 3;
-	left: 50%;
-	bottom: 1.25rem;
-	display: flex;
-	align-items: center;
-	gap: 0.75rem;
-	transform: translateX(-50%);
-}
-
-.lumena-slider__controls[hidden] {
-	display: none;
-}
-
-.lumena-slider__controls .lumena-slider__arrow {
-	position: static;
-	transform: none;
-}
-
-.lumena-slider__controls .lumena-slider__dots {
-	position: static;
-	margin: 0;
-}
-
-.lumena-slider.is-mode-carousel .lumena-slider__controls {
-	position: static;
-	justify-content: center;
-	width: max-content;
-	max-width: 100%;
-	margin: 1rem auto 0;
-	transform: none;
-}
-
 .lumena-slider__play {
 	right: 0.75rem;
 	bottom: 0.5rem;
@@ -1117,15 +1095,12 @@
 		width: var(--lumena-arrow-size, 2.25rem);
 		height: var(--lumena-arrow-size, 2.25rem);
 	}
-
-	.lumena-slider.is-mode-carousel.has-outer-arrows {
-		padding-inline: 2.75rem;
-	}
 }
 
 @media (prefers-reduced-motion: reduce) {
 	.lumena-slider__track,
-	.lumena-slider.is-effect-fade .lumena-slider__track > .lumena-slide {
+	.lumena-slider.is-effect-fade .lumena-slider__track > .lumena-slide,
+	.lumena-slider.is-height-slide .lumena-slider__viewport {
 		transition: none;
 	}
 
