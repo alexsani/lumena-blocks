@@ -1,20 +1,23 @@
-=== Lumena Slider – Slider & Carousel Block ===
-Tags: slider, carousel, slideshow, blocks, gutenberg
-Requires at least: 6.5
+=== Lumena Blocks – Slider, Carousel & Mega Menu ===
+Tags: slider, carousel, mega menu, navigation, blocks
+Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 2.1.0
+Stable tag: 3.0.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-A Gutenberg slider and carousel block where every slide is a free-form "page" that can contain any other block.
+Blocks for the Lumena theme and any block theme: a slider and carousel where every slide can hold any block, and a mega menu for the Navigation block.
 
 == Description ==
 
-Lumena Slider adds two blocks:
+Lumena Blocks adds three blocks:
 
-* **Slider** (`lumena/slider`) – the container. Handles transitions, navigation and autoplay.
+* **Slider** (`lumena/slider`) – the container of a slider or carousel. Handles transitions, navigation and autoplay.
 * **Slide** (`lumena/slide`) – a single slide. It accepts any block (headings, images, columns, buttons, groups, embeds...), so every slide works like a small page.
+* **Mega Menu** (`lumena/mega-menu`) – an item of the Navigation block that opens a large panel with any blocks: columns of links, images, buttons, a call to action. The content of the panel is a template part of the **Menu** area, added by the plugin, and is edited in the Site Editor like the header and the footer.
+
+No dependencies, no build step.
 
 = Slider options =
 
@@ -60,13 +63,13 @@ The slide Settings tab holds Content (width, vertical alignment) and Link. Backg
 * Dark background: switches the slider controls to their "on dark slides" colors while the slide is active
 * Content width: full, theme content width, theme wide width or custom; the content is centered while the background stays full width
 
-= Editor workflow =
+= Slider: editor workflow =
 
 Per-device settings (minimum height, aspect ratio, screen height offset, slides per view, background image, focal point, size and image area) show a single field with the value of the device currently previewed in the editor. The device button next to the label switches the editor preview (Desktop, Tablet, Mobile). A dot marks values changed from the default, a dot on the device button means other devices have their own value, and the reset button restores the default; for tablet and mobile this means "inherit from the larger screen", so no CSS is generated.
 
 The slider controls (arrows and dots) are previewed in the editor with the selected options and colors, including the dark slide colors, and can be clicked to change slide. Only the active slide is shown in the editor, in carousel mode too: the carousel layout is applied on the frontend. Slide links are shown as a badge in the editor so the content stays editable. Use the floating toolbar below the slider (previous/next, one button per slide, add slide) or select any block inside a slide to switch slides. The block toolbar offers add, duplicate, move left/right and delete actions for the current slide.
 
-= Frontend =
+= Slider: frontend =
 
 * Swipe (touch and mouse), keyboard arrows, optional mouse wheel
 * WAI-ARIA carousel semantics, inactive slides are `inert`
@@ -74,11 +77,60 @@ The slider controls (arrows and dots) are previewed in the editor with the selec
 * The loop uses copies of the first and last slides; the copies are hidden from screen readers and cannot be focused
 * No dependencies, no build step
 
-= JavaScript API =
+= Slider: JavaScript API =
 
 Each initialized slider element exposes `element.lumenaSlider` with `goTo(index)`, `next()`, `prev()`, `play()` and `pause()`, and dispatches a `lumena-slider:change` event with `event.detail.index`.
 
+= Mega Menu: in the editor =
+
+* Add a Mega Menu item to a Navigation block and type its label in place.
+* Under **Menu content**, choose an existing content or click **Create new**: pick one of the layouts offered by the theme, or start blank.
+* **Edit content** opens the content in the Site Editor.
+* While the item is selected, a preview of the panel is shown below it.
+* Existing links and submenus can be turned into a Mega Menu item with the block switcher.
+
+= Mega Menu: options =
+
+* Link (optional): with a link, the label opens the page and the arrow next to it opens the panel.
+* Panel width: content width, wide width, full width, or fit the content (opens below the item).
+* On mobile: in the menu overlay, open the panel below the item, or only show the link.
+
+= Mega Menu: on the site =
+
+* The panel opens on hover, after a short delay, and on click. With the "Open on click" option of the Navigation block, it opens on click only.
+* Only one panel is open at a time. A click outside closes it.
+* Keyboard: Enter or Space on the item opens and closes the panel, Escape closes it and moves the focus back to the item, leaving the panel with Tab closes it. The item has `aria-expanded` and `aria-controls`.
+* The panel is placed under the header, also when the header is sticky or shrinks on scroll, and follows it while the page scrolls.
+* In the menu overlay of the Navigation block (mobile) the panel opens below the item, in the flow of the menu.
+* The panel uses the "Submenu & overlay" colors of the Navigation block, when set; otherwise the background and text colors of the theme.
+* Without a link, the arrow follows the "Show arrow" option of the Navigation block; with a link, it is the button that opens the panel, so it is always shown.
+* The current page gets `aria-current` when the item has a link to it.
+
+= Mega Menu: theme support =
+
+The plugin works with any block theme. A theme can offer layouts for the panels by registering block patterns with `core/template-part/menu` in their `blockTypes`: they are listed when a new content is created.
+
+The Lumena theme adds three layouts (columns of links, links with a featured card, services grid), shows the hover effect of the menu on an open item, and counts a Mega Menu item as one item in the centered header.
+
+== Frequently Asked Questions ==
+
+= Mega Menu: where is the content of a panel stored? =
+
+In a template part of the Menu area. Find it in the Site Editor under Patterns → Template parts, or open it with the **Edit content** button of the item.
+
+= Mega Menu: can a panel be used by more than one item? =
+
+Yes. Choose the same content in each item.
+
+= Mega Menu: what happens with an item without content? =
+
+With a link it is shown as a plain link; without a link it is not shown.
+
 == Changelog ==
+
+= 3.0.0 =
+* Changed: the plugin is now called Lumena Blocks (folder and main file `lumena-blocks`, text domain `lumena-blocks`). The Slider and Slide blocks are the same, with the same names and options.
+* New: Mega Menu block (`lumena/mega-menu`), an item of the Navigation block that opens a panel with any blocks. The content of the panel is a template part of the new Menu area, created from a layout of the theme or blank and edited in the Site Editor. Options: link, panel width (content, wide, full, fit the content), behavior on mobile. Opens on hover or on click, works with the keyboard and stays under a sticky header.
 
 = 2.1.0 =
 * New: images loaded when needed. The first slide loads with the page; the background images and the images in the content of the other slides load shortly before they are shown (the slides in view, the previous one and the next ones). On by default, "Load images when needed" in the Layout panel. The saved content does not change.

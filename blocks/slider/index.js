@@ -515,7 +515,7 @@
 				{
 					type: 'button',
 					className: 'lumena-slider__arrow lumena-slider__arrow--prev',
-					'aria-label': __( 'Previous slide', 'lumena-slider' ),
+					'aria-label': __( 'Previous slide', 'lumena-blocks' ),
 					onClick: function () {
 						goTo( active - 1 );
 					},
@@ -529,7 +529,7 @@
 				{
 					type: 'button',
 					className: 'lumena-slider__arrow lumena-slider__arrow--next',
-					'aria-label': __( 'Next slide', 'lumena-slider' ),
+					'aria-label': __( 'Next slide', 'lumena-blocks' ),
 					onClick: function () {
 						goTo( active + 1 );
 					},
@@ -546,7 +546,7 @@
 						key: slide.clientId,
 						type: 'button',
 						className: 'lumena-slider__dot' + ( i === active ? ' is-active' : '' ),
-						'aria-label': sprintf( __( 'Go to slide %d', 'lumena-slider' ), i + 1 ),
+						'aria-label': sprintf( __( 'Go to slide %d', 'lumena-blocks' ), i + 1 ),
 						onClick: function () {
 							goTo( i );
 						},
@@ -600,7 +600,7 @@
 					onClick: function () {
 						goTo( i );
 					},
-					title: sprintf( __( 'Slide %d', 'lumena-slider' ), i + 1 ),
+					title: sprintf( __( 'Slide %d', 'lumena-blocks' ), i + 1 ),
 				},
 				label
 			);
@@ -614,14 +614,14 @@
 		// slide, add slide and (in carousel mode) the slides per view.
 		var nav = el(
 			'div',
-			{ className: 'lumena-editor-nav', role: 'toolbar', 'aria-label': __( 'Slides', 'lumena-slider' ) },
+			{ className: 'lumena-editor-nav', role: 'toolbar', 'aria-label': __( 'Slides', 'lumena-blocks' ) },
 			el(
 				'button',
 				{
 					type: 'button',
 					className: 'lumena-editor-nav__btn',
-					'aria-label': __( 'Previous slide', 'lumena-slider' ),
-					title: __( 'Previous slide', 'lumena-slider' ),
+					'aria-label': __( 'Previous slide', 'lumena-blocks' ),
+					title: __( 'Previous slide', 'lumena-blocks' ),
 					disabled: count < 2,
 					onClick: function () {
 						goTo( active - 1 );
@@ -635,8 +635,8 @@
 				{
 					type: 'button',
 					className: 'lumena-editor-nav__btn',
-					'aria-label': __( 'Next slide', 'lumena-slider' ),
-					title: __( 'Next slide', 'lumena-slider' ),
+					'aria-label': __( 'Next slide', 'lumena-blocks' ),
+					title: __( 'Next slide', 'lumena-blocks' ),
 					disabled: count < 2,
 					onClick: function () {
 						goTo( active + 1 );
@@ -650,8 +650,8 @@
 				{
 					type: 'button',
 					className: 'lumena-editor-nav__btn is-add',
-					'aria-label': __( 'Add slide', 'lumena-slider' ),
-					title: __( 'Add slide', 'lumena-slider' ),
+					'aria-label': __( 'Add slide', 'lumena-blocks' ),
+					title: __( 'Add slide', 'lumena-blocks' ),
 					onClick: addSlide,
 				},
 				navIcon( 'M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z' )
@@ -661,10 +661,10 @@
 					'span',
 					{
 						className: 'lumena-editor-nav__chip',
-						title: __( 'Slides per view: desktop / tablet / mobile. The carousel layout is applied on the frontend.', 'lumena-slider' ),
+						title: __( 'Slides per view: desktop / tablet / mobile. The carousel layout is applied on the frontend.', 'lumena-blocks' ),
 					},
 					sprintf(
-						__( '%1$d / %2$d / %3$d per view', 'lumena-slider' ),
+						__( '%1$d / %2$d / %3$d per view', 'lumena-blocks' ),
 						attributes.slidesToShow,
 						attributes.tabletSlidesToShow,
 						attributes.mobileSlidesToShow
@@ -680,18 +680,18 @@
 				null,
 				el( c.ToolbarButton, {
 					icon: 'plus',
-					label: __( 'Add slide after current', 'lumena-slider' ),
+					label: __( 'Add slide after current', 'lumena-blocks' ),
 					onClick: addSlide,
 				} ),
 				el( c.ToolbarButton, {
 					icon: 'admin-page',
-					label: __( 'Duplicate slide', 'lumena-slider' ),
+					label: __( 'Duplicate slide', 'lumena-blocks' ),
 					onClick: duplicateSlide,
 					disabled: ! count,
 				} ),
 				el( c.ToolbarButton, {
 					icon: 'arrow-left-alt',
-					label: __( 'Move slide left', 'lumena-slider' ),
+					label: __( 'Move slide left', 'lumena-blocks' ),
 					onClick: function () {
 						moveSlide( -1 );
 					},
@@ -699,7 +699,7 @@
 				} ),
 				el( c.ToolbarButton, {
 					icon: 'arrow-right-alt',
-					label: __( 'Move slide right', 'lumena-slider' ),
+					label: __( 'Move slide right', 'lumena-blocks' ),
 					onClick: function () {
 						moveSlide( 1 );
 					},
@@ -707,7 +707,7 @@
 				} ),
 				el( c.ToolbarButton, {
 					icon: 'trash',
-					label: __( 'Delete current slide', 'lumena-slider' ),
+					label: __( 'Delete current slide', 'lumena-blocks' ),
 					onClick: removeSlide,
 					disabled: count <= 1,
 				} )
@@ -755,19 +755,19 @@
 			Fragment,
 			null,
 			el( c.SelectControl, {
-				label: __( 'Height mode', 'lumena-slider' ),
+				label: __( 'Height mode', 'lumena-blocks' ),
 				help: {
-					auto: __( 'All slides match the tallest one, with a minimum height per device.', 'lumena-slider' ),
-					slide: __( 'The slider takes the height of the slide in view and resizes smoothly when the slide changes. The content below the slider moves.', 'lumena-slider' ),
-					ratio: __( 'Height follows the width with a fixed proportion. Slides grow if the content does not fit.', 'lumena-slider' ),
-					screen: __( 'Each slide fills the screen height (full-screen hero).', 'lumena-slider' ),
+					auto: __( 'All slides match the tallest one, with a minimum height per device.', 'lumena-blocks' ),
+					slide: __( 'The slider takes the height of the slide in view and resizes smoothly when the slide changes. The content below the slider moves.', 'lumena-blocks' ),
+					ratio: __( 'Height follows the width with a fixed proportion. Slides grow if the content does not fit.', 'lumena-blocks' ),
+					screen: __( 'Each slide fills the screen height (full-screen hero).', 'lumena-blocks' ),
 				}[ heightMode ],
 				value: heightMode,
 				options: [
-					{ label: __( 'Auto (tallest slide)', 'lumena-slider' ), value: 'auto' },
-					{ label: __( 'Auto (each slide)', 'lumena-slider' ), value: 'slide' },
-					{ label: __( 'Aspect ratio', 'lumena-slider' ), value: 'ratio' },
-					{ label: __( 'Screen height', 'lumena-slider' ), value: 'screen' },
+					{ label: __( 'Auto (tallest slide)', 'lumena-blocks' ), value: 'auto' },
+					{ label: __( 'Auto (each slide)', 'lumena-blocks' ), value: 'slide' },
+					{ label: __( 'Aspect ratio', 'lumena-blocks' ), value: 'ratio' },
+					{ label: __( 'Screen height', 'lumena-blocks' ), value: 'screen' },
 				],
 				onChange: function ( v ) {
 					setAttributes( { heightMode: v } );
@@ -778,7 +778,7 @@
 			el( 'div', { style: { height: '16px' } } ),
 			( heightMode === 'auto' || heightMode === 'slide' ) &&
 				responsive( {
-					label: __( 'Minimum height', 'lumena-slider' ),
+					label: __( 'Minimum height', 'lumena-blocks' ),
 					keys: { desktop: 'minHeight', tablet: 'tabletMinHeight', mobile: 'mobileMinHeight' },
 					defaults: { desktop: '400px', tablet: '', mobile: '' },
 					inherits: true,
@@ -786,17 +786,17 @@
 				} ),
 			heightMode === 'ratio' &&
 				responsive( {
-					label: __( 'Aspect ratio', 'lumena-slider' ),
+					label: __( 'Aspect ratio', 'lumena-blocks' ),
 					keys: { desktop: 'aspectRatio', tablet: 'tabletAspectRatio', mobile: 'mobileAspectRatio' },
 					defaults: { desktop: '16/9', tablet: '', mobile: '' },
 					resetExtra: { desktop: { aspectRatioCustom: '' } },
 					inherits: true,
-					help: { mobile: __( 'A taller ratio usually works better on phones.', 'lumena-slider' ) },
+					help: { mobile: __( 'A taller ratio usually works better on phones.', 'lumena-blocks' ) },
 					render: function ( value, onChange, placeholder, device ) {
 						var isDesktop = device === 'desktop';
 						var options = isDesktop
-							? RATIO_OPTIONS.concat( [ { label: __( 'Custom', 'lumena-slider' ), value: 'custom' } ] )
-							: [ { label: __( 'Same as larger screen', 'lumena-slider' ), value: '' } ].concat( RATIO_OPTIONS );
+							? RATIO_OPTIONS.concat( [ { label: __( 'Custom', 'lumena-blocks' ), value: 'custom' } ] )
+							: [ { label: __( 'Same as larger screen', 'lumena-blocks' ), value: '' } ].concat( RATIO_OPTIONS );
 						return el(
 							Fragment,
 							null,
@@ -815,10 +815,10 @@
 									'div',
 									{ style: { marginTop: '12px' } },
 									el( c.TextControl, {
-										label: __( 'Custom ratio (width/height)', 'lumena-slider' ),
+										label: __( 'Custom ratio (width/height)', 'lumena-blocks' ),
 										help: customRatioInvalid
-											? __( 'Invalid value: use a format like 5/2 or 2.5. Falling back to 16:9.', 'lumena-slider' )
-											: __( 'For example 5/2 or 2.5.', 'lumena-slider' ),
+											? __( 'Invalid value: use a format like 5/2 or 2.5. Falling back to 16:9.', 'lumena-blocks' )
+											: __( 'For example 5/2 or 2.5.', 'lumena-blocks' ),
 										value: attributes.aspectRatioCustom,
 										placeholder: '5/2',
 										onChange: function ( v ) {
@@ -833,12 +833,12 @@
 				} ),
 			heightMode === 'screen' &&
 				responsive( {
-					label: __( 'Subtract from screen height', 'lumena-slider' ),
+					label: __( 'Subtract from screen height', 'lumena-blocks' ),
 					keys: { desktop: 'screenOffset', tablet: 'tabletScreenOffset', mobile: 'mobileScreenOffset' },
 					defaults: { desktop: '', tablet: '', mobile: '' },
 					inherits: true,
 					placeholder: '0px',
-					help: { desktop: __( 'For example the height of a sticky header. Leave empty for the full screen.', 'lumena-slider' ) },
+					help: { desktop: __( 'For example the height of a sticky header. Leave empty for the full screen.', 'lumena-blocks' ) },
 					render: unitInput( OFFSET_UNITS ),
 				} )
 		);
@@ -848,7 +848,7 @@
 		var perViewField =
 			isCarousel &&
 			responsive( {
-				label: __( 'Slides per view', 'lumena-slider' ),
+				label: __( 'Slides per view', 'lumena-blocks' ),
 				keys: { desktop: 'slidesToShow', tablet: 'tabletSlidesToShow', mobile: 'mobileSlidesToShow' },
 				defaults: { desktop: 3, tablet: 2, mobile: 1 },
 				render: function ( value, onChange, placeholder, device ) {
@@ -868,10 +868,10 @@
 
 		var widthValue = customWidth ? 'custom' : attributes.align === 'wide' || attributes.align === 'full' ? attributes.align : 'default';
 		var widthHelp = {
-			default: __( 'Same width as the page content.', 'lumena-slider' ),
-			wide: __( 'Wide width defined by the theme.', 'lumena-slider' ),
-			full: __( 'Edge to edge, the whole screen width.', 'lumena-slider' ),
-			custom: __( 'Maximum width, centered. On smaller screens the slider shrinks to fit.', 'lumena-slider' ),
+			default: __( 'Same width as the page content.', 'lumena-blocks' ),
+			wide: __( 'Wide width defined by the theme.', 'lumena-blocks' ),
+			full: __( 'Edge to edge, the whole screen width.', 'lumena-blocks' ),
+			custom: __( 'Maximum width, centered. On smaller screens the slider shrinks to fit.', 'lumena-blocks' ),
 		};
 
 		function onWidthChange( v ) {
@@ -886,14 +886,14 @@
 			Fragment,
 			null,
 			el( c.SelectControl, {
-				label: __( 'Width', 'lumena-slider' ),
+				label: __( 'Width', 'lumena-blocks' ),
 				help: widthHelp[ widthValue ],
 				value: widthValue,
 				options: [
-					{ label: __( 'Default', 'lumena-slider' ), value: 'default' },
-					{ label: __( 'Wide', 'lumena-slider' ), value: 'wide' },
-					{ label: __( 'Full width', 'lumena-slider' ), value: 'full' },
-					{ label: __( 'Custom', 'lumena-slider' ), value: 'custom' },
+					{ label: __( 'Default', 'lumena-blocks' ), value: 'default' },
+					{ label: __( 'Wide', 'lumena-blocks' ), value: 'wide' },
+					{ label: __( 'Full width', 'lumena-blocks' ), value: 'full' },
+					{ label: __( 'Custom', 'lumena-blocks' ), value: 'custom' },
 				],
 				onChange: onWidthChange,
 				__nextHasNoMarginBottom: true,
@@ -905,7 +905,7 @@
 					{ style: { marginTop: '12px' } },
 					UnitControl
 						? el( UnitControl, {
-								label: __( 'Custom width', 'lumena-slider' ),
+								label: __( 'Custom width', 'lumena-blocks' ),
 								value: attributes.customWidth,
 								units: [
 									{ value: 'px', label: 'px', default: 1000 },
@@ -919,7 +919,7 @@
 								__next40pxDefaultSize: true,
 						  } )
 						: el( c.TextControl, {
-								label: __( 'Custom width (e.g. 1000px, 80%)', 'lumena-slider' ),
+								label: __( 'Custom width (e.g. 1000px, 80%)', 'lumena-blocks' ),
 								value: attributes.customWidth,
 								onChange: function ( v ) {
 									setAttributes( { customWidth: v } );
@@ -962,26 +962,26 @@
 
 		var modePanel = el(
 			c.PanelBody,
-			{ title: __( 'Mode', 'lumena-slider' ), initialOpen: true },
+			{ title: __( 'Mode', 'lumena-blocks' ), initialOpen: true },
 			el(
 				'div',
-				{ role: 'group', 'aria-label': __( 'Mode', 'lumena-slider' ), style: { display: 'flex', gap: '8px' } },
-				modeOption( 'slider', __( 'Slider', 'lumena-slider' ) ),
-				modeOption( 'carousel', __( 'Carousel', 'lumena-slider' ) )
+				{ role: 'group', 'aria-label': __( 'Mode', 'lumena-blocks' ), style: { display: 'flex', gap: '8px' } },
+				modeOption( 'slider', __( 'Slider', 'lumena-blocks' ) ),
+				modeOption( 'carousel', __( 'Carousel', 'lumena-blocks' ) )
 			),
 			el(
 				'p',
 				{ className: 'components-base-control__help', style: { margin: '8px 0 0' } },
 				isCarousel
-					? __( 'Several slides at once. The editor shows one slide at a time; the carousel layout is applied on the frontend.', 'lumena-slider' )
-					: __( 'One slide at a time.', 'lumena-slider' )
+					? __( 'Several slides at once. The editor shows one slide at a time; the carousel layout is applied on the frontend.', 'lumena-blocks' )
+					: __( 'One slide at a time.', 'lumena-blocks' )
 			),
 			isCarousel && gap(),
 			perViewField,
 			isCarousel &&
 				el( c.RangeControl, {
-					label: __( 'Slides to scroll', 'lumena-slider' ),
-					help: __( 'How many slides move with each step.', 'lumena-slider' ),
+					label: __( 'Slides to scroll', 'lumena-blocks' ),
+					help: __( 'How many slides move with each step.', 'lumena-blocks' ),
 					value: attributes.slidesToScroll,
 					min: 1,
 					max: 8,
@@ -993,7 +993,7 @@
 			isCarousel && gap(),
 			isCarousel &&
 				el( c.RangeControl, {
-					label: __( 'Gap between slides (px)', 'lumena-slider' ),
+					label: __( 'Gap between slides (px)', 'lumena-blocks' ),
 					value: attributes.gap,
 					min: 0,
 					max: 100,
@@ -1008,13 +1008,13 @@
 
 		var layoutPanel = el(
 			c.PanelBody,
-			{ title: __( 'Layout', 'lumena-slider' ), initialOpen: true },
+			{ title: __( 'Layout', 'lumena-blocks' ), initialOpen: true },
 			widthControls,
 			heightControls,
 			el( 'div', { style: { height: '16px' } } ),
 			el( c.ToggleControl, {
-				label: __( 'Load images when needed', 'lumena-slider' ),
-				help: __( 'The images of the other slides load shortly before they are shown, not all with the page. Best with many slides.', 'lumena-slider' ),
+				label: __( 'Load images when needed', 'lumena-blocks' ),
+				help: __( 'The images of the other slides load shortly before they are shown, not all with the page. Best with many slides.', 'lumena-blocks' ),
 				checked: attributes.lazyImages !== false,
 				onChange: function ( v ) {
 					setAttributes( { lazyImages: v } );
@@ -1027,23 +1027,23 @@
 
 		var transitionsPanel = el(
 			c.PanelBody,
-			{ title: __( 'Transitions', 'lumena-slider' ), initialOpen: false },
+			{ title: __( 'Transitions', 'lumena-blocks' ), initialOpen: false },
 			el( TransitionPreview, { attributes: attributes } ),
 			el( c.SelectControl, {
-				label: __( 'Effect', 'lumena-slider' ),
-				help: isCarousel ? __( 'Carousel mode always uses the slide effect.', 'lumena-slider' ) : undefined,
+				label: __( 'Effect', 'lumena-blocks' ),
+				help: isCarousel ? __( 'Carousel mode always uses the slide effect.', 'lumena-blocks' ) : undefined,
 				disabled: isCarousel,
 				value: attributes.effect,
 				options: [
-					{ label: __( 'Slide', 'lumena-slider' ), value: 'slide' },
-					{ label: __( 'Fade', 'lumena-slider' ), value: 'fade' },
-					{ label: __( 'Zoom in', 'lumena-slider' ), value: 'zoom-in' },
-					{ label: __( 'Zoom out', 'lumena-slider' ), value: 'zoom-out' },
-					{ label: __( 'Vertical slide', 'lumena-slider' ), value: 'slide-vertical' },
-					{ label: __( 'Cover (new slide slides over)', 'lumena-slider' ), value: 'cover' },
-					{ label: __( 'Reveal (current slide slides away)', 'lumena-slider' ), value: 'reveal' },
-					{ label: __( 'Wipe', 'lumena-slider' ), value: 'wipe' },
-					{ label: __( 'Flip (3D)', 'lumena-slider' ), value: 'flip' },
+					{ label: __( 'Slide', 'lumena-blocks' ), value: 'slide' },
+					{ label: __( 'Fade', 'lumena-blocks' ), value: 'fade' },
+					{ label: __( 'Zoom in', 'lumena-blocks' ), value: 'zoom-in' },
+					{ label: __( 'Zoom out', 'lumena-blocks' ), value: 'zoom-out' },
+					{ label: __( 'Vertical slide', 'lumena-blocks' ), value: 'slide-vertical' },
+					{ label: __( 'Cover (new slide slides over)', 'lumena-blocks' ), value: 'cover' },
+					{ label: __( 'Reveal (current slide slides away)', 'lumena-blocks' ), value: 'reveal' },
+					{ label: __( 'Wipe', 'lumena-blocks' ), value: 'wipe' },
+					{ label: __( 'Flip (3D)', 'lumena-blocks' ), value: 'flip' },
 				],
 				onChange: function ( v ) {
 					setAttributes( { effect: v } );
@@ -1053,7 +1053,7 @@
 			} ),
 			gap(),
 			el( c.RangeControl, {
-				label: __( 'Duration (ms)', 'lumena-slider' ),
+				label: __( 'Duration (ms)', 'lumena-blocks' ),
 				value: attributes.speed,
 				min: 100,
 				max: 2000,
@@ -1065,14 +1065,14 @@
 			} ),
 			gap(),
 			el( c.SelectControl, {
-				label: __( 'Easing', 'lumena-slider' ),
+				label: __( 'Easing', 'lumena-blocks' ),
 				value: attributes.easing || 'ease',
 				options: [
-					{ label: __( 'Ease', 'lumena-slider' ), value: 'ease' },
-					{ label: __( 'Linear', 'lumena-slider' ), value: 'linear' },
-					{ label: __( 'Ease in-out', 'lumena-slider' ), value: 'ease-in-out' },
-					{ label: __( 'Smooth', 'lumena-slider' ), value: 'smooth' },
-					{ label: __( 'Slight bounce', 'lumena-slider' ), value: 'bounce' },
+					{ label: __( 'Ease', 'lumena-blocks' ), value: 'ease' },
+					{ label: __( 'Linear', 'lumena-blocks' ), value: 'linear' },
+					{ label: __( 'Ease in-out', 'lumena-blocks' ), value: 'ease-in-out' },
+					{ label: __( 'Smooth', 'lumena-blocks' ), value: 'smooth' },
+					{ label: __( 'Slight bounce', 'lumena-blocks' ), value: 'bounce' },
 				],
 				onChange: function ( v ) {
 					setAttributes( { easing: v } );
@@ -1082,17 +1082,17 @@
 			} ),
 			gap(),
 			el( c.SelectControl, {
-				label: __( 'Content entrance', 'lumena-slider' ),
+				label: __( 'Content entrance', 'lumena-blocks' ),
 				help:
 					attributes.contentAnimation !== 'none'
-						? __( 'The blocks of a slide appear one after the other each time it becomes active. Disabled for visitors who prefer reduced motion.', 'lumena-slider' )
+						? __( 'The blocks of a slide appear one after the other each time it becomes active. Disabled for visitors who prefer reduced motion.', 'lumena-blocks' )
 						: undefined,
 				value: attributes.contentAnimation || 'none',
 				options: [
-					{ label: __( 'None', 'lumena-slider' ), value: 'none' },
-					{ label: __( 'Fade up', 'lumena-slider' ), value: 'fade-up' },
-					{ label: __( 'Fade', 'lumena-slider' ), value: 'fade' },
-					{ label: __( 'Zoom', 'lumena-slider' ), value: 'zoom' },
+					{ label: __( 'None', 'lumena-blocks' ), value: 'none' },
+					{ label: __( 'Fade up', 'lumena-blocks' ), value: 'fade-up' },
+					{ label: __( 'Fade', 'lumena-blocks' ), value: 'fade' },
+					{ label: __( 'Zoom', 'lumena-blocks' ), value: 'zoom' },
 				],
 				onChange: function ( v ) {
 					setAttributes( { contentAnimation: v } );
@@ -1103,7 +1103,7 @@
 			attributes.contentAnimation !== 'none' && gap(),
 			attributes.contentAnimation !== 'none' &&
 				el( c.RangeControl, {
-					label: __( 'Content animation duration (ms)', 'lumena-slider' ),
+					label: __( 'Content animation duration (ms)', 'lumena-blocks' ),
 					value: attributes.contentAnimDuration,
 					min: 200,
 					max: 2000,
@@ -1116,7 +1116,7 @@
 			attributes.contentAnimation !== 'none' && gap(),
 			attributes.contentAnimation !== 'none' &&
 				el( c.RangeControl, {
-					label: __( 'Delay between blocks (ms)', 'lumena-slider' ),
+					label: __( 'Delay between blocks (ms)', 'lumena-blocks' ),
 					value: attributes.contentAnimStagger,
 					min: 0,
 					max: 500,
@@ -1127,13 +1127,13 @@
 					__nextHasNoMarginBottom: true,
 				} ),
 			gap(),
-			sectionTitle( __( 'Autoplay & loop', 'lumena-slider' ) ),
+			sectionTitle( __( 'Autoplay & loop', 'lumena-blocks' ) ),
 			el( c.ToggleControl, {
-				label: __( 'Loop', 'lumena-slider' ),
+				label: __( 'Loop', 'lumena-blocks' ),
 				help:
 					isCarousel || attributes.effect === 'slide'
-						? __( 'After the last slide comes the first one, moving on in the same direction.', 'lumena-slider' )
-						: __( 'After the last slide, go back to the first one.', 'lumena-slider' ),
+						? __( 'After the last slide comes the first one, moving on in the same direction.', 'lumena-blocks' )
+						: __( 'After the last slide, go back to the first one.', 'lumena-blocks' ),
 				checked: attributes.loop,
 				onChange: function ( v ) {
 					setAttributes( { loop: v } );
@@ -1142,8 +1142,8 @@
 			} ),
 			gap( 12 ),
 			el( c.ToggleControl, {
-				label: __( 'Mouse wheel', 'lumena-slider' ),
-				help: __( 'The mouse wheel or the touchpad changes slide while the pointer is over the slider. At the first and last slide (without loop) the page scrolls.', 'lumena-slider' ),
+				label: __( 'Mouse wheel', 'lumena-blocks' ),
+				help: __( 'The mouse wheel or the touchpad changes slide while the pointer is over the slider. At the first and last slide (without loop) the page scrolls.', 'lumena-blocks' ),
 				checked: !! attributes.wheel,
 				onChange: function ( v ) {
 					setAttributes( { wheel: v } );
@@ -1152,7 +1152,7 @@
 			} ),
 			gap( 12 ),
 			el( c.ToggleControl, {
-				label: __( 'Autoplay', 'lumena-slider' ),
+				label: __( 'Autoplay', 'lumena-blocks' ),
 				checked: attributes.autoplay,
 				onChange: function ( v ) {
 					setAttributes( { autoplay: v } );
@@ -1162,7 +1162,7 @@
 			attributes.autoplay && gap( 12 ),
 			attributes.autoplay &&
 				el( c.RangeControl, {
-					label: __( 'Interval (ms)', 'lumena-slider' ),
+					label: __( 'Interval (ms)', 'lumena-blocks' ),
 					value: attributes.interval,
 					min: 1000,
 					max: 20000,
@@ -1175,7 +1175,7 @@
 			attributes.autoplay && gap( 12 ),
 			attributes.autoplay &&
 				el( c.ToggleControl, {
-					label: __( 'Pause on hover', 'lumena-slider' ),
+					label: __( 'Pause on hover', 'lumena-blocks' ),
 					checked: attributes.pauseOnHover,
 					onChange: function ( v ) {
 						setAttributes( { pauseOnHover: v } );
@@ -1210,20 +1210,20 @@
 				'div',
 				{ className: 'lumena-nav-colors', style: { margin: '16px -16px -16px' } },
 				el( be.PanelColorSettings, {
-					title: __( 'Colors', 'lumena-slider' ),
+					title: __( 'Colors', 'lumena-blocks' ),
 					className: className,
 					initialOpen: false,
 					colorSettings: colorSettings( items, '' ),
 				} ),
 				el( be.PanelColorSettings, {
-					title: __( 'Colors on dark slides', 'lumena-slider' ),
+					title: __( 'Colors on dark slides', 'lumena-blocks' ),
 					className: className + '-dark',
 					initialOpen: false,
 					colorSettings: colorSettings( items, 'Dark' ),
 					children: el(
 						'p',
 						{ className: 'components-base-control__help', style: { gridColumn: '1 / -1', margin: 0 } },
-						__( 'Used while a slide with "Dark background" is active. Empty colors fall back to light defaults.', 'lumena-slider' )
+						__( 'Used while a slide with "Dark background" is active. Empty colors fall back to light defaults.', 'lumena-blocks' )
 					),
 				} )
 			);
@@ -1234,14 +1234,14 @@
 			el(
 				'p',
 				{ className: 'components-base-control__help', style: { margin: '12px 0 0' } },
-				__( 'Arrows and dots share the same position, so they are grouped together.', 'lumena-slider' )
+				__( 'Arrows and dots share the same position, so they are grouped together.', 'lumena-blocks' )
 			);
 
 		var arrowsPanel = el(
 			c.PanelBody,
-			{ title: __( 'Arrows', 'lumena-slider' ), initialOpen: false },
+			{ title: __( 'Arrows', 'lumena-blocks' ), initialOpen: false },
 			el( c.ToggleControl, {
-				label: __( 'Show arrows', 'lumena-slider' ),
+				label: __( 'Show arrows', 'lumena-blocks' ),
 				checked: attributes.showArrows,
 				onChange: function ( v ) {
 					setAttributes( { showArrows: v } );
@@ -1254,7 +1254,7 @@
 					null,
 					gap(),
 					el( c.RangeControl, {
-						label: __( 'Size (px)', 'lumena-slider' ),
+						label: __( 'Size (px)', 'lumena-blocks' ),
 						value: attributes.arrowsSize || 44,
 						min: 24,
 						max: 80,
@@ -1267,13 +1267,13 @@
 					} ),
 					gap(),
 					segmented(
-						__( 'Horizontal position', 'lumena-slider' ),
+						__( 'Horizontal position', 'lumena-blocks' ),
 						navCfg.aH,
 						[
-							{ label: __( 'Left', 'lumena-slider' ), value: 'left' },
-							{ label: __( 'Center', 'lumena-slider' ), value: 'center' },
-							{ label: __( 'Right', 'lumena-slider' ), value: 'right' },
-							{ label: __( 'Apart', 'lumena-slider' ), value: 'apart' },
+							{ label: __( 'Left', 'lumena-blocks' ), value: 'left' },
+							{ label: __( 'Center', 'lumena-blocks' ), value: 'center' },
+							{ label: __( 'Right', 'lumena-blocks' ), value: 'right' },
+							{ label: __( 'Apart', 'lumena-blocks' ), value: 'apart' },
 						],
 						function ( v ) {
 							setNav( { arrowsH: v } );
@@ -1281,12 +1281,12 @@
 					),
 					gap(),
 					segmented(
-						__( 'Vertical position', 'lumena-slider' ),
+						__( 'Vertical position', 'lumena-blocks' ),
 						navCfg.aV,
 						[
-							{ label: __( 'Top', 'lumena-slider' ), value: 'top' },
-							{ label: __( 'Center', 'lumena-slider' ), value: 'center' },
-							{ label: __( 'Bottom', 'lumena-slider' ), value: 'bottom' },
+							{ label: __( 'Top', 'lumena-blocks' ), value: 'top' },
+							{ label: __( 'Center', 'lumena-blocks' ), value: 'center' },
+							{ label: __( 'Bottom', 'lumena-blocks' ), value: 'bottom' },
 						],
 						function ( v ) {
 							setNav( { arrowsV: v } );
@@ -1294,8 +1294,8 @@
 					),
 					gap(),
 					el( c.ToggleControl, {
-						label: __( 'Outside the slides', 'lumena-slider' ),
-						help: __( 'Place the arrows outside the slide content area (beside, above or below).', 'lumena-slider' ),
+						label: __( 'Outside the slides', 'lumena-blocks' ),
+						help: __( 'Place the arrows outside the slide content area (beside, above or below).', 'lumena-blocks' ),
 						checked: navCfg.aOut,
 						onChange: function ( v ) {
 							setNav( { arrowsOutside: v } );
@@ -1304,31 +1304,31 @@
 					} ),
 					gap(),
 					el( c.RangeControl, {
-						label: __( 'Opacity (%)', 'lumena-slider' ),
+						label: __( 'Opacity (%)', 'lumena-blocks' ),
 						value: attributes.arrowsOpacity === undefined ? 100 : attributes.arrowsOpacity,
 						min: 10,
 						max: 100,
 						onChange: function ( v ) {
 							setAttributes( { arrowsOpacity: v === undefined ? 100 : v } );
 						},
-						help: __( 'Arrows become fully opaque on hover.', 'lumena-slider' ),
+						help: __( 'Arrows become fully opaque on hover.', 'lumena-blocks' ),
 						__nextHasNoMarginBottom: true,
 					} ),
 					groupedNote,
 					colorGroups( 'lumena-arrows-colors', [
-						[ 'arrowBg', __( 'Background', 'lumena-slider' ) ],
-						[ 'arrowColor', __( 'Icon', 'lumena-slider' ) ],
-						[ 'arrowHoverBg', __( 'Background (hover)', 'lumena-slider' ) ],
-						[ 'arrowHoverColor', __( 'Icon (hover)', 'lumena-slider' ) ],
+						[ 'arrowBg', __( 'Background', 'lumena-blocks' ) ],
+						[ 'arrowColor', __( 'Icon', 'lumena-blocks' ) ],
+						[ 'arrowHoverBg', __( 'Background (hover)', 'lumena-blocks' ) ],
+						[ 'arrowHoverColor', __( 'Icon (hover)', 'lumena-blocks' ) ],
 					] )
 				)
 		);
 
 		var dotsPanel = el(
 			c.PanelBody,
-			{ title: __( 'Dots', 'lumena-slider' ), initialOpen: false },
+			{ title: __( 'Dots', 'lumena-blocks' ), initialOpen: false },
 			el( c.ToggleControl, {
-				label: __( 'Show dots', 'lumena-slider' ),
+				label: __( 'Show dots', 'lumena-blocks' ),
 				checked: attributes.showDots,
 				onChange: function ( v ) {
 					setAttributes( { showDots: v } );
@@ -1341,11 +1341,11 @@
 					null,
 					gap(),
 					segmented(
-						__( 'Style', 'lumena-slider' ),
+						__( 'Style', 'lumena-blocks' ),
 						attributes.dotStyle || 'dots',
 						[
-							{ label: __( 'Dots', 'lumena-slider' ), value: 'dots' },
-							{ label: __( 'Pills', 'lumena-slider' ), value: 'pills' },
+							{ label: __( 'Dots', 'lumena-blocks' ), value: 'dots' },
+							{ label: __( 'Pills', 'lumena-blocks' ), value: 'pills' },
 						],
 						function ( v ) {
 							setAttributes( { dotStyle: v } );
@@ -1353,7 +1353,7 @@
 					),
 					gap(),
 					el( c.RangeControl, {
-						label: __( 'Size (px)', 'lumena-slider' ),
+						label: __( 'Size (px)', 'lumena-blocks' ),
 						value: attributes.dotsSize || ( attributes.dotStyle === 'pills' ? 10 : 12 ),
 						min: 6,
 						max: 24,
@@ -1366,12 +1366,12 @@
 					} ),
 					gap(),
 					segmented(
-						__( 'Horizontal position', 'lumena-slider' ),
+						__( 'Horizontal position', 'lumena-blocks' ),
 						navCfg.dH,
 						[
-							{ label: __( 'Left', 'lumena-slider' ), value: 'left' },
-							{ label: __( 'Center', 'lumena-slider' ), value: 'center' },
-							{ label: __( 'Right', 'lumena-slider' ), value: 'right' },
+							{ label: __( 'Left', 'lumena-blocks' ), value: 'left' },
+							{ label: __( 'Center', 'lumena-blocks' ), value: 'center' },
+							{ label: __( 'Right', 'lumena-blocks' ), value: 'right' },
 						],
 						function ( v ) {
 							setNav( { dotsH: v } );
@@ -1379,11 +1379,11 @@
 					),
 					gap(),
 					segmented(
-						__( 'Vertical position', 'lumena-slider' ),
+						__( 'Vertical position', 'lumena-blocks' ),
 						navCfg.dV,
 						[
-							{ label: __( 'Top', 'lumena-slider' ), value: 'top' },
-							{ label: __( 'Bottom', 'lumena-slider' ), value: 'bottom' },
+							{ label: __( 'Top', 'lumena-blocks' ), value: 'top' },
+							{ label: __( 'Bottom', 'lumena-blocks' ), value: 'bottom' },
 						],
 						function ( v ) {
 							setNav( { dotsV: v } );
@@ -1391,7 +1391,7 @@
 					),
 					gap(),
 					el( c.RangeControl, {
-						label: __( 'Opacity (%)', 'lumena-slider' ),
+						label: __( 'Opacity (%)', 'lumena-blocks' ),
 						value: attributes.dotsOpacity === undefined ? 100 : attributes.dotsOpacity,
 						min: 10,
 						max: 100,
@@ -1402,8 +1402,8 @@
 					} ),
 					groupedNote,
 					colorGroups( 'lumena-dots-colors', [
-						[ 'dotColor', __( 'Dot', 'lumena-slider' ) ],
-						[ 'dotActiveColor', __( 'Active dot', 'lumena-slider' ) ],
+						[ 'dotColor', __( 'Dot', 'lumena-blocks' ) ],
+						[ 'dotActiveColor', __( 'Active dot', 'lumena-blocks' ) ],
 					] )
 				)
 		);

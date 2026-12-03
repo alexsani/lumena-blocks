@@ -334,8 +334,8 @@
 			innerProps( a ),
 			{
 				template: [
-					[ 'core/heading', { placeholder: __( 'Slide title', 'lumena-slider' ) } ],
-					[ 'core/paragraph', { placeholder: __( 'Type or add blocks…', 'lumena-slider' ) } ],
+					[ 'core/heading', { placeholder: __( 'Slide title', 'lumena-blocks' ) } ],
+					[ 'core/paragraph', { placeholder: __( 'Type or add blocks…', 'lumena-blocks' ) } ],
 				],
 				templateLock: false,
 			}
@@ -358,7 +358,7 @@
 				allowedTypes: ALLOWED_MEDIA,
 				accept: 'image/*',
 				onSelect: onSelectImage,
-				name: a.bgImageUrl ? __( 'Replace background', 'lumena-slider' ) : __( 'Background image', 'lumena-slider' ),
+				name: a.bgImageUrl ? __( 'Replace background', 'lumena-blocks' ) : __( 'Background image', 'lumena-blocks' ),
 				onReset: a.bgImageUrl ? removeImage : undefined,
 			} ),
 			el(
@@ -367,7 +367,7 @@
 				el( c.ToolbarButton, {
 					ref: setLinkAnchor,
 					icon: 'admin-links',
-					label: a.link ? __( 'Edit slide link', 'lumena-slider' ) : __( 'Link the whole slide', 'lumena-slider' ),
+					label: a.link ? __( 'Edit slide link', 'lumena-blocks' ) : __( 'Link the whole slide', 'lumena-blocks' ),
 					isPressed: !! a.link,
 					onClick: function () {
 						setLinkOpen( ! isLinkOpen );
@@ -376,7 +376,7 @@
 				a.link &&
 					el( c.ToolbarButton, {
 						icon: 'editor-unlink',
-						label: __( 'Remove slide link', 'lumena-slider' ),
+						label: __( 'Remove slide link', 'lumena-blocks' ),
 						onClick: removeLink,
 					} )
 			)
@@ -410,7 +410,7 @@
 							'div',
 							{ style: { padding: '12px', minWidth: '260px' } },
 							el( c.TextControl, {
-								label: __( 'URL', 'lumena-slider' ),
+								label: __( 'URL', 'lumena-blocks' ),
 								type: 'url',
 								value: a.link,
 								onChange: function ( v ) {
@@ -425,9 +425,9 @@
 
 		var linkPanel = el(
 			c.PanelBody,
-			{ title: __( 'Link', 'lumena-slider' ), initialOpen: !! a.link },
+			{ title: __( 'Link', 'lumena-blocks' ), initialOpen: !! a.link },
 			el( c.TextControl, {
-				label: __( 'URL', 'lumena-slider' ),
+				label: __( 'URL', 'lumena-blocks' ),
 				type: 'url',
 				value: a.link,
 				placeholder: 'https://',
@@ -439,7 +439,7 @@
 			} ),
 			a.link &&
 				el( c.ToggleControl, {
-					label: __( 'Open in new tab', 'lumena-slider' ),
+					label: __( 'Open in new tab', 'lumena-blocks' ),
 					checked: a.linkOpensInNewTab,
 					onChange: function ( v ) {
 						setAttributes( { linkOpensInNewTab: v } );
@@ -448,8 +448,8 @@
 				} ),
 			a.link &&
 				el( c.TextControl, {
-					label: __( 'Accessible label', 'lumena-slider' ),
-					help: __( 'Read by screen readers instead of the URL, e.g. "Discover the new collection".', 'lumena-slider' ),
+					label: __( 'Accessible label', 'lumena-blocks' ),
+					help: __( 'Read by screen readers instead of the URL, e.g. "Discover the new collection".', 'lumena-blocks' ),
 					value: a.linkLabel,
 					onChange: function ( v ) {
 						setAttributes( { linkLabel: v } );
@@ -482,7 +482,7 @@
 		var imageField = el( ResponsiveField, {
 			attributes: a,
 			setAttributes: setAttributes,
-			label: __( 'Image', 'lumena-slider' ),
+			label: __( 'Image', 'lumena-blocks' ),
 			keys: { desktop: 'bgImageUrl', tablet: 'bgTabletImageUrl', mobile: 'bgMobileImageUrl' },
 			defaults: { desktop: undefined, tablet: undefined, mobile: undefined },
 			inherits: true,
@@ -491,13 +491,13 @@
 				tablet: { bgTabletImageId: undefined },
 				mobile: { bgMobileImageId: undefined },
 			},
-			resetLabel: { desktop: __( 'Remove image', 'lumena-slider' ) },
+			resetLabel: { desktop: __( 'Remove image', 'lumena-blocks' ) },
 			render: function ( value, onChange, placeholder, device, inheritedValue ) {
 				if ( device !== 'desktop' && ! hasImage ) {
 					return el(
 						'p',
 						{ className: 'components-base-control__help', style: { margin: 0 } },
-						__( 'Select a desktop image first.', 'lumena-slider' )
+						__( 'Select a desktop image first.', 'lumena-blocks' )
 					);
 				}
 				var keys = IMAGE_KEYS[ device ];
@@ -519,11 +519,11 @@
 						},
 						!! value,
 						{
-							change: __( 'Change image', 'lumena-slider' ),
+							change: __( 'Change image', 'lumena-blocks' ),
 							select:
 								device === 'desktop'
-									? __( 'Select image', 'lumena-slider' )
-									: __( 'Use a different image', 'lumena-slider' ),
+									? __( 'Select image', 'lumena-blocks' )
+									: __( 'Use a different image', 'lumena-blocks' ),
 						}
 					)
 				);
@@ -535,7 +535,7 @@
 			el( ResponsiveField, {
 				attributes: a,
 				setAttributes: setAttributes,
-				label: __( 'Focal point', 'lumena-slider' ),
+				label: __( 'Focal point', 'lumena-blocks' ),
 				keys: { desktop: 'focalPoint', tablet: 'focalPointTablet', mobile: 'focalPointMobile' },
 				defaults: { desktop: DEFAULT_FOCAL, tablet: undefined, mobile: undefined },
 				inherits: true,
@@ -552,11 +552,11 @@
 			} );
 
 		var LAYOUT_OPTIONS = [
-			{ label: __( 'Whole slide', 'lumena-slider' ), value: 'full' },
-			{ label: __( 'Right side', 'lumena-slider' ), value: 'right' },
-			{ label: __( 'Left side', 'lumena-slider' ), value: 'left' },
-			{ label: __( 'Bottom', 'lumena-slider' ), value: 'bottom' },
-			{ label: __( 'Top', 'lumena-slider' ), value: 'top' },
+			{ label: __( 'Whole slide', 'lumena-blocks' ), value: 'full' },
+			{ label: __( 'Right side', 'lumena-blocks' ), value: 'right' },
+			{ label: __( 'Left side', 'lumena-blocks' ), value: 'left' },
+			{ label: __( 'Bottom', 'lumena-blocks' ), value: 'bottom' },
+			{ label: __( 'Top', 'lumena-blocks' ), value: 'top' },
 		];
 
 		var layoutField =
@@ -564,17 +564,17 @@
 			el( ResponsiveField, {
 				attributes: a,
 				setAttributes: setAttributes,
-				label: __( 'Position', 'lumena-slider' ),
+				label: __( 'Position', 'lumena-blocks' ),
 				keys: { desktop: 'bgLayout', tablet: 'bgLayoutTablet', mobile: 'bgLayoutMobile' },
 				defaults: { desktop: 'full', tablet: '', mobile: '' },
 				inherits: true,
 				help: {
-					desktop: __( 'Place the image on one part of the slide, fading towards the content.', 'lumena-slider' ),
+					desktop: __( 'Place the image on one part of the slide, fading towards the content.', 'lumena-blocks' ),
 				},
 				render: function ( value, onChange, placeholder, device ) {
 					var options = device === 'desktop'
 						? LAYOUT_OPTIONS
-						: [ { label: __( 'Same as larger screen', 'lumena-slider' ), value: '' } ].concat( LAYOUT_OPTIONS );
+						: [ { label: __( 'Same as larger screen', 'lumena-blocks' ), value: '' } ].concat( LAYOUT_OPTIONS );
 					return el( c.SelectControl, {
 						label: '',
 						hideLabelFromVision: true,
@@ -596,11 +596,11 @@
 				el( ResponsiveField, {
 					attributes: a,
 					setAttributes: setAttributes,
-					label: __( 'Area size', 'lumena-slider' ),
+					label: __( 'Area size', 'lumena-blocks' ),
 					keys: { desktop: 'bgArea', tablet: 'bgAreaTablet', mobile: 'bgAreaMobile' },
 					defaults: { desktop: '60%', tablet: '', mobile: '' },
 					inherits: true,
-					help: { desktop: __( 'Width for left/right, height for top/bottom.', 'lumena-slider' ) },
+					help: { desktop: __( 'Width for left/right, height for top/bottom.', 'lumena-blocks' ) },
 					render: function ( value, onChange, placeholder ) {
 						if ( ! UnitControl ) {
 							return el( c.TextControl, {
@@ -628,9 +628,9 @@
 						} );
 					},
 				} ),
-				range( __( 'Fade length (%)', 'lumena-slider' ), a.bgFade, 0, 100, 1, function ( v ) {
+				range( __( 'Fade length (%)', 'lumena-blocks' ), a.bgFade, 0, 100, 1, function ( v ) {
 					setAttributes( { bgFade: v === undefined ? 50 : v } );
-				}, __( 'How much of the image area fades towards the content. 0 = hard edge.', 'lumena-slider' ) ),
+				}, __( 'How much of the image area fades towards the content. 0 = hard edge.', 'lumena-blocks' ) ),
 				spacer()
 			);
 
@@ -639,7 +639,7 @@
 			el( ResponsiveField, {
 				attributes: a,
 				setAttributes: setAttributes,
-				label: __( 'Size', 'lumena-slider' ),
+				label: __( 'Size', 'lumena-blocks' ),
 				keys: { desktop: 'bgSize', tablet: 'bgSizeTablet', mobile: 'bgSizeMobile' },
 				defaults: { desktop: 'cover', tablet: '', mobile: '' },
 				inherits: true,
@@ -651,13 +651,13 @@
 				render: function ( value, onChange, placeholder, device ) {
 					var customKey = { desktop: 'bgSizeCustom', tablet: 'bgSizeCustomTablet', mobile: 'bgSizeCustomMobile' }[ device ];
 					var options = [
-						{ label: __( 'Cover (fill the slide)', 'lumena-slider' ), value: 'cover' },
-						{ label: __( 'Contain (whole image visible)', 'lumena-slider' ), value: 'contain' },
-						{ label: __( 'Original size', 'lumena-slider' ), value: 'auto' },
-						{ label: __( 'Custom', 'lumena-slider' ), value: 'custom' },
+						{ label: __( 'Cover (fill the slide)', 'lumena-blocks' ), value: 'cover' },
+						{ label: __( 'Contain (whole image visible)', 'lumena-blocks' ), value: 'contain' },
+						{ label: __( 'Original size', 'lumena-blocks' ), value: 'auto' },
+						{ label: __( 'Custom', 'lumena-blocks' ), value: 'custom' },
 					];
 					if ( device !== 'desktop' ) {
-						options.unshift( { label: __( 'Same as larger screen', 'lumena-slider' ), value: '' } );
+						options.unshift( { label: __( 'Same as larger screen', 'lumena-blocks' ), value: '' } );
 					}
 					function setCustom( v ) {
 						var update = {};
@@ -689,8 +689,8 @@
 								{ style: { marginTop: '12px' } },
 								UnitControl
 									? el( UnitControl, {
-											label: __( 'Custom width', 'lumena-slider' ),
-											help: __( 'Height follows the image ratio.', 'lumena-slider' ),
+											label: __( 'Custom width', 'lumena-blocks' ),
+											help: __( 'Height follows the image ratio.', 'lumena-blocks' ),
 											value: a[ customKey ],
 											units: [
 												{ value: '%', label: '%', default: 100 },
@@ -703,7 +703,7 @@
 											__next40pxDefaultSize: true,
 									  } )
 									: el( c.TextControl, {
-											label: __( 'Custom width (e.g. 50%, 600px)', 'lumena-slider' ),
+											label: __( 'Custom width (e.g. 50%, 600px)', 'lumena-blocks' ),
 											value: a[ customKey ],
 											onChange: setCustom,
 									  } )
@@ -716,21 +716,21 @@
 
 		var contentPanel = el(
 			c.PanelBody,
-			{ title: __( 'Content', 'lumena-slider' ), initialOpen: true },
+			{ title: __( 'Content', 'lumena-blocks' ), initialOpen: true },
 			el( c.SelectControl, {
-				label: __( 'Content width', 'lumena-slider' ),
+				label: __( 'Content width', 'lumena-blocks' ),
 				help: {
-					full: __( 'The content uses the whole slide width.', 'lumena-slider' ),
-					content: __( 'Content centered at the theme content width; the background stays full width.', 'lumena-slider' ),
-					wide: __( 'Content centered at the theme wide width; the background stays full width.', 'lumena-slider' ),
-					custom: __( 'Content centered at a custom maximum width; the background stays full width.', 'lumena-slider' ),
+					full: __( 'The content uses the whole slide width.', 'lumena-blocks' ),
+					content: __( 'Content centered at the theme content width; the background stays full width.', 'lumena-blocks' ),
+					wide: __( 'Content centered at the theme wide width; the background stays full width.', 'lumena-blocks' ),
+					custom: __( 'Content centered at a custom maximum width; the background stays full width.', 'lumena-blocks' ),
 				}[ a.contentWidth || 'full' ],
 				value: a.contentWidth || 'full',
 				options: [
-					{ label: __( 'Full', 'lumena-slider' ), value: 'full' },
-					{ label: __( 'Theme content width', 'lumena-slider' ), value: 'content' },
-					{ label: __( 'Theme wide width', 'lumena-slider' ), value: 'wide' },
-					{ label: __( 'Custom', 'lumena-slider' ), value: 'custom' },
+					{ label: __( 'Full', 'lumena-blocks' ), value: 'full' },
+					{ label: __( 'Theme content width', 'lumena-blocks' ), value: 'content' },
+					{ label: __( 'Theme wide width', 'lumena-blocks' ), value: 'wide' },
+					{ label: __( 'Custom', 'lumena-blocks' ), value: 'custom' },
 				],
 				onChange: function ( v ) {
 					setAttributes( { contentWidth: v } );
@@ -744,7 +744,7 @@
 					{ style: { marginTop: '12px' } },
 					UnitControl
 						? el( UnitControl, {
-								label: __( 'Maximum content width', 'lumena-slider' ),
+								label: __( 'Maximum content width', 'lumena-blocks' ),
 								value: a.contentWidthCustom,
 								units: [
 									{ value: 'px', label: 'px', default: 1180 },
@@ -758,7 +758,7 @@
 								__next40pxDefaultSize: true,
 						  } )
 						: el( c.TextControl, {
-								label: __( 'Maximum content width (e.g. 1180px)', 'lumena-slider' ),
+								label: __( 'Maximum content width (e.g. 1180px)', 'lumena-blocks' ),
 								value: a.contentWidthCustom,
 								onChange: function ( v ) {
 									setAttributes( { contentWidthCustom: v } );
@@ -767,12 +767,12 @@
 				),
 			gap(),
 			segmented(
-				__( 'Vertical alignment', 'lumena-slider' ),
+				__( 'Vertical alignment', 'lumena-blocks' ),
 				a.verticalAlign || 'center',
 				[
-					{ label: __( 'Top', 'lumena-slider' ), value: 'top' },
-					{ label: __( 'Center', 'lumena-slider' ), value: 'center' },
-					{ label: __( 'Bottom', 'lumena-slider' ), value: 'bottom' },
+					{ label: __( 'Top', 'lumena-blocks' ), value: 'top' },
+					{ label: __( 'Center', 'lumena-blocks' ), value: 'center' },
+					{ label: __( 'Bottom', 'lumena-blocks' ), value: 'bottom' },
 				],
 				function ( v ) {
 					setAttributes( { verticalAlign: v || 'center' } );
@@ -781,15 +781,15 @@
 			el(
 				'p',
 				{ className: 'components-base-control__help', style: { margin: '12px 0 0' } },
-				__( 'Background image, overlay, effects, colors and padding are in the Styles tab.', 'lumena-slider' )
+				__( 'Background image, overlay, effects, colors and padding are in the Styles tab.', 'lumena-blocks' )
 			)
 		);
 
 		/* Background ------------------------------------------------------------ */
 
 		var darkContent = el( c.ToggleControl, {
-			label: __( 'Dark background', 'lumena-slider' ),
-			help: __( 'While this slide is active, the slider arrows and dots use their "on dark slides" colors.', 'lumena-slider' ),
+			label: __( 'Dark background', 'lumena-blocks' ),
+			help: __( 'While this slide is active, the slider arrows and dots use their "on dark slides" colors.', 'lumena-blocks' ),
 			checked: !! a.isDark,
 			onChange: function ( v ) {
 				setAttributes( { isDark: v } );
@@ -807,19 +807,19 @@
 				el( ResponsiveField, {
 					attributes: a,
 					setAttributes: setAttributes,
-					label: __( 'Repeat', 'lumena-slider' ),
+					label: __( 'Repeat', 'lumena-blocks' ),
 					keys: { desktop: 'bgRepeat', tablet: 'bgRepeatTablet', mobile: 'bgRepeatMobile' },
 					defaults: { desktop: 'no-repeat', tablet: '', mobile: '' },
 					inherits: true,
 					render: function ( value, onChange, placeholder, device ) {
 						var options = [
-							{ label: __( 'No repeat', 'lumena-slider' ), value: 'no-repeat' },
-							{ label: __( 'Repeat', 'lumena-slider' ), value: 'repeat' },
-							{ label: __( 'Repeat horizontally', 'lumena-slider' ), value: 'repeat-x' },
-							{ label: __( 'Repeat vertically', 'lumena-slider' ), value: 'repeat-y' },
+							{ label: __( 'No repeat', 'lumena-blocks' ), value: 'no-repeat' },
+							{ label: __( 'Repeat', 'lumena-blocks' ), value: 'repeat' },
+							{ label: __( 'Repeat horizontally', 'lumena-blocks' ), value: 'repeat-x' },
+							{ label: __( 'Repeat vertically', 'lumena-blocks' ), value: 'repeat-y' },
 						];
 						if ( device !== 'desktop' ) {
-							options.unshift( { label: __( 'Same as larger screen', 'lumena-slider' ), value: '' } );
+							options.unshift( { label: __( 'Same as larger screen', 'lumena-blocks' ), value: '' } );
 						}
 						return el( c.SelectControl, {
 							label: '',
@@ -833,7 +833,7 @@
 					},
 				} ),
 			hasImage && gap(),
-			hasImage && sectionTitle( __( 'Image area', 'lumena-slider' ) ),
+			hasImage && sectionTitle( __( 'Image area', 'lumena-blocks' ) ),
 			layoutField,
 			areaFields
 		);
@@ -845,11 +845,11 @@
 			Fragment,
 			null,
 			segmented(
-				__( 'Type', 'lumena-slider' ),
+				__( 'Type', 'lumena-blocks' ),
 				overlayType,
 				[
-					{ label: __( 'Color', 'lumena-slider' ), value: 'color' },
-					{ label: __( 'Gradient', 'lumena-slider' ), value: 'gradient' },
+					{ label: __( 'Color', 'lumena-blocks' ), value: 'color' },
+					{ label: __( 'Gradient', 'lumena-blocks' ), value: 'gradient' },
 				],
 				function ( v ) {
 					if ( v === 'gradient' ) {
@@ -880,9 +880,9 @@
 						__nextHasNoMargin: true,
 				  } ),
 			gap(),
-			range( __( 'Opacity (%)', 'lumena-slider' ), a.overlayOpacity, 0, 100, 1, function ( v ) {
+			range( __( 'Opacity (%)', 'lumena-blocks' ), a.overlayOpacity, 0, 100, 1, function ( v ) {
 				setAttributes( { overlayOpacity: v || 0 } );
-			}, ! a.overlayOpacity ? __( 'Set an opacity above 0 to show the overlay.', 'lumena-slider' ) : undefined )
+			}, ! a.overlayOpacity ? __( 'Set an opacity above 0 to show the overlay.', 'lumena-blocks' ) : undefined )
 		);
 
 		/* Effects ---------------------------------------------------------------- */
@@ -898,7 +898,7 @@
 				inherits: true,
 				help: help,
 				render: function ( value, onChange, placeholder, device ) {
-					var opts = device === 'desktop' ? options : [ { label: __( 'Inherit', 'lumena-slider' ), value: 'inherit' } ].concat( options );
+					var opts = device === 'desktop' ? options : [ { label: __( 'Inherit', 'lumena-blocks' ), value: 'inherit' } ].concat( options );
 					return segmented(
 						label,
 						device === 'desktop' ? value || desktopDefault : value || 'inherit',
@@ -919,40 +919,40 @@
 				Fragment,
 				null,
 				responsiveSegmented(
-					__( 'On scroll', 'lumena-slider' ),
+					__( 'On scroll', 'lumena-blocks' ),
 					{ desktop: 'bgScrollEffect', tablet: 'bgScrollEffectTablet', mobile: 'bgScrollEffectMobile' },
 					'none',
 					[
-						{ label: __( 'None', 'lumena-slider' ), value: 'none' },
-						{ label: __( 'Fixed', 'lumena-slider' ), value: 'fixed' },
-						{ label: __( 'Parallax', 'lumena-slider' ), value: 'parallax' },
+						{ label: __( 'None', 'lumena-blocks' ), value: 'none' },
+						{ label: __( 'Fixed', 'lumena-blocks' ), value: 'fixed' },
+						{ label: __( 'Parallax', 'lumena-blocks' ), value: 'parallax' },
 					],
 					{
-						desktop: __( 'Fixed: the image stays still while the page scrolls (not supported by every mobile browser). Parallax: the image moves slower than the page. Frontend only.', 'lumena-slider' ),
+						desktop: __( 'Fixed: the image stays still while the page scrolls (not supported by every mobile browser). Parallax: the image moves slower than the page. Frontend only.', 'lumena-blocks' ),
 					}
 				),
 				[ a.bgScrollEffect, a.bgScrollEffectTablet, a.bgScrollEffectMobile ].indexOf( 'parallax' ) !== -1 &&
-					range( __( 'Parallax intensity (%)', 'lumena-slider' ), a.bgParallax, 5, 50, 5, function ( v ) {
+					range( __( 'Parallax intensity (%)', 'lumena-blocks' ), a.bgParallax, 5, 50, 5, function ( v ) {
 						setAttributes( { bgParallax: v || 30 } );
 					} ),
 				gap(),
 				responsiveSegmented(
-					__( 'Zoom on active slide', 'lumena-slider' ),
+					__( 'Zoom on active slide', 'lumena-blocks' ),
 					{ desktop: 'bgZoom', tablet: 'bgZoomTablet', mobile: 'bgZoomMobile' },
 					'none',
 					[
-						{ label: __( 'None', 'lumena-slider' ), value: 'none' },
-						{ label: __( 'Zoom in', 'lumena-slider' ), value: 'in' },
-						{ label: __( 'Zoom out', 'lumena-slider' ), value: 'out' },
+						{ label: __( 'None', 'lumena-blocks' ), value: 'none' },
+						{ label: __( 'Zoom in', 'lumena-blocks' ), value: 'in' },
+						{ label: __( 'Zoom out', 'lumena-blocks' ), value: 'out' },
 					],
 					{
-						desktop: __( 'Slow zoom while the slide is visible. Frontend only; disabled for visitors who prefer reduced motion.', 'lumena-slider' ),
+						desktop: __( 'Slow zoom while the slide is visible. Frontend only; disabled for visitors who prefer reduced motion.', 'lumena-blocks' ),
 					}
 				),
 				[ a.bgZoom, a.bgZoomTablet, a.bgZoomMobile ].some( function ( z ) {
 					return z === 'in' || z === 'out';
 				} ) &&
-					range( __( 'Zoom duration (s)', 'lumena-slider' ), a.bgZoomDuration, 2, 30, 1, function ( v ) {
+					range( __( 'Zoom duration (s)', 'lumena-blocks' ), a.bgZoomDuration, 2, 30, 1, function ( v ) {
 						setAttributes( { bgZoomDuration: v || 8 } );
 					} )
 			);
@@ -1007,17 +1007,17 @@
 			? el(
 					be.InspectorControls,
 					{ group: 'background' },
-					toolsItem( 'image', __( 'Image', 'lumena-slider' ), hasImage, REMOVE_IMAGE, backgroundContent, true ),
-					toolsItem( 'overlay', __( 'Overlay', 'lumena-slider' ), !! a.overlayOpacity, OVERLAY_RESET, overlayContent ),
-					hasImage && toolsItem( 'effects', __( 'Effects', 'lumena-slider' ), hasEffects, EFFECTS_RESET, effectsContent ),
-					toolsItem( 'dark', __( 'Dark background', 'lumena-slider' ), !! a.isDark, { isDark: false }, darkContent )
+					toolsItem( 'image', __( 'Image', 'lumena-blocks' ), hasImage, REMOVE_IMAGE, backgroundContent, true ),
+					toolsItem( 'overlay', __( 'Overlay', 'lumena-blocks' ), !! a.overlayOpacity, OVERLAY_RESET, overlayContent ),
+					hasImage && toolsItem( 'effects', __( 'Effects', 'lumena-blocks' ), hasEffects, EFFECTS_RESET, effectsContent ),
+					toolsItem( 'dark', __( 'Dark background', 'lumena-blocks' ), !! a.isDark, { isDark: false }, darkContent )
 			  )
 			: el(
 					be.InspectorControls,
 					{ group: 'styles' },
-					el( c.PanelBody, { title: __( 'Background image', 'lumena-slider' ), initialOpen: hasImage }, darkContent, gap(), backgroundContent ),
-					el( c.PanelBody, { title: __( 'Overlay', 'lumena-slider' ), initialOpen: false }, overlayContent ),
-					hasImage && el( c.PanelBody, { title: __( 'Effects', 'lumena-slider' ), initialOpen: false }, effectsContent )
+					el( c.PanelBody, { title: __( 'Background image', 'lumena-blocks' ), initialOpen: hasImage }, darkContent, gap(), backgroundContent ),
+					el( c.PanelBody, { title: __( 'Overlay', 'lumena-blocks' ), initialOpen: false }, overlayContent ),
+					hasImage && el( c.PanelBody, { title: __( 'Effects', 'lumena-blocks' ), initialOpen: false }, effectsContent )
 			  );
 
 		// Settings tab: content and link. Styles tab: background (see above).

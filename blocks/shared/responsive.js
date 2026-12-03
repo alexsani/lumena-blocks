@@ -22,9 +22,9 @@
 
 	var DEVICES = [ 'desktop', 'tablet', 'mobile' ];
 	var DEVICE_INFO = {
-		desktop: { name: 'Desktop', icon: 'desktop', short: __( 'Desktop', 'lumena-slider' ), label: __( 'Desktop', 'lumena-slider' ) },
-		tablet: { name: 'Tablet', icon: 'tablet', short: __( 'Tablet', 'lumena-slider' ), label: __( 'Tablet (≤ 1024px)', 'lumena-slider' ) },
-		mobile: { name: 'Mobile', icon: 'smartphone', short: __( 'Mobile', 'lumena-slider' ), label: __( 'Mobile (≤ 600px)', 'lumena-slider' ) },
+		desktop: { name: 'Desktop', icon: 'desktop', short: __( 'Desktop', 'lumena-blocks' ), label: __( 'Desktop', 'lumena-blocks' ) },
+		tablet: { name: 'Tablet', icon: 'tablet', short: __( 'Tablet', 'lumena-blocks' ), label: __( 'Tablet (≤ 1024px)', 'lumena-blocks' ) },
+		mobile: { name: 'Mobile', icon: 'smartphone', short: __( 'Mobile', 'lumena-blocks' ), label: __( 'Mobile (≤ 600px)', 'lumena-blocks' ) },
 	};
 
 	/** Editor device preview ("Desktop" | "Tablet" | "Mobile"), or null if unavailable. */
@@ -165,8 +165,8 @@
 		var resetLabel =
 			( p.resetLabel && p.resetLabel[ device ] ) ||
 			( p.inherits && device !== 'desktop'
-				? __( 'Clear: inherit from the larger screen', 'lumena-slider' )
-				: __( 'Reset to default', 'lumena-slider' ) );
+				? __( 'Clear: inherit from the larger screen', 'lumena-blocks' )
+				: __( 'Reset to default', 'lumena-blocks' ) );
 
 		var header = el(
 			'div',
@@ -183,7 +183,7 @@
 					{ style: { textTransform: 'none', fontWeight: 400, color: '#757575', marginLeft: '6px' } },
 					DEVICE_INFO[ device ].short
 				),
-				isModified && modifiedDot( __( 'Modified for this device', 'lumena-slider' ) )
+				isModified && modifiedDot( __( 'Modified for this device', 'lumena-blocks' ) )
 			),
 			el(
 				'span',
@@ -203,11 +203,11 @@
 					el( c.DropdownMenu, {
 						className: 'lumena-responsive-field__devices',
 						icon: DEVICE_INFO[ device ].icon,
-						label: __( 'Switch device preview', 'lumena-slider' ),
+						label: __( 'Switch device preview', 'lumena-blocks' ),
 						toggleProps: { size: 'small' },
 						controls: DEVICES.map( function ( d ) {
 							return {
-								title: DEVICE_INFO[ d ].label + ( modified( d ) ? ' · ' + __( 'modified', 'lumena-slider' ) : '' ),
+								title: DEVICE_INFO[ d ].label + ( modified( d ) ? ' · ' + __( 'modified', 'lumena-blocks' ) : '' ),
 								icon: DEVICE_INFO[ d ].icon,
 								isActive: d === device,
 								onClick: function () {
@@ -217,7 +217,7 @@
 						} ),
 					} ),
 					othersModified &&
-						modifiedDot( __( 'Other devices have their own value', 'lumena-slider' ), {
+						modifiedDot( __( 'Other devices have their own value', 'lumena-blocks' ), {
 							position: 'absolute',
 							top: '3px',
 							right: '3px',
@@ -229,7 +229,7 @@
 		);
 
 		var help = inherited
-			? sprintf( __( 'Inherited from %s. Set a value to override it.', 'lumena-slider' ), DEVICE_INFO[ inherited.from ].short )
+			? sprintf( __( 'Inherited from %s. Set a value to override it.', 'lumena-blocks' ), DEVICE_INFO[ inherited.from ].short )
 			: p.help && p.help[ device ];
 
 		return el(

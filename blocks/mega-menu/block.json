@@ -1,0 +1,70 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lumena/mega-menu",
+	"version": "3.0.0",
+	"title": "Mega Menu",
+	"category": "design",
+	"icon": "welcome-widgets-menus",
+	"description": "A menu item that opens a panel with any blocks: columns of links, images, a call to action.",
+	"keywords": [
+		"menu",
+		"mega menu",
+		"dropdown",
+		"submenu"
+	],
+	"textdomain": "lumena-blocks",
+	"parent": [
+		"core/navigation"
+	],
+	"attributes": {
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"menuSlug": {
+			"type": "string",
+			"default": ""
+		},
+		"width": {
+			"type": "string",
+			"default": "wide",
+			"enum": [
+				"content",
+				"wide",
+				"full",
+				"auto"
+			]
+		},
+		"mobile": {
+			"type": "string",
+			"default": "expand",
+			"enum": [
+				"expand",
+				"link"
+			]
+		}
+	},
+	"usesContext": [
+		"openSubmenusOnClick",
+		"showSubmenuIcon",
+		"overlayTextColor",
+		"customOverlayTextColor",
+		"overlayBackgroundColor",
+		"customOverlayBackgroundColor"
+	],
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"renaming": false
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./editor.css",
+	"style": "file:./style.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

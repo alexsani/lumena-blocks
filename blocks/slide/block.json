@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
 	"name": "lumena/slide",
-	"version": "2.1.0",
+	"version": "3.0.0",
 	"title": "Slide",
 	"category": "design",
 	"icon": "cover-image",
@@ -10,7 +10,7 @@
 	"parent": [
 		"lumena/slider"
 	],
-	"textdomain": "lumena-slider",
+	"textdomain": "lumena-blocks",
 	"attributes": {
 		"isDark": {
 			"type": "boolean",

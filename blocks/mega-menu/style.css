@@ -1,0 +1,151 @@
+/* Mega Menu block: item and panel (frontend and editor). */
+
+/* Item: label (button or link) and the arrow (a sign, or a button with a link). */
+.wp-block-navigation .lumena-mega-menu > .lumena-mega-menu__toggle {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background-color: transparent;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	text-transform: inherit;
+	text-align: inherit;
+	cursor: pointer;
+}
+
+.wp-block-navigation .lumena-mega-menu > .lumena-mega-menu__toggle.is-icon-only {
+	display: inline-flex;
+	margin-inline-start: 0.15em;
+	padding: 0.25em 0.15em;
+	line-height: 0;
+}
+
+.lumena-mega-menu__icon {
+	display: inline-flex;
+	line-height: 0;
+	transition: transform 0.2s ease;
+}
+
+.lumena-mega-menu > .lumena-mega-menu__icon {
+	margin-inline-start: 0.3em;
+	cursor: pointer;
+}
+
+.lumena-mega-menu__icon svg {
+	width: 0.75em;
+	height: 0.75em;
+	stroke: currentColor;
+}
+
+.lumena-mega-menu.is-open > .lumena-mega-menu__icon,
+.lumena-mega-menu.is-open > .lumena-mega-menu__toggle .lumena-mega-menu__icon {
+	transform: rotate(180deg);
+}
+
+/* Panel: placed by view.js under the header (left and top). */
+.lumena-mega-menu__panel {
+	position: absolute;
+	z-index: 100;
+	display: none;
+	box-sizing: border-box;
+	width: min(var(--wp--style--global--wide-size, 1200px), calc(100vw - 32px));
+	padding: var(--wp--preset--spacing--50, 2rem);
+	border-radius: 0 0 16px 16px;
+	background-color: var(--wp--preset--color--base, #fff);
+	color: var(--wp--preset--color--contrast, #111);
+	box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.18);
+	/* The panel holds page content: undo the menu typography. */
+	font-weight: normal;
+	letter-spacing: normal;
+	line-height: 1.6;
+	text-align: start;
+	text-transform: none;
+	white-space: normal;
+	cursor: auto;
+}
+
+.lumena-mega-menu.is-open > .lumena-mega-menu__panel {
+	display: block;
+}
+
+.lumena-mega-menu.is-width-content > .lumena-mega-menu__panel {
+	width: min(var(--wp--style--global--content-size, 760px), calc(100vw - 32px));
+}
+
+.lumena-mega-menu.is-width-full > .lumena-mega-menu__panel {
+	border-radius: 0;
+}
+
+.lumena-mega-menu.is-width-auto > .lumena-mega-menu__panel {
+	width: max-content;
+	max-width: min(var(--wp--style--global--content-size, 760px), calc(100vw - 32px));
+	border-radius: 12px;
+}
+
+/* Invisible bridge between the item and the panel (height set by view.js). */
+.lumena-mega-menu__panel::before {
+	content: "";
+	position: absolute;
+	right: 0;
+	bottom: 100%;
+	left: 0;
+	height: var(--lumena-mega-menu-bridge, 0px);
+}
+
+/* Content of the panel: the template part. */
+.lumena-mega-menu__content > :first-child {
+	margin-block-start: 0;
+}
+
+.lumena-mega-menu__content > :last-child {
+	margin-block-end: 0;
+}
+
+/* Lists of links in the panel keep their own look, not the menu one. */
+.wp-block-navigation .lumena-mega-menu__panel ul,
+.wp-block-navigation .lumena-mega-menu__panel ol {
+	display: block;
+}
+
+/* Menu overlay of the Navigation block (mobile): the panel opens below the item. */
+/* As specific as the overlay rules of the Navigation block for its items. */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content .wp-block-navigation-item.lumena-mega-menu {
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	align-self: stretch;
+	justify-content: var(--navigation-layout-justification-setting, flex-start);
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .lumena-mega-menu > .lumena-mega-menu__panel {
+	position: static;
+	flex-basis: 100%;
+	width: 100%;
+	padding: 0.75em 0 0.25em 1em;
+	border-radius: 0;
+	background-color: transparent;
+	color: inherit;
+	box-shadow: none;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .lumena-mega-menu > .lumena-mega-menu__panel.has-background {
+	padding: 1em;
+	border-radius: 8px;
+}
+
+.wp-block-navigation__responsive-container.is-menu-open .lumena-mega-menu > .lumena-mega-menu__panel::before {
+	display: none;
+}
+
+/* "On mobile: go to the link": only the link is shown in the overlay. */
+.wp-block-navigation__responsive-container.is-menu-open .lumena-mega-menu.is-mobile-link > .lumena-mega-menu__toggle,
+.wp-block-navigation__responsive-container.is-menu-open .lumena-mega-menu.is-mobile-link > .lumena-mega-menu__panel {
+	display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lumena-mega-menu__icon {
+		transition: none;
+	}
+}
