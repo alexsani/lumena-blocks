@@ -1,0 +1,23 @@
+/**
+ * Device visibility: blocks hidden on desktop, tablet (≤ 1024px) or mobile
+ * (≤ 600px), the same breakpoints as the slider. !important wins over the
+ * display set by the block layouts (flex, grid).
+ */
+
+@media (min-width: 1025px) {
+	.lumena-hide-desktop {
+		display: none !important;
+	}
+}
+
+@media (min-width: 601px) and (max-width: 1024px) {
+	.lumena-hide-tablet {
+		display: none !important;
+	}
+}
+
+@media (max-width: 600px) {
+	.lumena-hide-mobile {
+		display: none !important;
+	}
+}

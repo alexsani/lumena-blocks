@@ -1,13 +1,13 @@
-=== Lumena Blocks – Slider, Carousel & Mega Menu ===
-Tags: slider, carousel, mega menu, navigation, blocks
+=== Lumena Blocks – Slider, Carousel, Mega Menu & Block Extensions ===
+Tags: slider, carousel, mega menu, animation, blocks
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.0.0
+Stable tag: 3.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Blocks for the Lumena theme and any block theme: a slider and carousel where every slide can hold any block, and a mega menu for the Navigation block.
+Blocks for the Lumena theme and any block theme: a slider and carousel where every slide can hold any block, a mega menu for the Navigation block, and entrance animations and device visibility for every block.
 
 == Description ==
 
@@ -16,6 +16,11 @@ Lumena Blocks adds three blocks:
 * **Slider** (`lumena/slider`) – the container of a slider or carousel. Handles transitions, navigation and autoplay.
 * **Slide** (`lumena/slide`) – a single slide. It accepts any block (headings, images, columns, buttons, groups, embeds...), so every slide works like a small page.
 * **Mega Menu** (`lumena/mega-menu`) – an item of the Navigation block that opens a large panel with any blocks: columns of links, images, buttons, a call to action. The content of the panel is a template part of the **Menu** area, added by the plugin, and is edited in the Site Editor like the header and the footer.
+
+It also adds two options to every block, core blocks included:
+
+* **Entrance animation** – the block, or its inner blocks one after the other, appears when it scrolls into view.
+* **Visibility** – hide the block on desktop, tablet or mobile.
 
 No dependencies, no build step.
 
@@ -112,6 +117,30 @@ The plugin works with any block theme. A theme can offer layouts for the panels 
 
 The Lumena theme adds three layouts (columns of links, links with a featured card, services grid), shows the hover effect of the menu on an open item, and counts a Mega Menu item as one item in the centered header.
 
+= Entrance animation =
+
+The **Entrance animation** panel is in the settings of every block (except blocks without an element of their own, such as Custom HTML, Shortcode and synced patterns, and the Slide block, which has the content entrance of the slider).
+
+* Effect: fade, fade up, fade down, fade from left, fade from right, zoom in, zoom out
+* Duration, delay and easing (the same easings as the slider)
+* Inner blocks one after the other: for blocks with inner blocks (Group, Columns, Cover, List, Gallery...), the blocks inside appear one by one, with an adjustable delay between them
+* Repeat: plays again each time the block comes back into view
+* Preview: plays the animation on the block in the editor; it also plays when the effect, the easing or the "one after the other" option change
+
+On the site the animation starts when the block enters the view. Once it is over, the block gets back its own transitions (hover effects). Nothing is hidden without JavaScript, when printing, or for visitors who prefer reduced motion. The animation uses the `translate` and `scale` properties, so a transform of the block is kept.
+
+= Visibility =
+
+The **Visibility** panel is in the settings of every block, with the same exceptions.
+
+* Hide on desktop, tablet (≤ 1024px) or mobile (≤ 600px), the same breakpoints as the slider. The device button next to each option switches the editor preview.
+* In the editor the block stays editable: on the devices where it is hidden it is dimmed, with a dashed outline.
+* On the site the block stays in the page and is hidden with CSS, from screen readers too. A block hidden on every device is not rendered.
+
+= Block extensions: saved content =
+
+The options are stored in the block comment only: the HTML of the blocks does not change. Turning the plugin off removes the animations and shows the hidden blocks, and the content stays valid.
+
 == Frequently Asked Questions ==
 
 = Mega Menu: where is the content of a panel stored? =
@@ -127,6 +156,10 @@ Yes. Choose the same content in each item.
 With a link it is shown as a plain link; without a link it is not shown.
 
 == Changelog ==
+
+= 3.1.0 =
+* New: entrance animation for every block. Effect (fade, fade up, fade down, fade from left, fade from right, zoom in, zoom out), duration, delay, easing, inner blocks one after the other, repeat, and a preview in the editor.
+* New: visibility for every block. Hide on desktop, tablet or mobile; dimmed in the editor on the devices where it is hidden.
 
 = 3.0.0 =
 * Changed: the plugin is now called Lumena Blocks (folder and main file `lumena-blocks`, text domain `lumena-blocks`). The Slider and Slide blocks are the same, with the same names and options.

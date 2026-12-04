@@ -1,0 +1,15 @@
+/**
+ * Device visibility, editor canvas: a block hidden on the device previewed
+ * stays editable, dimmed and with a dashed outline.
+ */
+
+.lumena-is-hidden-here {
+	opacity: 0.4;
+	outline: 1px dashed currentColor;
+	outline-offset: 2px;
+}
+
+.lumena-is-hidden-here.is-selected,
+.lumena-is-hidden-here:focus-within {
+	opacity: 0.75;
+}
