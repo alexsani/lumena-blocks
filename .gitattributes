@@ -1,0 +1,3 @@
+# Line endings: LF everywhere, as in the WordPress Coding Standards.
+* text=auto eol=lf
+*.png binary

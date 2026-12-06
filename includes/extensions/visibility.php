@@ -1,14 +1,15 @@
 <?php
 /**
- * Responsive visibility: hide any block on desktop, tablet or mobile.
+ * Responsive visibility: hide the blocks of Lumena Blocks on desktop, tablet
+ * or mobile.
  *
  * The hidden devices are stored in the `lumenaVisibility` attribute:
  * `{ desktop: true, tablet: true, mobile: true }`, only the hidden ones.
  *
  * On the front end the block gets a class per hidden device and stays in the
- * page, hidden with CSS (from screen readers too). The rules go through the
- * style engine: printed once, only on the pages that use them. A block hidden
- * on every device is not rendered.
+ * page, hidden with CSS (from screen readers too). The rules are added as an
+ * inline style with no file to load: printed once, only on the pages that use
+ * them. A block hidden on every device is not rendered.
  *
  * @package LumenaBlocks
  */
@@ -31,16 +32,20 @@ function lumena_blocks_visibility_media_queries() {
 }
 
 /**
- * Adds the `lumenaVisibility` attribute to every block.
+ * Adds the `lumenaVisibility` attribute to the blocks of Lumena Blocks.
  *
- * @param array $args Block type arguments.
+ * @param array  $args       Block type arguments.
+ * @param string $block_name Block name.
  * @return array Block type arguments.
  */
-function lumena_blocks_visibility_attribute( $args ) {
+function lumena_blocks_visibility_attribute( $args, $block_name ) {
+	if ( ! lumena_blocks_is_own_block( $block_name ) ) {
+		return $args;
+	}
 	$args['attributes']['lumenaVisibility'] = array( 'type' => 'object' );
 	return $args;
 }
-add_filter( 'register_block_type_args', 'lumena_blocks_visibility_attribute' );
+add_filter( 'register_block_type_args', 'lumena_blocks_visibility_attribute', 10, 2 );
 
 /**
  * Hides a block on the devices chosen in its settings.
@@ -50,7 +55,7 @@ add_filter( 'register_block_type_args', 'lumena_blocks_visibility_attribute' );
  * @return string Rendered block.
  */
 function lumena_blocks_render_visibility( $block_content, $block ) {
-	if ( empty( $block['attrs']['lumenaVisibility'] ) || ! is_array( $block['attrs']['lumenaVisibility'] ) || '' === $block_content ) {
+	if ( ! lumena_blocks_is_own_block( $block['blockName'] ?? '' ) || empty( $block['attrs']['lumenaVisibility'] ) || ! is_array( $block['attrs']['lumenaVisibility'] ) || '' === $block_content ) {
 		return $block_content;
 	}
 
@@ -70,17 +75,26 @@ function lumena_blocks_render_visibility( $block_content, $block ) {
 		return $block_content;
 	}
 
-	$rules = array();
 	foreach ( array_keys( $hidden ) as $device ) {
 		$tags->add_class( 'lumena-hide-' . $device );
-		$rules[] = array(
-			'rules_group'  => lumena_blocks_visibility_media_queries()[ $device ],
-			'selector'     => '.lumena-hide-' . $device,
-			'declarations' => array( 'display' => 'none !important' ),
-		);
+		lumena_blocks_enqueue_visibility_rule( $device );
 	}
-	wp_style_engine_get_stylesheet_from_css_rules( $rules, array( 'context' => 'block-supports' ) );
 
 	return $tags->get_updated_html();
 }
 add_filter( 'render_block', 'lumena_blocks_render_visibility', 10, 2 );
+
+/**
+ * Adds the rule that hides the blocks on a device, once per page.
+ *
+ * The rules are not passed to the style engine: its CSS filter removes
+ * `display: none`.
+ *
+ * @param string $device Device key: desktop, tablet or mobile.
+ */
+function lumena_blocks_enqueue_visibility_rule( $device ) {
+	lumena_blocks_add_inline_rule(
+		'visibility-' . $device,
+		lumena_blocks_visibility_media_queries()[ $device ] . '{.lumena-hide-' . $device . '{display:none !important}}'
+	);
+}

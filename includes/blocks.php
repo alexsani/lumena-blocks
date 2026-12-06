@@ -20,10 +20,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @see https://make.wordpress.org/core/2025/03/13/more-efficient-block-type-registration-in-6-8/
  */
 function lumena_blocks_register_blocks() {
-	wp_register_block_types_from_metadata_collection(
-		LUMENA_BLOCKS_DIR . 'build/blocks',
-		LUMENA_BLOCKS_DIR . 'build/blocks/blocks-manifest.php'
-	);
+	$manifest = LUMENA_BLOCKS_DIR . 'build/blocks/blocks-manifest.php';
+	if ( ! file_exists( $manifest ) ) {
+		return;
+	}
+	wp_register_block_types_from_metadata_collection( LUMENA_BLOCKS_DIR . 'build/blocks', $manifest );
 }
 add_action( 'init', 'lumena_blocks_register_blocks' );
 

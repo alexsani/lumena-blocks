@@ -3,6 +3,8 @@
  * the server by includes/pro/custom-svg.php.
  */
 
+import { isSafeCssValue } from '../../../shared/css-value';
+
 /**
  * Attributes allowed on the root <svg> element.
  */
@@ -140,6 +142,12 @@ export default function sanitizeSvg( markup ) {
 	}
 
 	filterAttributes( root, ROOT_ATTRIBUTES );
+	// Root values are printed as attributes and, for the fill, as a style.
+	[ ...root.attributes ].forEach( ( { name, value } ) => {
+		if ( ! isSafeCssValue( value ) ) {
+			root.removeAttribute( name );
+		}
+	} );
 	filterChildren( root );
 
 	if ( ! root.children.length ) {

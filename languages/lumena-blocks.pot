@@ -1,0 +1,365 @@
+# Copyright (C) 2026 Almalerik
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Lumena Blocks 0.3.0\n"
+"Report-Msgid-Bugs-To: https://github.com/alexsani/lumena-blocks/issues\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-06T21:34:58+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: lumena-blocks\n"
+
+#. Plugin Name of the plugin
+#: lumena-blocks.php
+msgid "Lumena Blocks"
+msgstr ""
+
+#. Description of the plugin
+#: lumena-blocks.php
+msgid "Blocks for the Lumena theme and any block theme."
+msgstr ""
+
+#. Author of the plugin
+#: lumena-blocks.php
+msgid "Almalerik"
+msgstr ""
+
+#: includes/blocks.php:43
+msgid "Lumena"
+msgstr ""
+
+#. translators: %s: name of a link.
+#: includes/helpers.php:61
+#, php-format
+msgid "%s (opens in a new tab)"
+msgstr ""
+
+#: includes/pro/svg-upload.php:93
+msgid "You are not allowed to upload SVG files."
+msgstr ""
+
+#: includes/pro/svg-upload.php:99
+msgid "The SVG file is larger than 100 KB."
+msgstr ""
+
+#: includes/pro/svg-upload.php:105
+msgid "This SVG file has no shapes that can be used as an icon."
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:53
+#: src/shared/link-panel.jsx:49
+msgid "Open in new tab"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:54
+msgid "Mark as nofollow"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:149
+#: src/blocks/icon/edit.jsx:196
+msgid "Icon"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:150
+msgid "Choose an icon from the library."
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:156
+#: src/blocks/icon/icon-picker.jsx:75
+msgid "Choose icon"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:197
+msgid "This icon is not available. Choose another one."
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:203
+msgid "Replace icon"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:218
+msgid "Unlink"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:219
+#: src/shared/link-panel.jsx:29
+msgid "Link"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:236
+msgid "Replace"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:240
+msgid "Settings"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:242
+#: src/blocks/icon/edit.jsx:248
+msgid "Size"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:262
+#: src/blocks/icon/edit.jsx:268
+msgid "Rotation"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:289
+msgid "Stroke width"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:306
+msgid "Label"
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:309
+msgid "Names the link for screen readers, such as \"Follow us on Instagram\". Without it, the icon name is used."
+msgstr ""
+
+#: src/blocks/icon/edit.jsx:313
+msgid "Describes the icon to screen readers. Leave empty if the icon is decorative."
+msgstr ""
+
+#: src/blocks/icon/icon-picker.jsx:82
+msgid "Search icons"
+msgstr ""
+
+#: src/blocks/icon/icon-picker.jsx:89
+msgid "Library"
+msgstr ""
+
+#: src/blocks/icon/icon-picker.jsx:107
+msgid "The icons could not be loaded."
+msgstr ""
+
+#. translators: %d: number of icons.
+#: src/blocks/icon/icon-picker.jsx:116
+#, js-format
+msgid "%d icon"
+msgid_plural "%d icons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/blocks/icon/icon-picker.jsx:148
+msgid "Show more"
+msgstr ""
+
+#: src/extensions/position/index.js:37
+msgid "Default"
+msgstr ""
+
+#: src/extensions/position/index.js:38
+msgid "Static"
+msgstr ""
+
+#: src/extensions/position/index.js:39
+msgid "Relative"
+msgstr ""
+
+#: src/extensions/position/index.js:40
+msgid "Absolute"
+msgstr ""
+
+#: src/extensions/position/index.js:41
+msgid "Fixed"
+msgstr ""
+
+#: src/extensions/position/index.js:42
+msgid "Sticky"
+msgstr ""
+
+#: src/extensions/position/index.js:49
+msgid "Top"
+msgstr ""
+
+#: src/extensions/position/index.js:50
+msgid "Right"
+msgstr ""
+
+#: src/extensions/position/index.js:51
+msgid "Bottom"
+msgstr ""
+
+#: src/extensions/position/index.js:52
+msgid "Left"
+msgstr ""
+
+#: src/extensions/position/index.js:163
+#: src/extensions/position/index.js:167
+#: src/extensions/position/index.js:173
+msgid "Position"
+msgstr ""
+
+#: src/extensions/position/index.js:180
+msgid "Fixed blocks stay in place when the page scrolls. Set at least one offset."
+msgstr ""
+
+#: src/extensions/position/index.js:216
+#: src/extensions/position/index.js:222
+msgid "Z-index"
+msgstr ""
+
+#: src/extensions/position/index.js:234
+msgid "Stacking order of positioned blocks: a higher value is shown in front."
+msgstr ""
+
+#: src/extensions/responsive-spacing/index.js:226
+msgid "Padding"
+msgstr ""
+
+#: src/extensions/responsive-spacing/index.js:227
+msgid "Margin"
+msgstr ""
+
+#: src/extensions/responsive-spacing/index.js:247
+#: src/extensions/responsive-text-align/index.js:287
+#: src/shared/responsive-value.jsx:113
+msgid "Inherited from tablet."
+msgstr ""
+
+#: src/extensions/responsive-spacing/index.js:248
+#: src/extensions/responsive-text-align/index.js:286
+#: src/shared/responsive-value.jsx:114
+msgid "Inherited from desktop."
+msgstr ""
+
+#: src/extensions/responsive-spacing/index.js:251
+msgid "The sides not set here are inherited from tablet."
+msgstr ""
+
+#: src/extensions/responsive-spacing/index.js:255
+msgid "The sides not set here are inherited from desktop."
+msgstr ""
+
+#. translators: 1: Padding or Margin, 2: device, such as Tablet.
+#: src/extensions/responsive-spacing/index.js:285
+#, js-format
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: src/extensions/responsive-text-align/index.js:48
+msgid "Align left"
+msgstr ""
+
+#: src/extensions/responsive-text-align/index.js:53
+msgid "Align center"
+msgstr ""
+
+#: src/extensions/responsive-text-align/index.js:58
+msgid "Align right"
+msgstr ""
+
+#: src/extensions/responsive-text-align/index.js:307
+msgid "Align text"
+msgstr ""
+
+#: src/extensions/responsive-text-align/index.js:320
+#: src/extensions/responsive-text-align/index.js:349
+#: src/extensions/responsive-text-align/index.js:354
+msgid "Text alignment"
+msgstr ""
+
+#: src/extensions/visibility/index.js:32
+msgid "Hide on desktop"
+msgstr ""
+
+#: src/extensions/visibility/index.js:33
+msgid "Hide on tablet"
+msgstr ""
+
+#: src/extensions/visibility/index.js:34
+msgid "Hide on mobile"
+msgstr ""
+
+#: src/extensions/visibility/index.js:80
+msgid "Visibility"
+msgstr ""
+
+#: src/pro/extensions/icon/index.jsx:91
+#: src/pro/extensions/icon/index.jsx:234
+msgid "Upload icon"
+msgstr ""
+
+#: src/pro/extensions/icon/index.jsx:193
+msgid "This icon file is not available."
+msgstr ""
+
+#: src/pro/extensions/icon/index.jsx:215
+msgid "Upload"
+msgstr ""
+
+#: src/shared/devices.js:20
+msgid "Desktop"
+msgstr ""
+
+#: src/shared/devices.js:26
+msgid "Tablet"
+msgstr ""
+
+#: src/shared/devices.js:32
+msgid "Mobile"
+msgstr ""
+
+#. translators: %s: previewed device, such as Tablet.
+#: src/shared/devices.js:91
+#, js-format
+msgid "Preview: %s"
+msgstr ""
+
+#: src/shared/link-panel.jsx:32
+msgid "URL"
+msgstr ""
+
+#: src/shared/link-panel.jsx:52
+msgid "Screen readers announce that the link opens in a new tab."
+msgstr ""
+
+#: src/shared/link-panel.jsx:66
+msgid "Nofollow"
+msgstr ""
+
+#: src/shared/link-panel.jsx:67
+msgid "Asks search engines not to follow the link."
+msgstr ""
+
+#: src/shared/pro-badge.jsx:33
+msgid "Lumena Blocks Pro"
+msgstr ""
+
+#: src/shared/pro-badge.jsx:35
+msgid "Pro"
+msgstr ""
+
+#: src/shared/pro-badge.jsx:48
+msgid "PRO"
+msgstr ""
+
+#: src/blocks/icon/block.json
+msgctxt "block title"
+msgid "Icon"
+msgstr ""
+
+#: src/blocks/icon/block.json
+msgctxt "block description"
+msgid "An SVG icon from an icon library, with an optional link. Part of Lumena Blocks."
+msgstr ""
+
+#: src/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "svg"
+msgstr ""
+
+#: src/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "symbol"
+msgstr ""
+
+#: src/blocks/icon/block.json
+msgctxt "block keyword"
+msgid "lucide"
+msgstr ""

@@ -21,6 +21,15 @@
 			"type": "string",
 			"default": "48px"
 		},
+		"sizeResponsive": {
+			"type": "object"
+		},
+		"rotation": {
+			"type": "number"
+		},
+		"rotationResponsive": {
+			"type": "object"
+		},
 		"strokeWidth": {
 			"type": "number"
 		},
@@ -33,6 +42,10 @@
 			"default": ""
 		},
 		"opensInNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"noFollow": {
 			"type": "boolean",
 			"default": false
 		}
@@ -63,7 +76,7 @@
 	},
 	"example": {
 		"attributes": {
-			"icon": "sparkles",
+			"icon": "heart",
 			"size": "64px"
 		}
 	},

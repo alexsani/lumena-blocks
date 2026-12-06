@@ -10,7 +10,7 @@
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 
-import { CustomSvgControls } from './icon';
+import { CustomIconControls } from './icon';
 
 /**
  * Pro controls by block name.
@@ -18,7 +18,7 @@ import { CustomSvgControls } from './icon';
  * @type {Object<string, Function>}
  */
 const controls = {
-	'lumena/icon': CustomSvgControls,
+	'lumena/icon': CustomIconControls,
 };
 
 /**

@@ -10,12 +10,13 @@ Blocks for the Lumena theme and any block theme, distributed as freemium through
 ## Development
 
 ```sh
-composer install   # Freemius SDK in vendor/
+composer install   # Freemius SDK and PHP_CodeSniffer in vendor/
 npm install
 npm start          # watch and rebuild
 npm run build      # production build
 npm run lint:js
 npm run lint:css
+composer lint      # PHP, WordPress Coding Standards (composer format fixes)
 npm run plugin-zip # zip to deploy to Freemius
 ```
 
@@ -32,14 +33,16 @@ The Icon block loads no stylesheet and no script on the front end: the SVG is in
 ```
 lumena-blocks.php        Bootstrap: constants, includes, Pro loader
 includes/
+  helpers.php            Shared helpers: CSS value check, links
   freemius.php           Freemius settings and start, lumena_blocks_is_pro()
   blocks.php             Free blocks registration, Lumena category
   icons.php              Icon sets of the Icon block
   extensions.php         Block extensions loader and editor script
-  extensions/            One file per extension: responsive spacing, visibility
+  extensions/            One file per extension: position, responsive spacing, responsive text alignment, visibility
   pro/                   Pro only (PHP)
     pro.php              Pro blocks, Pro attributes, Pro editor controls, Pro icon sets
-    custom-svg.php       Custom SVG icons: sanitizing and rendering
+    custom-svg.php       Custom icons from the Media Library: sanitizing and rendering
+    svg-upload.php       SVG uploads to the Media Library, sanitized when uploaded
 dev/
   pro.php                Loads the Pro features in development (not distributed)
 scripts/
@@ -47,7 +50,7 @@ scripts/
 src/
   blocks/<block>/        Free blocks, one folder each → build/blocks/
   extensions/            Editor code of the block extensions → build/extensions/
-  shared/                Block icons, PRO badge, devices and device switch, canvas styles
+  shared/                Block icons, PRO badge, devices and device switch, responsive values, canvas styles, link panel
   pro/
     blocks/<block>/      Pro blocks, one folder each → build/pro/blocks/
     extensions/          Pro controls of the free blocks → build/pro/extensions/
@@ -62,14 +65,24 @@ npx @wordpress/create-block@latest <slug> --no-plugin --variant=dynamic --namesp
 
 Then set `description` (ending with "Part of Lumena Blocks.") and `keywords` in its `block.json`, and add its icon to `src/shared/block-icons.jsx`. No PHP change is needed: the build adds the block to the manifest of its folder.
 
+## Responsive values in a block
+
+A block setting with tablet and mobile values stores the desktop value in an attribute of its own (such as `size`) and the others in an object attribute (such as `sizeResponsive: { tablet, mobile }`). In the editor, `responsiveValue()` from `src/shared/responsive-value.jsx` returns the value of the previewed device, own or inherited, and its setter; `<ResponsiveField>` shows the control with the device switch next to its label, dimmed with a note when the value is inherited. The Icon block uses them for its size and rotation.
+
+## Shared link settings
+
+A block with a link declares `url`, `opensInNewTab` and `noFollow` in its `block.json`, shows `<LinkPanel />` from `src/shared/link-panel.jsx` in its `InspectorControls`, and wraps its markup with `lumena_blocks_link( $content, $attributes, $label )` in `render.php`. A link that opens in a new tab gets `noopener`, and its accessible name says that it opens in a new tab; `$label` is required when the content has no text, such as an icon.
+
 ## Block extensions
 
-Features added to every block that supports them, core blocks included. Their options are stored in the block comment only, so turning the plugin off leaves the content valid.
+Features added to the blocks of Lumena Blocks that support them. Core blocks and the blocks of other plugins are never changed: every extension checks the block name with `lumena_blocks_is_own_block()` in PHP and `isOwnBlock()` (`src/shared/blocks.js`) in JavaScript. Their options are stored in the block comment only, so turning the plugin off leaves the content valid.
 
 - **Responsive spacing** (`lumenaSpacing`): tablet (≤ 1024px) and mobile (≤ 600px) padding and margin, in the Dimensions panel of the Styles tab, for the blocks that support padding or margin. Mobile inherits from tablet, tablet from desktop.
+- **Position** (`lumenaPosition`): position, offsets and z-index per device, in the Position panel of the Styles tab. Every value inherits from the device above it.
+- **Responsive text alignment** (`lumenaTextAlign`): tablet and mobile text alignment, in the Typography panel of the Styles tab and in the block toolbar, for the blocks that support text alignment (the core support, or a `textAlign` or `align` attribute of their own). Mobile inherits from tablet, tablet from desktop.
 - **Visibility** (`lumenaVisibility`): hide a block on desktop, tablet or mobile, in the Visibility panel of the Styles tab. A block hidden on every device is not rendered.
 
-Both panels have the device switch of `src/shared/devices.js`: a small icon next to the control label (`DeviceLabel`) that opens the device menu and changes the preview of the whole editor; reuse it in any block with responsive options. In the editor the values of the previewed device are applied to the block directly (`src/shared/canvas-style.js`), because the narrowed canvas would also trigger media queries on Desktop. On the front end the CSS goes through the style engine: no stylesheet, rules printed only on the pages that use them.
+Both panels have the device switch of `src/shared/devices.js`: a small icon next to the control label (`DeviceLabel`) that opens the device menu and changes the preview of the whole editor; reuse it in any block with responsive options. In the editor the values of the previewed device are applied to the block directly (`src/shared/canvas-style.js`), because the narrowed canvas would also trigger media queries on Desktop. On the front end the rules are added as inline CSS with no stylesheet to load, only on the pages that use them.
 
 ## Free and Pro
 
@@ -77,16 +90,16 @@ One codebase produces both versions. When a release is deployed, Freemius builds
 
 - the paths in the `@fs_premium_only` header of `lumena-blocks.php` (`/includes/pro/`, `/build/pro/`);
 - files and folders whose name ends with `__premium_only`;
-- the code inside `if ( lumena_fs()->is__premium_only() ) { ... }`.
+- the code inside `if ( lumena_blocks_fs()->is__premium_only() ) { ... }`.
 
-So the free version on wordpress.org contains no locked code. Pro code is loaded only with a valid license or trial (`lumena_fs()->can_use_premium_code()`).
+So the free version on wordpress.org contains no locked code. Pro code is loaded only with a valid license or trial (`lumena_blocks_fs()->can_use_premium_code()`).
 
 | Pro feature | Where |
 | --- | --- |
 | Pro block | `src/pro/blocks/<block>/` |
 | Pro attribute of a free block | `lumena_blocks_pro_attributes()` in `includes/pro/pro.php`; the editor receives it with the server-side definition |
 | Pro control of a free block | `controls` in `src/pro/extensions/index.jsx` (`editor.BlockEdit` filter) |
-| Pro output of a free block | filters in its `render.php`, e.g. `lumena_blocks_slider_wrapper_attributes` |
+| Pro output of a free block | filters in its `render.php`, e.g. `lumena_blocks_icon` |
 | PRO tag next to a Pro option | `<ProBadge />` or `proLabel()` (text-only controls) from `src/shared/pro-badge.jsx` |
 | Upgrade hints in shared code | `lumena_blocks_is_pro()` |
 

@@ -2,6 +2,8 @@
  * Responsive spacing: helpers shared by the controls and the editor styles.
  */
 
+import { isSafeCssValue } from '../../shared/css-value';
+
 export const DEVICE_KEYS = [ 'tablet', 'mobile' ];
 export const PROPERTIES = [ 'padding', 'margin' ];
 export const SIDES = [ 'top', 'right', 'bottom', 'left' ];
@@ -33,11 +35,15 @@ export function supportedSides( supports, property ) {
  * Converts a spacing value to CSS: presets become custom properties.
  *
  * @param {string} value Spacing value, such as `20px` or `var:preset|spacing|40`.
- * @return {string} CSS value.
+ * @return {string} CSS value, or an empty string if not valid.
  */
 export function toCss( value ) {
-	const preset = /^var:preset\|spacing\|([a-z0-9-]+)$/.exec( value || '' );
-	return preset ? `var(--wp--preset--spacing--${ preset[ 1 ] })` : value;
+	const string = String( value ?? '' );
+	const preset = /^var:preset\|spacing\|([a-z0-9-]+)$/.exec( string );
+	if ( preset ) {
+		return `var(--wp--preset--spacing--${ preset[ 1 ] })`;
+	}
+	return isSafeCssValue( string ) ? string : '';
 }
 
 /**
@@ -73,9 +79,9 @@ export function declarations( values ) {
 	let css = '';
 	PROPERTIES.forEach( ( property ) => {
 		SIDES.forEach( ( side ) => {
-			const value = values?.[ property ]?.[ side ];
-			if ( value || 0 === value ) {
-				css += `${ property }-${ side }:${ toCss( value ) } !important;`;
+			const value = toCss( values?.[ property ]?.[ side ] );
+			if ( value ) {
+				css += `${ property }-${ side }:${ value } !important;`;
 			}
 		} );
 	} );

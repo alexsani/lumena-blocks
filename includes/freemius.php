@@ -7,7 +7,7 @@
  *
  * - the paths listed in the `@fs_premium_only` header of lumena-blocks.php;
  * - files and folders whose name ends with `__premium_only`;
- * - the code inside `if ( lumena_fs()->is__premium_only() ) { ... }`.
+ * - the code inside `if ( lumena_blocks_fs()->is__premium_only() ) { ... }`.
  *
  * Freemius starts only once the product ID and public key are set, so the
  * plugin keeps working before the Freemius product exists.
@@ -45,27 +45,27 @@ function lumena_blocks_freemius_config() {
 	);
 }
 
-if ( ! function_exists( 'lumena_fs' ) && '' !== lumena_blocks_freemius_config()['id'] ) {
+if ( '' !== lumena_blocks_freemius_config()['id'] ) {
 	/**
 	 * Returns the Freemius instance of the plugin, starting it on first use.
 	 *
 	 * @return Freemius
 	 */
-	function lumena_fs() {
-		global $lumena_fs;
+	function lumena_blocks_fs() {
+		global $lumena_blocks_fs;
 
-		if ( ! isset( $lumena_fs ) ) {
+		if ( ! isset( $lumena_blocks_fs ) ) {
 			require_once LUMENA_BLOCKS_DIR . 'vendor/freemius/wordpress-sdk/start.php';
-			$lumena_fs = fs_dynamic_init( lumena_blocks_freemius_config() );
+			$lumena_blocks_fs = fs_dynamic_init( lumena_blocks_freemius_config() );
 		}
 
-		return $lumena_fs;
+		return $lumena_blocks_fs;
 	}
 
-	lumena_fs();
+	lumena_blocks_fs();
 
 	// Plugin icon of the Freemius screens (opt-in, account, pricing).
-	lumena_fs()->add_filter(
+	lumena_blocks_fs()->add_filter(
 		'plugin_icon',
 		function () {
 			return LUMENA_BLOCKS_DIR . 'assets/icon.svg';
@@ -75,7 +75,7 @@ if ( ! function_exists( 'lumena_fs' ) && '' !== lumena_blocks_freemius_config()[
 	/**
 	 * Fires once Freemius is started for Lumena Blocks.
 	 */
-	do_action( 'lumena_fs_loaded' );
+	do_action( 'lumena_blocks_fs_loaded' );
 }
 
 /**
@@ -97,6 +97,6 @@ function lumena_blocks_is_pro() {
 	 */
 	return (bool) apply_filters(
 		'lumena_blocks_is_pro',
-		function_exists( 'lumena_fs' ) && lumena_fs()->can_use_premium_code()
+		function_exists( 'lumena_blocks_fs' ) && lumena_blocks_fs()->can_use_premium_code()
 	);
 }

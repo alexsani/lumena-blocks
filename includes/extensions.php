@@ -1,7 +1,8 @@
 <?php
 /**
- * Block extensions: features added to every block that supports them, core
- * blocks included. Each one has a PHP file in includes/extensions/ and its
+ * Block extensions: features added to the blocks of Lumena Blocks that
+ * support them. Core blocks and the blocks of other plugins are never
+ * changed (lumena_blocks_is_own_block()). Each one has a PHP file in includes/extensions/ and its
  * editor code in src/extensions/, compiled to a single script.
  *
  * @package LumenaBlocks
@@ -11,7 +12,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+require_once __DIR__ . '/extensions/position.php';
 require_once __DIR__ . '/extensions/responsive-spacing.php';
+require_once __DIR__ . '/extensions/responsive-text-align.php';
 require_once __DIR__ . '/extensions/visibility.php';
 
 /**

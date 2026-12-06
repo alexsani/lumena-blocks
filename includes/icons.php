@@ -105,3 +105,67 @@ function lumena_blocks_icon_sets_editor_data() {
 	);
 }
 add_action( 'enqueue_block_editor_assets', 'lumena_blocks_icon_sets_editor_data' );
+
+/**
+ * Validates the size of an icon: a positive length.
+ *
+ * @param mixed $value Size, such as `48px` or `3rem`.
+ * @return string Size, or an empty string if not valid.
+ */
+function lumena_blocks_icon_size( $value ) {
+	return is_string( $value ) && preg_match( '/^\d+(\.\d+)?(px|em|rem|%|vw|vh)$/', $value ) ? $value : '';
+}
+
+/**
+ * Validates the rotation of an icon.
+ *
+ * @param mixed $value Rotation in degrees.
+ * @return float|null Rotation between -360 and 360, or null if not a number.
+ */
+function lumena_blocks_icon_rotation( $value ) {
+	if ( ! is_int( $value ) && ! is_float( $value ) && ! ( is_string( $value ) && is_numeric( $value ) ) ) {
+		return null;
+	}
+	return round( max( -360, min( 360, (float) $value ) ), 2 );
+}
+
+/**
+ * Adds the tablet and mobile size and rotation of an Icon block: a class
+ * named after the values and its rules, added once per page. Mobile wins over
+ * tablet with a higher specificity, whatever the order of the rules, and the
+ * rules win over the size attributes and the inline rotation of the SVG.
+ *
+ * @param array $attributes Block attributes.
+ * @return string Class to add to the block, or an empty string.
+ */
+function lumena_blocks_icon_responsive_class( $attributes ) {
+	$values = array();
+	foreach ( array( 'tablet', 'mobile' ) as $device ) {
+		$size     = lumena_blocks_icon_size( $attributes['sizeResponsive'][ $device ] ?? null );
+		$rotation = lumena_blocks_icon_rotation( $attributes['rotationResponsive'][ $device ] ?? null );
+		if ( '' !== $size || null !== $rotation ) {
+			$values[ $device ] = array( $size, $rotation );
+		}
+	}
+	if ( ! $values ) {
+		return '';
+	}
+
+	$class = 'lumena-icon-' . substr( md5( wp_json_encode( $values ) ), 0, 8 );
+	$css   = '';
+	foreach ( $values as $device => list( $size, $rotation ) ) {
+		$declarations = '';
+		if ( '' !== $size ) {
+			$declarations .= 'width:' . $size . ' !important;height:' . $size . ' !important;';
+		}
+		if ( null !== $rotation ) {
+			$declarations .= 'transform:rotate(' . $rotation . 'deg) !important;';
+		}
+		$selector = 'mobile' === $device ? '.' . $class . '.' . $class . ' svg' : '.' . $class . ' svg';
+		$media    = 'mobile' === $device ? '@media (max-width: 600px)' : '@media (max-width: 1024px)';
+		$css     .= $media . '{' . $selector . '{' . $declarations . '}}';
+	}
+	lumena_blocks_add_inline_rule( $class, $css );
+
+	return $class;
+}

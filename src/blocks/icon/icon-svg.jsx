@@ -29,10 +29,17 @@ function toProps( attributes ) {
  * @param {Object} props.set         Set data: attributes and icons.
  * @param {string} props.name        Icon name.
  * @param {string} props.size        Width and height.
+ * @param {number} props.rotation    Rotation in degrees.
  * @param {number} props.strokeWidth Stroke width, for the icons drawn with strokes.
  * @return {?Element} SVG element, or null if the icon is not in the set.
  */
-export default function IconSvg( { set, name, size = '24px', strokeWidth } ) {
+export default function IconSvg( {
+	set,
+	name,
+	size = '24px',
+	rotation,
+	strokeWidth,
+} ) {
 	const body = set.icons[ name ];
 
 	if ( ! body ) {
@@ -43,7 +50,10 @@ export default function IconSvg( { set, name, size = '24px', strokeWidth } ) {
 		<svg
 			xmlns="http://www.w3.org/2000/svg"
 			{ ...toProps( set.attributes ) }
-			style={ set.attributes.fill ? { fill: set.attributes.fill } : undefined }
+			style={ {
+				...( set.attributes.fill ? { fill: set.attributes.fill } : {} ),
+				...( rotation ? { transform: `rotate(${ rotation }deg)` } : {} ),
+			} }
 			{ ...( strokeWidth && set.attributes[ 'stroke-width' ]
 				? { strokeWidth }
 				: {} ) }

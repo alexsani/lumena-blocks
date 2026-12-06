@@ -8,7 +8,7 @@
  */
 
 import { updateCategory } from '@wordpress/blocks';
-import { Circle, Path, Rect, SVG } from '@wordpress/primitives';
+import { Path, Rect, SVG } from '@wordpress/primitives';
 
 /**
  * Lumena color: the blue of the plugin logo, with a contrast of about 5:1 on
@@ -29,29 +29,27 @@ const logo = (
 );
 
 /**
- * Icon block: a four-point sparkle with a small one beside it.
+ * Icon block: four outlined shapes, two rounded squares above a triangle and
+ * a circle. Outlines are drawn as even-odd fills, since the editor fills
+ * block icons.
  */
 const icon = (
-	<SVG xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
-		<Path d="M10 3.5l1.9 5.6 5.6 1.9-5.6 1.9L10 18.5l-1.9-5.6L2.5 11l5.6-1.9z" />
-		<Path d="M18 14.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9z" />
-	</SVG>
-);
-
-/**
- * Slider block: a slide with arrows and dots.
- */
-const slider = (
 	<SVG xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
 		<Path
 			fillRule="evenodd"
 			clipRule="evenodd"
-			d="M5 4h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm0 1.5a.5.5 0 0 0-.5.5v9a.5.5 0 0 0 .5.5h14a.5.5 0 0 0 .5-.5V6a.5.5 0 0 0-.5-.5z"
+			d="M5.5 3.5h4A1.5 1.5 0 0 1 11 5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 4 9V5a1.5 1.5 0 0 1 1.5-1.5zM5.5 5v4h4V5zM14.5 3.5h4A1.5 1.5 0 0 1 20 5v4a1.5 1.5 0 0 1-1.5 1.5h-4A1.5 1.5 0 0 1 13 9V5a1.5 1.5 0 0 1 1.5-1.5zM14.5 5v4h4V5z"
 		/>
-		<Path d="M9 8l-2.5 2.5L9 13zM15 8l2.5 2.5L15 13z" />
-		<Circle cx="8.5" cy="20" r="1" />
-		<Circle cx="12" cy="20" r="1.25" />
-		<Circle cx="15.5" cy="20" r="1" />
+		<Path
+			fillRule="evenodd"
+			clipRule="evenodd"
+			d="M7.5 13.5l4 7h-8zM7.5 16.5L6.1 19h2.8z"
+		/>
+		<Path
+			fillRule="evenodd"
+			clipRule="evenodd"
+			d="M16.5 13.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7zM16.5 15a2 2 0 1 0 0 4a2 2 0 1 0 0-4z"
+		/>
 	</SVG>
 );
 
@@ -65,7 +63,6 @@ const withColor = ( src ) => ( { src, foreground: LUMENA_COLOR } );
 
 export const blockIcons = {
 	icon: withColor( icon ),
-	slider: withColor( slider ),
 };
 
 // The category is registered on the server; its icon is set here.

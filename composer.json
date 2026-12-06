@@ -8,6 +8,30 @@
 		"freemius/wordpress-sdk": "^2.13"
 	},
 	"config": {
-		"optimize-autoloader": true
+		"optimize-autoloader": true,
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"roots/wordpress-core-installer": true
+		},
+		"platform": {
+			"php": "7.4"
+		}
+	},
+	"require-dev": {
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpcompatibility/phpcompatibility-wp": "^2.1",
+		"phpunit/phpunit": "^9.6",
+		"roots/wordpress": "^6.8",
+		"wp-coding-standards/wpcs": "^3.1",
+		"wp-phpunit/wp-phpunit": "^6.8",
+		"yoast/phpunit-polyfills": "^1.1 || ^2.0 || ^3.0 || ^4.0"
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"format": "phpcbf",
+		"test": "phpunit"
+	},
+	"extra": {
+		"wordpress-install-dir": "vendor/wordpress/core"
 	}
 }

@@ -6,6 +6,11 @@
  * is shown.
  */
 
+/*
+ * The link and unit controls are the ones the core blocks use: both are
+ * still experimental in WordPress.
+ */
+/* eslint-disable @wordpress/no-unsafe-wp-apis */
 import { __ } from '@wordpress/i18n';
 import {
 	BlockControls,
@@ -25,10 +30,14 @@ import {
 	ToolbarGroup,
 	__experimentalUnitControl as UnitControl,
 } from '@wordpress/components';
+/* eslint-enable @wordpress/no-unsafe-wp-apis */
 import { Suspense, lazy, useState } from '@wordpress/element';
 import { applyFilters } from '@wordpress/hooks';
 import { link, linkOff } from '@wordpress/icons';
 
+import { useDevice } from '../../shared/devices';
+import LinkPanel from '../../shared/link-panel';
+import { ResponsiveField, responsiveValue } from '../../shared/responsive-value';
 import IconSvg from './icon-svg';
 import { useIconSet } from './use-icon-set';
 import './editor.scss';
@@ -36,6 +45,14 @@ import './editor.scss';
 const IconPicker = lazy( () =>
 	import( /* webpackChunkName: "icon/picker" */ './icon-picker' )
 );
+
+/**
+ * Options of the link popover, as in the core Button block.
+ */
+const LINK_SETTINGS = [
+	{ id: 'opensInNewTab', title: __( 'Open in new tab', 'lumena-blocks' ) },
+	{ id: 'noFollow', title: __( 'Mark as nofollow', 'lumena-blocks' ) },
+];
 
 const SIZE_UNITS = [
 	{ value: 'px', label: 'px', default: 48 },
@@ -53,15 +70,63 @@ const SIZE_UNITS = [
  * @return {Element} Block element.
  */
 export default function Edit( { attributes, setAttributes, isSelected } ) {
-	const { set, icon, size, strokeWidth, label, url, opensInNewTab } =
-		attributes;
+	const {
+		set,
+		icon,
+		size,
+		strokeWidth,
+		label,
+		url,
+		opensInNewTab,
+		noFollow,
+	} = attributes;
 	const [ isPickerOpen, setIsPickerOpen ] = useState( false );
 	const [ isLinkOpen, setIsLinkOpen ] = useState( false );
 	const [ popoverAnchor, setPopoverAnchor ] = useState( null );
 	const { status, data } = useIconSet( set );
 	const blockProps = useBlockProps( { ref: setPopoverAnchor } );
+	const [ device, setDevice ] = useDevice();
+
+	const sizeValue = responsiveValue( {
+		device,
+		desktop: size,
+		responsive: attributes.sizeResponsive,
+		setDesktop: ( value ) => setAttributes( { size: value || '48px' } ),
+		setResponsive: ( value ) => setAttributes( { sizeResponsive: value } ),
+	} );
+	const rotationValue = responsiveValue( {
+		device,
+		desktop: attributes.rotation,
+		responsive: attributes.rotationResponsive,
+		setDesktop: ( value ) => setAttributes( { rotation: value } ),
+		setResponsive: ( value ) =>
+			setAttributes( { rotationResponsive: value } ),
+	} );
+
+	// The preview uses the size and rotation of the previewed device.
+	const previewAttributes = {
+		...attributes,
+		size: sizeValue.shown || size,
+		rotation: rotationValue.shown,
+	};
 
 	const openPicker = () => setIsPickerOpen( true );
+
+	/**
+	 * Filters the actions of the placeholder, after the button that opens the
+	 * icon picker. The Pro version adds the button that chooses an SVG file
+	 * of the Media Library.
+	 *
+	 * @param {?Element} actions       Extra actions, or null.
+	 * @param {Object}   props         Block attributes and setter.
+	 * @param {Object}   props.attributes    Block attributes.
+	 * @param {Function} props.setAttributes Updates the attributes.
+	 */
+	const extraActions = applyFilters(
+		'lumena-blocks.icon.placeholderActions',
+		null,
+		{ attributes, setAttributes }
+	);
 
 	const picker = isPickerOpen && (
 		<Suspense fallback={ null }>
@@ -90,6 +155,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					<Button variant="primary" onClick={ openPicker }>
 						{ __( 'Choose icon', 'lumena-blocks' ) }
 					</Button>
+					{ extraActions }
 				</Placeholder>
 				{ picker }
 			</div>
@@ -100,12 +166,16 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 
 	/**
 	 * Filters the preview of the icon in the editor. The Pro version uses it
-	 * for custom SVG icons; null keeps the icon of the set.
+	 * for custom icons from the Media Library; null keeps the icon of the set.
 	 *
 	 * @param {?Element} preview    Preview element, or null.
 	 * @param {Object}   attributes Block attributes.
 	 */
-	let preview = applyFilters( 'lumena-blocks.icon.preview', null, attributes );
+	let preview = applyFilters(
+		'lumena-blocks.icon.preview',
+		null,
+		previewAttributes
+	);
 	if ( preview ) {
 		// Keep the preview of the extension.
 	} else if ( 'loading' === status ) {
@@ -115,7 +185,8 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 			<IconSvg
 				set={ data }
 				name={ icon }
-				size={ size }
+				size={ previewAttributes.size }
+				rotation={ previewAttributes.rotation }
 				strokeWidth={ strokeWidth }
 			/>
 		);
@@ -131,6 +202,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 				<Button variant="primary" onClick={ openPicker }>
 					{ __( 'Replace icon', 'lumena-blocks' ) }
 				</Button>
+				{ extraActions }
 			</Placeholder>
 		);
 	}
@@ -151,6 +223,7 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 								? setAttributes( {
 										url: '',
 										opensInNewTab: false,
+										noFollow: false,
 								  } )
 								: setIsLinkOpen( true )
 						}
@@ -165,16 +238,52 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 			</BlockControls>
 			<InspectorControls>
 				<PanelBody title={ __( 'Settings', 'lumena-blocks' ) }>
-					<UnitControl
+					<ResponsiveField
 						label={ __( 'Size', 'lumena-blocks' ) }
-						value={ size }
-						units={ SIZE_UNITS }
-						min={ 0 }
-						onChange={ ( value ) =>
-							setAttributes( { size: value || '48px' } )
-						}
-						__next40pxDefaultSize
-					/>
+						device={ device }
+						setDevice={ setDevice }
+						value={ sizeValue }
+					>
+						<UnitControl
+							label={ __( 'Size', 'lumena-blocks' ) }
+							hideLabelFromVision
+							value={ sizeValue.shown }
+							units={ SIZE_UNITS }
+							min={ 0 }
+							onChange={ ( value ) =>
+								sizeValue.set(
+									/^\d/.test( value || '' ) ? value : undefined
+								)
+							}
+							__next40pxDefaultSize
+						/>
+					</ResponsiveField>
+					<ResponsiveField
+						label={ __( 'Rotation', 'lumena-blocks' ) }
+						device={ device }
+						setDevice={ setDevice }
+						value={ rotationValue }
+					>
+						<RangeControl
+							label={ __( 'Rotation', 'lumena-blocks' ) }
+							hideLabelFromVision
+							value={ rotationValue.shown }
+							initialPosition={ 0 }
+							min={ 0 }
+							max={ 360 }
+							step={ 1 }
+							allowReset
+							resetFallbackValue={ undefined }
+							renderTooltipContent={ ( value ) => `${ value }°` }
+							onChange={ ( value ) =>
+								rotationValue.set(
+									'number' === typeof value ? value : undefined
+								)
+							}
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+						/>
+					</ResponsiveField>
 					{ isStroke && (
 						<RangeControl
 							label={ __( 'Stroke width', 'lumena-blocks' ) }
@@ -195,10 +304,17 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					) }
 					<TextControl
 						label={ __( 'Label', 'lumena-blocks' ) }
-						help={ __(
-							'Describes the icon to screen readers. Leave empty if the icon is decorative.',
-							'lumena-blocks'
-						) }
+						help={
+							url
+								? __(
+										'Names the link for screen readers, such as "Follow us on Instagram". Without it, the icon name is used.',
+										'lumena-blocks'
+								  )
+								: __(
+										'Describes the icon to screen readers. Leave empty if the icon is decorative.',
+										'lumena-blocks'
+								  )
+						}
 						value={ label }
 						onChange={ ( value ) =>
 							setAttributes( { label: value } )
@@ -207,6 +323,10 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 						__nextHasNoMarginBottom
 					/>
 				</PanelBody>
+				<LinkPanel
+					attributes={ attributes }
+					setAttributes={ setAttributes }
+				/>
 			</InspectorControls>
 			<div { ...blockProps }>{ preview }</div>
 			{ isSelected && ( isLinkOpen || url ) && (
@@ -218,15 +338,21 @@ export default function Edit( { attributes, setAttributes, isSelected } ) {
 					shift
 				>
 					<LinkControl
-						value={ { url, opensInNewTab } }
+						value={ { url, opensInNewTab, noFollow } }
+						settings={ LINK_SETTINGS }
 						onChange={ ( next ) =>
 							setAttributes( {
 								url: next.url || '',
 								opensInNewTab: !! next.opensInNewTab,
+								noFollow: !! next.noFollow,
 							} )
 						}
 						onRemove={ () => {
-							setAttributes( { url: '', opensInNewTab: false } );
+							setAttributes( {
+								url: '',
+								opensInNewTab: false,
+								noFollow: false,
+							} );
 							setIsLinkOpen( false );
 						} }
 						forceIsEditingLink={ isLinkOpen && ! url }

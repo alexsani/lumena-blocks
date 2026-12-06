@@ -1,7 +1,7 @@
 <?php
 /**
- * Responsive spacing: tablet and mobile padding and margin for every block
- * that supports them, core blocks included.
+ * Responsive spacing: tablet and mobile padding and margin for the blocks of
+ * Lumena Blocks that support them.
  *
  * The desktop values are the ones of the core Dimensions panel. The tablet
  * and mobile values are stored in the `lumenaSpacing` attribute:
@@ -56,7 +56,9 @@ function lumena_blocks_supports_spacing( $supports ) {
  * @return array Block type arguments.
  */
 function lumena_blocks_responsive_spacing_attribute( $args, $block_name ) {
-	unset( $block_name );
+	if ( ! lumena_blocks_is_own_block( $block_name ) ) {
+		return $args;
+	}
 	if ( isset( $args['supports'] ) && lumena_blocks_supports_spacing( $args['supports'] ) ) {
 		$args['attributes']['lumenaSpacing'] = array( 'type' => 'object' );
 	}
@@ -77,7 +79,7 @@ function lumena_blocks_spacing_value( $value ) {
 	if ( preg_match( '/^var:preset\|spacing\|([a-z0-9-]+)$/', $value, $match ) ) {
 		return 'var(--wp--preset--spacing--' . $match[1] . ')';
 	}
-	return $value;
+	return lumena_blocks_is_safe_css_value( $value ) ? $value : '';
 }
 
 /**
@@ -88,7 +90,7 @@ function lumena_blocks_spacing_value( $value ) {
  * @return string Rendered block.
  */
 function lumena_blocks_render_responsive_spacing( $block_content, $block ) {
-	if ( empty( $block['attrs']['lumenaSpacing'] ) || ! is_array( $block['attrs']['lumenaSpacing'] ) || '' === $block_content ) {
+	if ( ! lumena_blocks_is_own_block( $block['blockName'] ?? '' ) || empty( $block['attrs']['lumenaSpacing'] ) || ! is_array( $block['attrs']['lumenaSpacing'] ) || '' === $block_content ) {
 		return $block_content;
 	}
 

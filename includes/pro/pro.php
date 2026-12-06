@@ -13,9 +13,10 @@
  *   touching the free block.json.
  * - Pro editor controls: src/pro/extensions/, compiled to build/pro/extensions/.
  * - Icon block: Pro icon sets, generated in build/pro/icons/, and custom
- *   SVG icons (custom-svg.php).
+ *   icons from SVG files of the Media Library (custom-svg.php,
+ *   svg-upload.php).
  * - Pro output: the filters exposed by the render.php of each free block,
- *   such as `lumena_blocks_slider_wrapper_attributes`.
+ *   such as `lumena_blocks_icon`.
  *
  * @package LumenaBlocks
  */
@@ -25,6 +26,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 require_once __DIR__ . '/custom-svg.php';
+require_once __DIR__ . '/svg-upload.php';
 
 /**
  * Registers the Pro blocks from their manifest.
@@ -78,13 +80,16 @@ add_filter( 'lumena_blocks_icon_sets', 'lumena_blocks_pro_icon_sets' );
  */
 function lumena_blocks_pro_attributes() {
 	return array(
-		'lumena/icon'   => array(
-			'proSvg' => array(
+		'lumena/icon' => array(
+			'proMediaId' => array(
+				'type' => 'integer',
+			),
+			// Pasted markup of the blocks made before the Media Library was supported.
+			'proSvg'     => array(
 				'type'    => 'string',
 				'default' => '',
 			),
 		),
-		'lumena/slider' => array(),
 	);
 }
 

@@ -1,6 +1,6 @@
 {
 	"name": "lumena-blocks",
-	"version": "0.3.0",
+	"version": "0.4.0",
 	"description": "Blocks for the Lumena theme and any block theme.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {
@@ -19,7 +19,8 @@
 		"lint:css": "wp-scripts lint-style",
 		"lint:js": "wp-scripts lint-js",
 		"packages-update": "wp-scripts packages-update",
-		"plugin-zip": "wp-scripts plugin-zip"
+		"plugin-zip": "wp-scripts plugin-zip",
+		"make-pot": "wp i18n make-pot . languages/lumena-blocks.pot --slug=lumena-blocks --domain=lumena-blocks --exclude=node_modules,vendor,tests,build,scripts"
 	},
 	"dependencies": {
 		"@wordpress/block-editor": "^20.2.0",
@@ -38,6 +39,7 @@
 		"assets",
 		"build",
 		"includes",
+		"languages",
 		"vendor/freemius",
 		"lumena-blocks.php",
 		"readme.txt"
@@ -48,5 +50,8 @@
 		"@wordpress/scripts": "^35.0.0",
 		"lucide-static": "1.88.0",
 		"npm-run-all2": "^8.0.4"
+	},
+	"engines": {
+		"node": ">=20.19"
 	}
 }
