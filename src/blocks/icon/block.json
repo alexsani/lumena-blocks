@@ -5,7 +5,7 @@
 	"version": "0.1.0",
 	"title": "Icon",
 	"category": "lumena",
-	"description": "An SVG icon from an icon library, with an optional link.",
+	"description": "An SVG icon from an icon library, with an optional link. Part of Lumena Blocks.",
 	"keywords": [ "svg", "symbol", "lucide" ],
 	"textdomain": "lumena-blocks",
 	"attributes": {

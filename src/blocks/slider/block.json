@@ -5,7 +5,7 @@
 	"version": "0.1.0",
 	"title": "Slider",
 	"category": "lumena",
-	"description": "A slider or carousel where every slide can hold any block.",
+	"description": "A slider or carousel where every slide can hold any block. Part of Lumena Blocks.",
 	"keywords": [ "carousel", "slideshow", "gallery" ],
 	"textdomain": "lumena-blocks",
 	"attributes": {},

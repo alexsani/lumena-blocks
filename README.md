@@ -54,7 +54,7 @@ cd src/blocks
 npx @wordpress/create-block@latest <slug> --no-plugin --variant=dynamic --namespace=lumena --category=lumena --textdomain=lumena-blocks
 ```
 
-Then set `icon`, `description` and `keywords` in its `block.json`. No PHP change is needed: the build adds the block to the manifest of its folder.
+Then set `description` (ending with "Part of Lumena Blocks.") and `keywords` in its `block.json`, and add its icon to `src/shared/block-icons.jsx`. No PHP change is needed: the build adds the block to the manifest of its folder.
 
 ## Free and Pro
 
