@@ -35,13 +35,19 @@ includes/
   freemius.php           Freemius settings and start, lumena_blocks_is_pro()
   blocks.php             Free blocks registration, Lumena category
   icons.php              Icon sets of the Icon block
+  extensions.php         Block extensions loader and editor script
+  extensions/            One file per extension: responsive spacing, visibility
   pro/                   Pro only (PHP)
     pro.php              Pro blocks, Pro attributes, Pro editor controls, Pro icon sets
     custom-svg.php       Custom SVG icons: sanitizing and rendering
+dev/
+  pro.php                Loads the Pro features in development (not distributed)
 scripts/
   build-icons.mjs        Generates the icon sets from their npm packages
 src/
   blocks/<block>/        Free blocks, one folder each → build/blocks/
+  extensions/            Editor code of the block extensions → build/extensions/
+  shared/                Block icons, PRO badge, devices and device switch, canvas styles
   pro/
     blocks/<block>/      Pro blocks, one folder each → build/pro/blocks/
     extensions/          Pro controls of the free blocks → build/pro/extensions/
@@ -55,6 +61,15 @@ npx @wordpress/create-block@latest <slug> --no-plugin --variant=dynamic --namesp
 ```
 
 Then set `description` (ending with "Part of Lumena Blocks.") and `keywords` in its `block.json`, and add its icon to `src/shared/block-icons.jsx`. No PHP change is needed: the build adds the block to the manifest of its folder.
+
+## Block extensions
+
+Features added to every block that supports them, core blocks included. Their options are stored in the block comment only, so turning the plugin off leaves the content valid.
+
+- **Responsive spacing** (`lumenaSpacing`): tablet (≤ 1024px) and mobile (≤ 600px) padding and margin, in the Dimensions panel of the Styles tab, for the blocks that support padding or margin. Mobile inherits from tablet, tablet from desktop.
+- **Visibility** (`lumenaVisibility`): hide a block on desktop, tablet or mobile, in the Visibility panel of the Styles tab. A block hidden on every device is not rendered.
+
+Both panels have the device switch of `src/shared/devices.js`: a small icon next to the control label (`DeviceLabel`) that opens the device menu and changes the preview of the whole editor; reuse it in any block with responsive options. In the editor the values of the previewed device are applied to the block directly (`src/shared/canvas-style.js`), because the narrowed canvas would also trigger media queries on Desktop. On the front end the CSS goes through the style engine: no stylesheet, rules printed only on the pages that use them.
 
 ## Free and Pro
 
@@ -72,9 +87,14 @@ So the free version on wordpress.org contains no locked code. Pro code is loaded
 | Pro attribute of a free block | `lumena_blocks_pro_attributes()` in `includes/pro/pro.php`; the editor receives it with the server-side definition |
 | Pro control of a free block | `controls` in `src/pro/extensions/index.jsx` (`editor.BlockEdit` filter) |
 | Pro output of a free block | filters in its `render.php`, e.g. `lumena_blocks_slider_wrapper_attributes` |
+| PRO tag next to a Pro option | `<ProBadge />` or `proLabel()` (text-only controls) from `src/shared/pro-badge.jsx` |
 | Upgrade hints in shared code | `lumena_blocks_is_pro()` |
 
 Pro attribute names start with `pro` (e.g. `proAutoplay`). Without the Pro version they stay in the block comment and are ignored.
+
+## Pro in development
+
+Add `define( 'LUMENA_BLOCKS_PRO_DEV', true );` to `wp-config.php` to load the Pro features without Freemius and a license: `dev/pro.php` loads `includes/pro/` and makes `lumena_blocks_is_pro()` return true. The `dev/` folder is not in the distributed zip. Run `npm run build` so that `build/pro/` exists.
 
 ## Freemius setup
 

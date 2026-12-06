@@ -18,6 +18,7 @@ import {
 import { useState } from '@wordpress/element';
 import { addFilter } from '@wordpress/hooks';
 
+import ProBadge from '../../../shared/pro-badge';
 import sanitizeSvg from './sanitize-svg';
 
 /**
@@ -96,7 +97,12 @@ export function CustomSvgControls( { attributes, setAttributes } ) {
 	return (
 		<InspectorControls>
 			<PanelBody
-				title={ __( 'Custom SVG', 'lumena-blocks' ) }
+				title={
+					<>
+						{ __( 'Custom SVG', 'lumena-blocks' ) }
+						<ProBadge />
+					</>
+				}
 				initialOpen={ isCustom }
 			>
 				{ error && (

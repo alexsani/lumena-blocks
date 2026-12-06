@@ -16,6 +16,7 @@ import {
 } from '@wordpress/components';
 import { useDeferredValue, useMemo, useState } from '@wordpress/element';
 
+import { proLabel } from '../../shared/pro-badge';
 import IconSvg from './icon-svg';
 import { useIconSet, getIconSets } from './use-icon-set';
 import './icon-picker.scss';
@@ -90,7 +91,7 @@ export default function IconPicker( { set, icon, onSelect, onClose } ) {
 						value={ setSlug }
 						options={ sets.map( ( item ) => ( {
 							value: item.slug,
-							label: item.label,
+							label: item.pro ? proLabel( item.label ) : item.label,
 						} ) ) }
 						onChange={ changeSet }
 						__next40pxDefaultSize

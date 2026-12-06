@@ -89,5 +89,14 @@ if ( ! function_exists( 'lumena_fs' ) && '' !== lumena_blocks_freemius_config()[
  * @return bool
  */
 function lumena_blocks_is_pro() {
-	return function_exists( 'lumena_fs' ) && lumena_fs()->can_use_premium_code();
+	/**
+	 * Filters whether the Pro features are available. Used by dev/pro.php to
+	 * load them during development.
+	 *
+	 * @param bool $is_pro Pro version with a valid license or trial.
+	 */
+	return (bool) apply_filters(
+		'lumena_blocks_is_pro',
+		function_exists( 'lumena_fs' ) && lumena_fs()->can_use_premium_code()
+	);
 }

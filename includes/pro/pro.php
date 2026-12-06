@@ -60,6 +60,7 @@ function lumena_blocks_pro_icon_sets( $sets ) {
 			'label' => $label,
 			'path'  => LUMENA_BLOCKS_DIR . 'build/pro/icons/' . $slug,
 			'url'   => LUMENA_BLOCKS_URL . 'build/pro/icons/' . $slug,
+			'pro'   => true,
 		);
 	}
 	return $sets;

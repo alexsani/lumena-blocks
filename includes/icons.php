@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Registered icon sets, by slug.
  *
- * @return array<string, array{label: string, path: string, url: string}>
+ * @return array<string, array{label: string, path: string, url: string, pro?: bool}>
  */
 function lumena_blocks_icon_sets() {
 	$sets = array(
@@ -38,7 +38,8 @@ function lumena_blocks_icon_sets() {
 
 	/**
 	 * Filters the icon sets. Each set has a label, the path of the folder of
-	 * its PHP files and the URL of its JSON file without extension.
+	 * its PHP files, the URL of its JSON file without extension and, for the
+	 * sets of the Pro version, `pro` set to true.
 	 *
 	 * @param array $sets Icon sets by slug.
 	 */
@@ -93,6 +94,7 @@ function lumena_blocks_icon_sets_editor_data() {
 		$sets[] = array(
 			'slug'  => $slug,
 			'label' => $set['label'],
+			'pro'   => ! empty( $set['pro'] ),
 			'url'   => add_query_arg( 'ver', filemtime( $file ), $set['url'] . '.json' ),
 		);
 	}
