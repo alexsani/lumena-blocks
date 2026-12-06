@@ -201,4 +201,43 @@ class Lumena_Blocks_Svg_Upload_Test extends WP_UnitTestCase {
 
 		$this->assertSame( 'https://example.org/icon.svg', $response['sizes']['full']['url'] );
 	}
+
+	/**
+	 * An icon of the Accordion chosen in the Media Library is printed inline,
+	 * sanitized, with the size and class of the accordion icons.
+	 */
+	public function test_accordion_media_icon() {
+		$path          = $this->temp_file( '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24" onclick="alert(1)"/></svg>' );
+		$attachment_id = self::factory()->attachment->create(
+			array(
+				'file'           => $path,
+				'post_mime_type' => 'image/svg+xml',
+			)
+		);
+
+		$svg = lumena_blocks_icon_markup(
+			array(
+				'set'  => 'media',
+				'icon' => 'media',
+				'id'   => $attachment_id,
+			),
+			'18px',
+			'lumena-accordion-item__icon'
+		);
+
+		$this->assertSame(
+			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18px" height="18px" class="lumena-accordion-item__icon" aria-hidden="true" focusable="false"><path d="M0 0h24" /></svg>',
+			$svg
+		);
+		$this->assertSame(
+			'',
+			lumena_blocks_icon_markup(
+				array(
+					'set'  => 'media',
+					'icon' => 'media',
+				),
+				'18px'
+			)
+		);
+	}
 }

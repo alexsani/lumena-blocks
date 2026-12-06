@@ -1,0 +1,68 @@
+/**
+ * Accordion block: styles of the accordion and its items, for the front end
+ * and the editor. Loaded only on the pages with an accordion.
+ */
+
+.wp-block-lumena-accordion-item {
+
+	// The title keeps the heading styles of the theme, as in the core Accordion.
+	.lumena-accordion-item__heading {
+		margin: 0;
+	}
+
+	.lumena-accordion-item__toggle {
+		display: flex;
+		gap: 0.75em;
+		align-items: center;
+		width: 100%;
+		margin: 0;
+		padding: 0.75em 0;
+		border: 0;
+		background: none;
+		color: inherit;
+		font: inherit;
+		text-align: start;
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 2px solid currentcolor;
+			outline-offset: 2px;
+		}
+	}
+
+	.lumena-accordion-item__title {
+		flex: 1;
+	}
+
+	.lumena-accordion-item__icon,
+	.lumena-accordion-item__title-icon,
+	.lumena-accordion-item__title-icon-color {
+		display: block;
+		flex: none;
+	}
+
+	.lumena-accordion-item__icon--closed {
+		color: var(--lumena-accordion-icon-closed, currentColor);
+	}
+
+	.lumena-accordion-item__icon--open {
+		color: var(--lumena-accordion-icon-open, currentColor);
+	}
+
+	.lumena-accordion-item__toggle[aria-expanded="true"] .lumena-accordion-item__icon--closed,
+	.lumena-accordion-item__toggle[aria-expanded="false"] .lumena-accordion-item__icon--open {
+		display: none;
+	}
+
+	.lumena-accordion-item__panel {
+		padding-block-end: 0.75em;
+
+		> :first-child {
+			margin-block-start: 0;
+		}
+
+		> :last-child {
+			margin-block-end: 0;
+		}
+	}
+}

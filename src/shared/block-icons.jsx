@@ -54,6 +54,35 @@ const icon = (
 );
 
 /**
+ * Accordion block: three rows, the first open with a minus, the others
+ * closed with a plus.
+ */
+const accordion = (
+	<SVG xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+		<Path
+			fillRule="evenodd"
+			clipRule="evenodd"
+			d="M3 3h18v8H3zm1.5 1.5v5h15v-5zM3 13h18v3.5H3zm1.5 1.5V15h15v-.5zM3 18.5h18V22H3zm1.5 1.5v.5h15V20z"
+		/>
+		<Path d="M15 6.25h3v1.5h-3zM15 13.5h3v1.5h-3zM16.25 12.25h.5v4h-.5zM15 19.75h3v.5h-3zM16.25 18.5h.5v3h-.5z" />
+	</SVG>
+);
+
+/**
+ * Accordion item block: a title row with a plus, above a panel.
+ */
+const accordionItem = (
+	<SVG xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+		<Path
+			fillRule="evenodd"
+			clipRule="evenodd"
+			d="M3 4h18v6H3zm1.5 1.5v3h15v-3zM4 12h16v1.5H4zM4 15.5h12V17H4zM4 19h14v1.5H4z"
+		/>
+		<Path d="M15.5 6.25h3v1.5h-3zM16.25 5.5h1.5v3h-1.5z" />
+	</SVG>
+);
+
+/**
  * Returns a block icon in the Lumena color.
  *
  * @param {Element} src SVG element.
@@ -63,6 +92,8 @@ const withColor = ( src ) => ( { src, foreground: LUMENA_COLOR } );
 
 export const blockIcons = {
 	icon: withColor( icon ),
+	accordion: withColor( accordion ),
+	accordionItem: withColor( accordionItem ),
 };
 
 // The category is registered on the server; its icon is set here.

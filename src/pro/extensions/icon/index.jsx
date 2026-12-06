@@ -78,22 +78,20 @@ const mediaAttributes = ( media ) => ( {
 /**
  * Button that opens the Media Library to choose or upload an SVG file.
  *
- * @param {Object}   props               Component props.
- * @param {Function} props.setAttributes Updates the attributes.
- * @param {?number}  props.value         Current attachment ID.
- * @param {Function} props.render        Renders the button: receives `open`.
+ * @param {Object}   props          Component props.
+ * @param {Function} props.onSelect Called with the attachment chosen.
+ * @param {?number}  props.value    Current attachment ID.
+ * @param {Function} props.render   Renders the button: receives `open`.
  * @return {?Element} Media Library button, or null if the user cannot upload.
  */
-function MediaIconUpload( { setAttributes, value, render } ) {
+function MediaIconUpload( { onSelect, value, render } ) {
 	return (
 		<MediaUploadCheck>
 			<MediaUpload
 				title={ __( 'Upload icon', 'lumena-blocks' ) }
 				allowedTypes={ ALLOWED_TYPES }
 				value={ value }
-				onSelect={ ( media ) =>
-					setAttributes( mediaAttributes( media ) )
-				}
+				onSelect={ onSelect }
 				render={ render }
 			/>
 		</MediaUploadCheck>
@@ -208,7 +206,9 @@ export function CustomIconControls( { attributes, setAttributes } ) {
 	return (
 		<BlockControls group="other">
 			<MediaIconUpload
-				setAttributes={ setAttributes }
+				onSelect={ ( media ) =>
+					setAttributes( mediaAttributes( media ) )
+				}
 				value={ attributes.proMediaId }
 				render={ ( { open } ) => (
 					<ToolbarButton onClick={ open }>
@@ -227,7 +227,9 @@ addFilter(
 		<>
 			{ actions }
 			<MediaIconUpload
-				setAttributes={ setAttributes }
+				onSelect={ ( media ) =>
+					setAttributes( mediaAttributes( media ) )
+				}
 				value={ attributes.proMediaId }
 				render={ ( { open } ) => (
 					<Button variant="secondary" onClick={ open }>
@@ -266,4 +268,29 @@ addFilter(
 		}
 		return preview;
 	}
+);
+
+/*
+ * Accordion block: the Upload button next to the Change button of each icon,
+ * which makes an SVG file of the Media Library the icon of that state.
+ */
+addFilter(
+	'lumena-blocks.accordion.iconActions',
+	'lumena-blocks/pro-custom-icon',
+	( actions, { choice, onChange } ) => (
+		<>
+			{ actions }
+			<MediaIconUpload
+				onSelect={ ( media ) =>
+					onChange( { set: 'media', icon: 'media', id: media.id } )
+				}
+				value={ 'media' === choice?.set ? choice.id : undefined }
+				render={ ( { open } ) => (
+					<Button variant="secondary" size="compact" onClick={ open }>
+						{ __( 'Upload', 'lumena-blocks' ) }
+					</Button>
+				) }
+			/>
+		</>
+	)
 );

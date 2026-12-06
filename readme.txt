@@ -1,10 +1,10 @@
 === Lumena Blocks ===
 Contributors: almalerik
-Tags: blocks, icons, svg, responsive, visibility
+Tags: blocks, icons, accordion, responsive, visibility
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.4.0
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,15 +12,18 @@ Blocks for the Lumena theme and any block theme.
 
 == Description ==
 
-Lumena Blocks adds the following block, in the **Lumena** category of the block inserter:
+Lumena Blocks adds the following blocks, in the **Lumena** category of the block inserter:
 
 * **Icon** (`lumena/icon`) – an SVG icon from the Lucide library, with size and rotation per device, stroke width, colors, label for screen readers and an optional link. It loads no CSS or JavaScript on the site.
+* **Accordion** (`lumena/accordion`) – items that open and close to show their content, with the features of the core Accordion block: heading level, icon position, one item open at a time, items open by default. The icon of the closed and of the open state can be chosen from the icon libraries, each with its own color, and every item can have an icon next to its title. It follows the accordion pattern of the WAI-ARIA Authoring Practices, and the find-in-page of the browser opens the item with the text found.
 
 It also adds these options to its blocks:
 
 * **Responsive spacing** – tablet and mobile padding and margin, in the Dimensions panel. Mobile inherits from tablet, tablet from desktop.
 * **Responsive text alignment** – tablet and mobile text alignment, in the Typography panel and the block toolbar. Mobile inherits from tablet, tablet from desktop.
 * **Position** – position, offsets and z-index per device, in the Position panel of the Styles tab.
+* **Copy and paste settings** – copy the settings of a block and paste them in other blocks, in the same page or another one, from the block options menu.
+* **Shadow** – a shadow with its color: the shadow of the box, or of the shape drawn by the block, such as an icon.
 * **Visibility** – hide the block on desktop, tablet or mobile.
 
 The device buttons of both options switch the preview of the editor. They load no stylesheet on the site: the CSS is added only to the pages that use it.
@@ -43,6 +46,13 @@ Lumena Blocks uses [Freemius](https://freemius.com/) for the licensing, checkout
 Freemius [terms of service](https://freemius.com/terms/) and [privacy policy](https://freemius.com/privacy/).
 
 == Changelog ==
+
+= 0.5.0 =
+* Accordion block: heading level, icon position, one item open at a time, items open by default, as the core Accordion block.
+* Accordion: icons of the closed and open state from the icon libraries or the Media Library (Pro), with their colors and a size per device.
+* Accordion item: icon next to the title, with its color and size.
+* Shadow: a shadow with its color, of the box or of the shape drawn by the block.
+* Copy and paste the settings of a block, also in another page and in several blocks at once.
 
 = 0.4.0 =
 * Icon block: size and rotation per device, link settings (open in a new tab, nofollow).

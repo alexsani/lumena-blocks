@@ -15,6 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 require_once __DIR__ . '/extensions/position.php';
 require_once __DIR__ . '/extensions/responsive-spacing.php';
 require_once __DIR__ . '/extensions/responsive-text-align.php';
+require_once __DIR__ . '/extensions/shadow.php';
 require_once __DIR__ . '/extensions/visibility.php';
 
 /**

@@ -1,0 +1,124 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "lumena/accordion",
+	"version": "0.1.0",
+	"title": "Accordion",
+	"category": "lumena",
+	"description": "Items that open and close to show their content, with a choice of icons for the open and closed state. Part of Lumena Blocks.",
+	"keywords": [ "faq", "toggle", "collapse", "disclosure", "details" ],
+	"textdomain": "lumena-blocks",
+	"allowedBlocks": [ "lumena/accordion-item" ],
+	"attributes": {
+		"headingLevel": {
+			"type": "number",
+			"default": 3
+		},
+		"autoclose": {
+			"type": "boolean",
+			"default": false
+		},
+		"showIcon": {
+			"type": "boolean",
+			"default": true
+		},
+		"iconPosition": {
+			"type": "string",
+			"enum": [ "left", "right" ],
+			"default": "right"
+		},
+		"iconClosed": {
+			"type": "object",
+			"default": {
+				"set": "lucide",
+				"icon": "plus"
+			}
+		},
+		"iconOpen": {
+			"type": "object",
+			"default": {
+				"set": "lucide",
+				"icon": "minus"
+			}
+		},
+		"iconClosedColor": {
+			"type": "string"
+		},
+		"iconOpenColor": {
+			"type": "string"
+		},
+		"iconSize": {
+			"type": "string",
+			"default": "20px"
+		},
+		"iconSizeResponsive": {
+			"type": "object"
+		}
+	},
+	"providesContext": {
+		"lumena/accordion/headingLevel": "headingLevel",
+		"lumena/accordion/showIcon": "showIcon",
+		"lumena/accordion/iconPosition": "iconPosition",
+		"lumena/accordion/iconClosed": "iconClosed",
+		"lumena/accordion/iconOpen": "iconOpen",
+		"lumena/accordion/iconSize": "iconSize",
+		"lumena/accordion/iconSizeResponsive": "iconSizeResponsive"
+	},
+	"supports": {
+		"anchor": true,
+		"html": false,
+		"align": [ "wide", "full" ],
+		"color": {
+			"background": true,
+			"text": true,
+			"gradients": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true,
+			"blockGap": true
+		},
+		"__experimentalBorder": {
+			"color": true,
+			"radius": true,
+			"style": true,
+			"width": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"layout": true
+	},
+	"example": {
+		"innerBlocks": [
+			{
+				"name": "lumena/accordion-item",
+				"attributes": {
+					"title": "What is included?",
+					"openByDefault": true
+				},
+				"innerBlocks": [
+					{
+						"name": "core/paragraph",
+						"attributes": {
+							"content": "Everything you need to get started."
+						}
+					}
+				]
+			},
+			{
+				"name": "lumena/accordion-item",
+				"attributes": {
+					"title": "Can I change it later?"
+				}
+			}
+		]
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

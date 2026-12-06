@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Lumena Blocks 0.3.0\n"
+"Project-Id-Version: Lumena Blocks 0.4.0\n"
 "Report-Msgid-Bugs-To: https://github.com/alexsani/lumena-blocks/issues\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-06T21:34:58+00:00\n"
+"POT-Creation-Date: 2026-12-06T22:25:05+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: lumena-blocks\n"
@@ -51,6 +51,113 @@ msgstr ""
 msgid "This SVG file has no shapes that can be used as an icon."
 msgstr ""
 
+#: src/blocks/accordion-item/edit.jsx:140
+#: src/blocks/accordion/edit.jsx:307
+#: src/blocks/accordion/edit.jsx:318
+msgid "Add item"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:144
+#: src/blocks/accordion/edit.jsx:170
+#: src/blocks/icon/edit.jsx:240
+msgid "Settings"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:146
+msgid "Open by default"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:155
+#: src/blocks/accordion-item/edit.jsx:165
+msgid "Title icon"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:160
+#: src/blocks/icon/edit.jsx:149
+#: src/blocks/icon/edit.jsx:196
+msgid "Icon"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:177
+#: src/blocks/accordion/edit.jsx:252
+msgid "Change"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:178
+msgid "Choose"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:197
+#: src/blocks/icon/edit.jsx:242
+#: src/blocks/icon/edit.jsx:248
+msgid "Size"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:221
+msgid "Remove icon"
+msgstr ""
+
+#: src/blocks/accordion-item/edit.jsx:237
+msgid "Add a title"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:152
+msgid "Closed icon"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:159
+msgid "Open icon"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:172
+msgid "Heading level"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:173
+msgid "Level of the item titles in the outline of the page."
+msgstr ""
+
+#. translators: %d: heading level, such as 2.
+#: src/blocks/accordion/edit.jsx:181
+#, js-format
+msgid "Heading %d"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:191
+msgid "Close the other items"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:192
+msgid "Opening an item closes the one that is open."
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:201
+msgid "Icons"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:203
+msgid "Show icon"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:212
+msgid "Icon position"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:215
+#: src/extensions/position/index.js:52
+msgid "Left"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:216
+#: src/extensions/position/index.js:50
+msgid "Right"
+msgstr ""
+
+#: src/blocks/accordion/edit.jsx:281
+#: src/blocks/accordion/edit.jsx:287
+msgid "Icon size"
+msgstr ""
+
 #: src/blocks/icon/edit.jsx:53
 #: src/shared/link-panel.jsx:49
 msgid "Open in new tab"
@@ -58,11 +165,6 @@ msgstr ""
 
 #: src/blocks/icon/edit.jsx:54
 msgid "Mark as nofollow"
-msgstr ""
-
-#: src/blocks/icon/edit.jsx:149
-#: src/blocks/icon/edit.jsx:196
-msgid "Icon"
 msgstr ""
 
 #: src/blocks/icon/edit.jsx:150
@@ -93,15 +195,6 @@ msgstr ""
 
 #: src/blocks/icon/edit.jsx:236
 msgid "Replace"
-msgstr ""
-
-#: src/blocks/icon/edit.jsx:240
-msgid "Settings"
-msgstr ""
-
-#: src/blocks/icon/edit.jsx:242
-#: src/blocks/icon/edit.jsx:248
-msgid "Size"
 msgstr ""
 
 #: src/blocks/icon/edit.jsx:262
@@ -149,7 +242,38 @@ msgstr[1] ""
 msgid "Show more"
 msgstr ""
 
+#. translators: %s: block title, such as Accordion.
+#: src/extensions/copy-settings/index.js:125
+#, js-format
+msgid "Settings of the %s block copied."
+msgstr ""
+
+#. translators: %d: number of blocks.
+#: src/extensions/copy-settings/index.js:152
+#, js-format
+msgid "Settings pasted in %d blocks."
+msgstr ""
+
+#: src/extensions/copy-settings/index.js:155
+msgid "Settings pasted."
+msgstr ""
+
+#: src/extensions/copy-settings/index.js:166
+msgid "Copy Lumena settings"
+msgstr ""
+
+#. translators: %s: block title, such as Accordion.
+#: src/extensions/copy-settings/index.js:177
+#, js-format
+msgid "Copied from: %s"
+msgstr ""
+
+#: src/extensions/copy-settings/index.js:184
+msgid "Paste Lumena settings"
+msgstr ""
+
 #: src/extensions/position/index.js:37
+#: src/shared/color-control.jsx:39
 msgid "Default"
 msgstr ""
 
@@ -177,16 +301,8 @@ msgstr ""
 msgid "Top"
 msgstr ""
 
-#: src/extensions/position/index.js:50
-msgid "Right"
-msgstr ""
-
 #: src/extensions/position/index.js:51
 msgid "Bottom"
-msgstr ""
-
-#: src/extensions/position/index.js:52
-msgid "Left"
 msgstr ""
 
 #: src/extensions/position/index.js:163
@@ -264,6 +380,59 @@ msgstr ""
 msgid "Text alignment"
 msgstr ""
 
+#: src/extensions/shadow/index.js:52
+msgid "Offset X"
+msgstr ""
+
+#: src/extensions/shadow/index.js:53
+msgid "Offset Y"
+msgstr ""
+
+#: src/extensions/shadow/index.js:54
+msgid "Blur"
+msgstr ""
+
+#: src/extensions/shadow/index.js:55
+msgid "Spread"
+msgstr ""
+
+#: src/extensions/shadow/index.js:132
+#: src/extensions/shadow/index.js:205
+msgid "Shadow"
+msgstr ""
+
+#: src/extensions/shadow/index.js:136
+msgid "Type"
+msgstr ""
+
+#: src/extensions/shadow/index.js:139
+msgid "None"
+msgstr ""
+
+#: src/extensions/shadow/index.js:140
+msgid "Box"
+msgstr ""
+
+#: src/extensions/shadow/index.js:141
+msgid "Shape"
+msgstr ""
+
+#: src/extensions/shadow/index.js:145
+msgid "Follows the shape of what the block draws, such as an icon."
+msgstr ""
+
+#: src/extensions/shadow/index.js:203
+msgid "Color"
+msgstr ""
+
+#: src/extensions/shadow/index.js:215
+msgid "Inset"
+msgstr ""
+
+#: src/extensions/shadow/index.js:216
+msgid "Draws the shadow inside the box."
+msgstr ""
+
 #: src/extensions/visibility/index.js:32
 msgid "Hide on desktop"
 msgstr ""
@@ -281,16 +450,27 @@ msgid "Visibility"
 msgstr ""
 
 #: src/pro/extensions/icon/index.jsx:91
-#: src/pro/extensions/icon/index.jsx:234
+#: src/pro/extensions/icon/index.jsx:236
 msgid "Upload icon"
 msgstr ""
 
-#: src/pro/extensions/icon/index.jsx:193
+#: src/pro/extensions/icon/index.jsx:191
 msgid "This icon file is not available."
 msgstr ""
 
 #: src/pro/extensions/icon/index.jsx:215
+#: src/pro/extensions/icon/index.jsx:290
 msgid "Upload"
+msgstr ""
+
+#: src/shared/color-control.jsx:38
+msgid "Theme"
+msgstr ""
+
+#. translators: %s: name of the color, such as Shadow.
+#: src/shared/color-control.jsx:52
+#, js-format
+msgid "Color: %s"
 msgstr ""
 
 #: src/shared/devices.js:20
@@ -337,6 +517,51 @@ msgstr ""
 
 #: src/shared/pro-badge.jsx:48
 msgid "PRO"
+msgstr ""
+
+#: src/blocks/accordion-item/block.json
+msgctxt "block title"
+msgid "Accordion item"
+msgstr ""
+
+#: src/blocks/accordion-item/block.json
+msgctxt "block description"
+msgid "An item of an accordion: a title that opens and closes its content. Part of Lumena Blocks."
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block title"
+msgid "Accordion"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block description"
+msgid "Items that open and close to show their content, with a choice of icons for the open and closed state. Part of Lumena Blocks."
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "faq"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "toggle"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "collapse"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "disclosure"
+msgstr ""
+
+#: src/blocks/accordion/block.json
+msgctxt "block keyword"
+msgid "details"
 msgstr ""
 
 #: src/blocks/icon/block.json

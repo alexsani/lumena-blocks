@@ -38,7 +38,7 @@ includes/
   blocks.php             Free blocks registration, Lumena category
   icons.php              Icon sets of the Icon block
   extensions.php         Block extensions loader and editor script
-  extensions/            One file per extension: position, responsive spacing, responsive text alignment, visibility
+  extensions/            One file per extension: copy settings (editor only), position, responsive spacing, responsive text alignment, shadow, visibility
   pro/                   Pro only (PHP)
     pro.php              Pro blocks, Pro attributes, Pro editor controls, Pro icon sets
     custom-svg.php       Custom icons from the Media Library: sanitizing and rendering
@@ -50,7 +50,7 @@ scripts/
 src/
   blocks/<block>/        Free blocks, one folder each → build/blocks/
   extensions/            Editor code of the block extensions → build/extensions/
-  shared/                Block icons, PRO badge, devices and device switch, responsive values, canvas styles, link panel
+  shared/                Block icons, PRO badge, devices and device switch, responsive values, canvas styles, link panel, color control
   pro/
     blocks/<block>/      Pro blocks, one folder each → build/pro/blocks/
     extensions/          Pro controls of the free blocks → build/pro/extensions/
@@ -64,6 +64,10 @@ npx @wordpress/create-block@latest <slug> --no-plugin --variant=dynamic --namesp
 ```
 
 Then set `description` (ending with "Part of Lumena Blocks.") and `keywords` in its `block.json`, and add its icon to `src/shared/block-icons.jsx`. No PHP change is needed: the build adds the block to the manifest of its folder.
+
+## Accordion
+
+`lumena/accordion` holds `lumena/accordion-item` blocks. The accordion stores the settings shared by its items (heading level, icons for the closed and open state, their size and position) and passes them through the block context; the icon colors are custom properties of its wrapper. Each item renders a heading with a button (`aria-expanded`, `aria-controls`) and a panel that is `hidden="until-found"` when closed. `view.js` (under 1 KB, loaded only with an accordion) toggles the items, closes the others with autoclose and opens an item on the `beforematch` event of find-in-page. Each item can also have a title icon of its own (`titleIcon`, `titleIconColor`, `titleIconSize`), before the title. The icons use `lumena_blocks_icon_markup()` and the icon picker of the Icon block; with Pro, any of them can be an SVG file of the Media Library.
 
 ## Responsive values in a block
 
@@ -79,6 +83,8 @@ Features added to the blocks of Lumena Blocks that support them. Core blocks and
 
 - **Responsive spacing** (`lumenaSpacing`): tablet (≤ 1024px) and mobile (≤ 600px) padding and margin, in the Dimensions panel of the Styles tab, for the blocks that support padding or margin. Mobile inherits from tablet, tablet from desktop.
 - **Position** (`lumenaPosition`): position, offsets and z-index per device, in the Position panel of the Styles tab. Every value inherits from the device above it.
+- **Copy and paste settings**: Copy Lumena settings and Paste Lumena settings in the block options menu (⋮). They copy every attribute of the block except its content (`CONTENT_ATTRIBUTES` in `src/extensions/copy-settings/index.js`: titles, labels, links, the icon of the Icon block), keep it in the local storage of the browser, and paste it in all the selected blocks with a single undo step. Only the attributes that the target block has are pasted.
+- **Shadow** (`lumenaShadow`): a custom shadow with its color, in the Shadow panel of the Styles tab. Box is the shadow of the box (`box-shadow`, with spread and inset); Shape is the shadow of what the block draws (`filter: drop-shadow()`), such as the shape of an icon. It replaces the preset-only shadow support of the core.
 - **Responsive text alignment** (`lumenaTextAlign`): tablet and mobile text alignment, in the Typography panel of the Styles tab and in the block toolbar, for the blocks that support text alignment (the core support, or a `textAlign` or `align` attribute of their own). Mobile inherits from tablet, tablet from desktop.
 - **Visibility** (`lumenaVisibility`): hide a block on desktop, tablet or mobile, in the Visibility panel of the Styles tab. A block hidden on every device is not rendered.
 

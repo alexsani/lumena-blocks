@@ -1,6 +1,6 @@
 {
 	"name": "lumena-blocks",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"description": "Blocks for the Lumena theme and any block theme.",
 	"license": "GPL-2.0-or-later",
 	"scripts": {

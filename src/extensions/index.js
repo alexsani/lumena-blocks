@@ -4,7 +4,9 @@
  * includes/extensions/.
  */
 
+import './copy-settings';
 import './position';
 import './responsive-spacing';
 import './responsive-text-align';
+import './shadow';
 import './visibility';

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Lumena Blocks
  * Description:       Blocks for the Lumena theme and any block theme.
- * Version:           0.4.0
+ * Version:           0.5.0
  * Author:            Almalerik
  * Requires at least: 6.8
  * Requires PHP:      7.4
@@ -32,7 +32,7 @@ if ( defined( 'LUMENA_BLOCKS_VERSION' ) ) {
 	return;
 }
 
-define( 'LUMENA_BLOCKS_VERSION', '0.4.0' );
+define( 'LUMENA_BLOCKS_VERSION', '0.5.0' );
 define( 'LUMENA_BLOCKS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'LUMENA_BLOCKS_URL', plugin_dir_url( __FILE__ ) );
 

@@ -79,8 +79,8 @@ function lumena_blocks_get_icon( $set, $name ) {
 }
 
 /**
- * Passes the icon sets to the editor script of the Icon block, as the
- * `lumenaBlocksIconSets` global.
+ * Passes the icon sets to the editor scripts of the blocks that show icons,
+ * as the `lumenaBlocksIconSets` global.
  *
  * Only labels and URLs are sent: the icons are fetched when needed.
  */
@@ -98,11 +98,13 @@ function lumena_blocks_icon_sets_editor_data() {
 			'url'   => add_query_arg( 'ver', filemtime( $file ), $set['url'] . '.json' ),
 		);
 	}
-	wp_add_inline_script(
-		generate_block_asset_handle( 'lumena/icon', 'editorScript' ),
-		'var lumenaBlocksIconSets = ' . wp_json_encode( $sets ) . ';',
-		'before'
-	);
+	foreach ( array( 'lumena/icon', 'lumena/accordion' ) as $block_name ) {
+		wp_add_inline_script(
+			generate_block_asset_handle( $block_name, 'editorScript' ),
+			'var lumenaBlocksIconSets = ' . wp_json_encode( $sets ) . ';',
+			'before'
+		);
+	}
 }
 add_action( 'enqueue_block_editor_assets', 'lumena_blocks_icon_sets_editor_data' );
 
@@ -168,4 +170,63 @@ function lumena_blocks_icon_responsive_class( $attributes ) {
 	lumena_blocks_add_inline_rule( $class, $css );
 
 	return $class;
+}
+
+/**
+ * Builds the inline SVG of an icon of a set, decorative: hidden from
+ * assistive technology.
+ *
+ * @param mixed  $choice     Icon choice: `array( 'set' => ..., 'icon' => ... )`,
+ *                           with `id` for an SVG file of the Media Library.
+ * @param string $size       Width and height, such as `20px`.
+ * @param string $class_name Class of the SVG element.
+ * @return string SVG markup, or an empty string if the icon is not available.
+ */
+function lumena_blocks_icon_markup( $choice, $size, $class_name = '' ) {
+	if ( ! is_array( $choice ) || empty( $choice['set'] ) || empty( $choice['icon'] ) ) {
+		return '';
+	}
+
+	/*
+	 * The attributes passed to the filter use the names of the Icon block, so
+	 * the Pro version renders an SVG file of the Media Library (set `media`)
+	 * with the same callback.
+	 */
+	/** This filter is documented in src/blocks/icon/render.php */
+	$icon = apply_filters(
+		'lumena_blocks_icon',
+		lumena_blocks_get_icon( $choice['set'], $choice['icon'] ),
+		array(
+			'set'        => (string) $choice['set'],
+			'icon'       => (string) $choice['icon'],
+			'proMediaId' => isset( $choice['id'] ) ? absint( $choice['id'] ) : 0,
+		),
+		null
+	);
+	if ( ! $icon ) {
+		return '';
+	}
+
+	$attributes = array_merge(
+		$icon['attributes'],
+		array(
+			'width'       => $size,
+			'height'      => $size,
+			'class'       => $class_name,
+			'aria-hidden' => 'true',
+			'focusable'   => 'false',
+		)
+	);
+	if ( isset( $attributes['fill'] ) && lumena_blocks_is_safe_css_value( $attributes['fill'] ) ) {
+		$attributes['style'] = 'fill:' . $attributes['fill'];
+	}
+
+	$svg = '<svg xmlns="http://www.w3.org/2000/svg"';
+	foreach ( $attributes as $name => $value ) {
+		if ( '' !== $value && preg_match( '/^[a-zA-Z][a-zA-Z0-9:-]*$/', $name ) ) {
+			$svg .= ' ' . $name . '="' . esc_attr( $value ) . '"';
+		}
+	}
+	// The body comes from the set files or a filter that returns sanitized SVG.
+	return $svg . '>' . $icon['body'] . '</svg>';
 }

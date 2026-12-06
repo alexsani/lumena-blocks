@@ -1,0 +1,34 @@
+/**
+ * Accordion block: styles for the editor only.
+ */
+
+// Icon of a state: the label above, the preview and the controls below.
+.lumena-accordion-icon-choice {
+	margin-bottom: 16px;
+
+	.lumena-accordion-icon-choice__label {
+		display: block;
+		margin-bottom: 8px;
+		font-size: 11px;
+		font-weight: 500;
+		line-height: 1.4;
+		text-transform: uppercase;
+	}
+
+	.lumena-accordion-icon-choice__controls {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+		align-items: center;
+
+		// The buttons go to the end of the row.
+		> :nth-child(3) {
+			margin-inline-start: auto;
+		}
+	}
+}
+
+// Button that adds an item at the end of the accordion.
+.wp-block-lumena-accordion > .lumena-accordion__add {
+	margin-block-start: 12px;
+}
