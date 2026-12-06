@@ -1,8 +1,8 @@
 <?php
 /**
  * Plugin Name:       Lumena Blocks
- * Description:       Blocks for the Lumena theme and any block theme: a slider and carousel where every slide can hold any block, a mega menu for the Navigation block, and entrance animations and device visibility for every block.
- * Version:           3.1.0
+ * Description:       Blocks for the Lumena theme and any block theme: a slider and carousel where every slide can hold any block, a mega menu for the Navigation block, and entrance animations, device visibility and tablet and mobile values for every block.
+ * Version:           3.2.0
  * Requires at least: 6.6
  * Requires PHP:      7.4
  * License:           GPL-2.0-or-later
@@ -16,13 +16,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'LUMENA_BLOCKS_VERSION', '3.1.0' );
+define( 'LUMENA_BLOCKS_VERSION', '3.2.0' );
 
 require_once __DIR__ . '/inc/slider.php';
 require_once __DIR__ . '/inc/mega-menu.php';
 require_once __DIR__ . '/inc/extensions.php';
 require_once __DIR__ . '/inc/animation.php';
 require_once __DIR__ . '/inc/visibility.php';
+require_once __DIR__ . '/inc/responsive.php';
 
 /**
  * Registers the blocks: Slider, Slide and Mega Menu.

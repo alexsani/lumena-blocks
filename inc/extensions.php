@@ -63,6 +63,7 @@ function lumena_extensions_attributes( $args, $block_type ) {
 	}
 	$args['attributes']['lumenaAnimation']  = array( 'type' => 'object' );
 	$args['attributes']['lumenaVisibility'] = array( 'type' => 'object' );
+	$args['attributes']['lumenaResponsive'] = array( 'type' => 'object' );
 	return $args;
 }
 add_filter( 'register_block_type_args', 'lumena_extensions_attributes', 10, 2 );
@@ -74,7 +75,7 @@ function lumena_extensions_register_assets() {
 	$base = dirname( __DIR__ ) . '/extensions/';
 
 	// Editor: one script per extension, on top of the shared editor helpers.
-	foreach ( array( 'animation', 'visibility' ) as $name ) {
+	foreach ( array( 'animation', 'visibility', 'responsive' ) as $name ) {
 		$asset = include $base . $name . '/editor.asset.php';
 		wp_register_script(
 			'lumena-' . $name . '-editor',
@@ -101,6 +102,8 @@ function lumena_extensions_register_assets() {
 		);
 		wp_style_add_data( 'lumena-' . $name, 'path', $base . $name . '/style.css' );
 	}
+	// Responsive values: inline CSS only, added by inc/responsive.php.
+	wp_register_style( 'lumena-responsive', false, array(), LUMENA_BLOCKS_VERSION );
 	$asset = include $base . 'animation/view.asset.php';
 	wp_register_script(
 		'lumena-animation',
@@ -129,6 +132,7 @@ add_action( 'init', 'lumena_extensions_register_assets', 20 );
 function lumena_extensions_editor_assets() {
 	wp_enqueue_script( 'lumena-animation-editor' );
 	wp_enqueue_script( 'lumena-visibility-editor' );
+	wp_enqueue_script( 'lumena-responsive-editor' );
 }
 add_action( 'enqueue_block_editor_assets', 'lumena_extensions_editor_assets' );
 

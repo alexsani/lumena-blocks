@@ -3,11 +3,11 @@ Tags: slider, carousel, mega menu, animation, blocks
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 3.1.0
+Stable tag: 3.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Blocks for the Lumena theme and any block theme: a slider and carousel where every slide can hold any block, a mega menu for the Navigation block, and entrance animations and device visibility for every block.
+Blocks for the Lumena theme and any block theme: a slider and carousel where every slide can hold any block, a mega menu for the Navigation block, and entrance animations, device visibility and tablet and mobile values for every block.
 
 == Description ==
 
@@ -17,10 +17,11 @@ Lumena Blocks adds three blocks:
 * **Slide** (`lumena/slide`) – a single slide. It accepts any block (headings, images, columns, buttons, groups, embeds...), so every slide works like a small page.
 * **Mega Menu** (`lumena/mega-menu`) – an item of the Navigation block that opens a large panel with any blocks: columns of links, images, buttons, a call to action. The content of the panel is a template part of the **Menu** area, added by the plugin, and is edited in the Site Editor like the header and the footer.
 
-It also adds two options to every block, core blocks included:
+It also adds three options to every block, core blocks included:
 
 * **Entrance animation** – the block, or its inner blocks one after the other, appears when it scrolls into view.
 * **Visibility** – hide the block on desktop, tablet or mobile.
+* **Responsive** – tablet and mobile values for padding, margin, block spacing, font size and text alignment.
 
 No dependencies, no build step.
 
@@ -137,9 +138,20 @@ The **Visibility** panel is in the settings of every block, with the same except
 * In the editor the block stays editable: on the devices where it is hidden it is dimmed, with a dashed outline.
 * On the site the block stays in the page and is hidden with CSS, from screen readers too. A block hidden on every device is not rendered.
 
+= Responsive values =
+
+The **Responsive** panel is in the Styles tab of every block, with the same exceptions. It shows the values of the device previewed in the editor; the device buttons at the top switch the preview.
+
+* Desktop: the values of the core Typography and Dimensions panels.
+* Tablet (≤ 1024px) and mobile (≤ 600px): padding, margin, block spacing, font size (the font sizes of the theme or a custom value) and text alignment, each one only where the block supports it. Empty values inherit from the larger screen: mobile from tablet, tablet from desktop.
+* The Tablet and Mobile previews of the editor show the values.
+* Block spacing follows the layout of the block: the gap for flex and grid layouts, the space between the blocks otherwise. The Button block gets padding, font size and alignment on its link, like the core settings.
+
+On the site the CSS is added to the page only for the blocks that use it.
+
 = Block extensions: saved content =
 
-The options are stored in the block comment only: the HTML of the blocks does not change. Turning the plugin off removes the animations and shows the hidden blocks, and the content stays valid.
+The options are stored in the block comment only: the HTML of the blocks does not change. Turning the plugin off removes the animations and the tablet and mobile values and shows the hidden blocks, and the content stays valid.
 
 == Frequently Asked Questions ==
 
@@ -156,6 +168,9 @@ Yes. Choose the same content in each item.
 With a link it is shown as a plain link; without a link it is not shown.
 
 == Changelog ==
+
+= 3.2.0 =
+* New: tablet and mobile values for every block, in the Responsive panel of the Styles tab: padding, margin, block spacing, font size and text alignment. Mobile inherits from tablet, tablet from desktop; the editor Tablet and Mobile previews show them.
 
 = 3.1.0 =
 * New: entrance animation for every block. Effect (fade, fade up, fade down, fade from left, fade from right, zoom in, zoom out), duration, delay, easing, inner blocks one after the other, repeat, and a preview in the editor.
