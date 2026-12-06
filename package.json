@@ -1,0 +1,38 @@
+{
+	"name": "lumena-blocks",
+	"version": "0.1.0",
+	"description": "Blocks for the Lumena theme and any block theme.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "run-s build:*",
+		"build:blocks": "wp-scripts build --webpack-src-dir=src/blocks --output-path=build/blocks --webpack-copy-php --blocks-manifest",
+		"build:pro-blocks": "wp-scripts build --webpack-src-dir=src/pro/blocks --output-path=build/pro/blocks --webpack-copy-php --blocks-manifest",
+		"build:pro-extensions": "wp-scripts build index.jsx --webpack-src-dir=src/pro/extensions --output-path=build/pro/extensions",
+		"start": "run-p start:*",
+		"start:blocks": "wp-scripts start --webpack-src-dir=src/blocks --output-path=build/blocks --webpack-copy-php --blocks-manifest",
+		"start:pro-blocks": "wp-scripts start --webpack-src-dir=src/pro/blocks --output-path=build/pro/blocks --webpack-copy-php --blocks-manifest",
+		"start:pro-extensions": "wp-scripts start index.jsx --webpack-src-dir=src/pro/extensions --output-path=build/pro/extensions",
+		"format": "wp-scripts format",
+		"lint:css": "wp-scripts lint-style",
+		"lint:js": "wp-scripts lint-js",
+		"packages-update": "wp-scripts packages-update",
+		"plugin-zip": "wp-scripts plugin-zip"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "latest",
+		"@wordpress/blocks": "latest",
+		"@wordpress/i18n": "latest"
+	},
+	"private": true,
+	"files": [
+		"build",
+		"includes",
+		"vendor/freemius",
+		"lumena-blocks.php",
+		"readme.txt"
+	],
+	"devDependencies": {
+		"@wordpress/scripts": "^35.0.0",
+		"npm-run-all2": "^8.0.4"
+	}
+}
