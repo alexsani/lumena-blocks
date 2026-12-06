@@ -12,6 +12,8 @@
  *   server-side definitions, so the attributes exist on both sides without
  *   touching the free block.json.
  * - Pro editor controls: src/pro/extensions/, compiled to build/pro/extensions/.
+ * - Icon block: Pro icon sets, generated in build/pro/icons/, and custom
+ *   SVG icons (custom-svg.php).
  * - Pro output: the filters exposed by the render.php of each free block,
  *   such as `lumena_blocks_slider_wrapper_attributes`.
  *
@@ -21,6 +23,8 @@
 if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
+
+require_once __DIR__ . '/custom-svg.php';
 
 /**
  * Registers the Pro blocks from their manifest.
@@ -35,6 +39,34 @@ function lumena_blocks_pro_register_blocks() {
 add_action( 'init', 'lumena_blocks_pro_register_blocks' );
 
 /**
+ * Adds the Pro icon sets of the Icon block.
+ *
+ * @param array $sets Icon sets by slug.
+ * @return array Icon sets by slug.
+ */
+function lumena_blocks_pro_icon_sets( $sets ) {
+	$pro = array(
+		'tabler-outline'   => 'Tabler · Outline',
+		'tabler-filled'    => 'Tabler · Filled',
+		'phosphor-regular' => 'Phosphor · Regular',
+		'phosphor-thin'    => 'Phosphor · Thin',
+		'phosphor-light'   => 'Phosphor · Light',
+		'phosphor-bold'    => 'Phosphor · Bold',
+		'phosphor-fill'    => 'Phosphor · Fill',
+		'phosphor-duotone' => 'Phosphor · Duotone',
+	);
+	foreach ( $pro as $slug => $label ) {
+		$sets[ $slug ] = array(
+			'label' => $label,
+			'path'  => LUMENA_BLOCKS_DIR . 'build/pro/icons/' . $slug,
+			'url'   => LUMENA_BLOCKS_URL . 'build/pro/icons/' . $slug,
+		);
+	}
+	return $sets;
+}
+add_filter( 'lumena_blocks_icon_sets', 'lumena_blocks_pro_icon_sets' );
+
+/**
  * Pro attributes of the free blocks, by block name.
  *
  * Names start with `pro` (for example `proAutoplay`) so they never clash
@@ -45,6 +77,12 @@ add_action( 'init', 'lumena_blocks_pro_register_blocks' );
  */
 function lumena_blocks_pro_attributes() {
 	return array(
+		'lumena/icon'   => array(
+			'proSvg' => array(
+				'type'    => 'string',
+				'default' => '',
+			),
+		),
 		'lumena/slider' => array(),
 	);
 }

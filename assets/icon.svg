@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+	<title>Lumena Blocks</title>
+	<defs>
+		<linearGradient id="lumena-blocks-icon-bg" x1="0" y1="0" x2="0" y2="1">
+			<stop offset="0" stop-color="#36A9EC"/>
+			<stop offset="1" stop-color="#1C6BD8"/>
+		</linearGradient>
+		<clipPath id="lumena-blocks-icon-shape">
+			<rect width="256" height="256" rx="56"/>
+		</clipPath>
+	</defs>
+	<rect width="256" height="256" rx="56" fill="url(#lumena-blocks-icon-bg)"/>
+	<g clip-path="url(#lumena-blocks-icon-shape)" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1">
+		<path d="M25.6 0V256M0 25.6H256"/>
+		<path d="M51.2 0V256M0 51.2H256"/>
+		<path d="M76.8 0V256M0 76.8H256"/>
+		<path d="M102.4 0V256M0 102.4H256"/>
+		<path d="M128.0 0V256M0 128.0H256"/>
+		<path d="M153.6 0V256M0 153.6H256"/>
+		<path d="M179.2 0V256M0 179.2H256"/>
+		<path d="M204.8 0V256M0 204.8H256"/>
+		<path d="M230.4 0V256M0 230.4H256"/>
+		<path d="M0 0L256 256M256 0L0 256"/>
+		<circle cx="128" cy="128" r="110"/>
+		<circle cx="128" cy="128" r="56"/>
+	</g>
+	<rect x="52" y="50" width="52" height="150" fill="#FFFFFF"/>
+	<rect x="114" y="150" width="92" height="50" fill="#FFFFFF"/>
+</svg>

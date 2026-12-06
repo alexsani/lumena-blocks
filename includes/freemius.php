@@ -64,6 +64,14 @@ if ( ! function_exists( 'lumena_fs' ) && '' !== lumena_blocks_freemius_config()[
 
 	lumena_fs();
 
+	// Plugin icon of the Freemius screens (opt-in, account, pricing).
+	lumena_fs()->add_filter(
+		'plugin_icon',
+		function () {
+			return LUMENA_BLOCKS_DIR . 'assets/icon.svg';
+		}
+	);
+
 	/**
 	 * Fires once Freemius is started for Lumena Blocks.
 	 */

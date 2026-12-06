@@ -21,6 +21,12 @@ npm run plugin-zip # zip to deploy to Freemius
 
 `build/` and `vendor/` are generated and not versioned.
 
+## Icon sets
+
+`npm run build:icons` generates the sets of the Icon block from their npm packages (also run by `build` and `start`): Lucide (free) in `build/icons/`, Tabler and Phosphor (Pro) in `build/pro/icons/`. Each set has one PHP file per first letter of the icon names, read on the server only for the icons on the page, and one JSON file fetched by the editor only when an Icon block is shown. The license of each library is copied next to its files.
+
+The Icon block loads no stylesheet and no script on the front end: the SVG is inline and its few shared rules go through the style engine, printed only on pages with an icon. In the editor the icon picker and its styles are a separate chunk, downloaded when the picker is opened.
+
 ## Structure
 
 ```
@@ -28,8 +34,12 @@ lumena-blocks.php        Bootstrap: constants, includes, Pro loader
 includes/
   freemius.php           Freemius settings and start, lumena_blocks_is_pro()
   blocks.php             Free blocks registration, Lumena category
+  icons.php              Icon sets of the Icon block
   pro/                   Pro only (PHP)
-    pro.php              Pro blocks, Pro attributes, Pro editor controls
+    pro.php              Pro blocks, Pro attributes, Pro editor controls, Pro icon sets
+    custom-svg.php       Custom SVG icons: sanitizing and rendering
+scripts/
+  build-icons.mjs        Generates the icon sets from their npm packages
 src/
   blocks/<block>/        Free blocks, one folder each → build/blocks/
   pro/

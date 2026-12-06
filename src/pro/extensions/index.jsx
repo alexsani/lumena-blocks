@@ -10,12 +10,16 @@
 import { addFilter } from '@wordpress/hooks';
 import { createHigherOrderComponent } from '@wordpress/compose';
 
+import { CustomSvgControls } from './icon';
+
 /**
  * Pro controls by block name.
  *
  * @type {Object<string, Function>}
  */
-const controls = {};
+const controls = {
+	'lumena/icon': CustomSvgControls,
+};
 
 /**
  * Adds the Pro controls after the free edit interface of the block.

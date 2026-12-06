@@ -1,0 +1,17 @@
+/**
+ * Icon block: editor canvas styles, the same as the rules render.php adds
+ * on the front end.
+ */
+
+.wp-block-lumena-icon {
+	line-height: 0;
+
+	svg {
+		display: inline-block;
+		vertical-align: top;
+	}
+
+	.components-placeholder {
+		line-height: normal;
+	}
+}
