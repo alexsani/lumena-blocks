@@ -4,7 +4,7 @@ Tags: blocks, icons, accordion, responsive, visibility
 Requires at least: 6.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -24,7 +24,7 @@ It also adds these options to its blocks:
 * **Position** – position, offsets and z-index per device, in the Position panel of the Styles tab.
 * **Copy and paste settings** – copy the settings of a block and paste them in other blocks, in the same page or another one, from the block options menu.
 * **Shadow** – a shadow with its color: the shadow of the box, or of the shape drawn by the block, such as an icon.
-* **Visibility** – hide the block on desktop, tablet or mobile.
+* **Visibility** – hide the block on desktop, tablet or mobile, or show it only to logged-in users or only to logged-out visitors.
 
 The device buttons of both options switch the preview of the editor. They load no stylesheet on the site: the CSS is added only to the pages that use it.
 
@@ -46,6 +46,9 @@ Lumena Blocks uses [Freemius](https://freemius.com/) for the licensing, checkout
 Freemius [terms of service](https://freemius.com/terms/) and [privacy policy](https://freemius.com/privacy/).
 
 == Changelog ==
+
+= 0.6.0 =
+* Visibility: show a block only to logged-in users or only to logged-out visitors.
 
 = 0.5.0 =
 * Accordion block: heading level, icon position, one item open at a time, items open by default, as the core Accordion block.

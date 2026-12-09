@@ -1,9 +1,9 @@
 /**
- * Responsive visibility: hide the blocks of Lumena Blocks on desktop, tablet
- * or mobile.
+ * Visibility: hide the blocks of Lumena Blocks on desktop, tablet or mobile,
+ * or show them only to logged-in users or only to logged-out visitors.
  *
- * The control is the Visibility panel of the Styles tab: one toggle per
- * device. In the editor a block hidden on the previewed device stays
+ * The control is the Visibility panel of the Styles tab: the audience and one
+ * toggle per device. In the editor a block hidden on the previewed device stays
  * editable: it is dimmed, with a dashed outline. On the front end
  * includes/extensions/visibility.php hides it with CSS, or does not render it
  * when it is hidden on every device.
@@ -11,7 +11,7 @@
 
 import { __ } from '@wordpress/i18n';
 import { InspectorControls } from '@wordpress/block-editor';
-import { PanelBody, ToggleControl } from '@wordpress/components';
+import { PanelBody, SelectControl, ToggleControl } from '@wordpress/components';
 import { createHigherOrderComponent } from '@wordpress/compose';
 import { addFilter } from '@wordpress/hooks';
 
@@ -33,6 +33,18 @@ const TOGGLE_LABELS = {
 	tablet: __( 'Hide on tablet', 'lumena-blocks' ),
 	mobile: __( 'Hide on mobile', 'lumena-blocks' ),
 };
+
+/**
+ * Options of the audience control: who the block is shown to.
+ */
+const AUDIENCES = [
+	{ value: '', label: __( 'Everyone', 'lumena-blocks' ) },
+	{ value: 'logged-in', label: __( 'Logged-in users', 'lumena-blocks' ) },
+	{
+		value: 'logged-out',
+		label: __( 'Logged-out visitors', 'lumena-blocks' ),
+	},
+];
 
 /**
  * Adds the `lumenaVisibility` attribute to the blocks of Lumena Blocks.
@@ -64,14 +76,14 @@ addFilter(
  * Visibility panel.
  *
  * @param {Object}   props               Component props.
- * @param {?Object}  props.visibility    Hidden devices: `{ desktop, tablet, mobile }`.
+ * @param {?Object}  props.visibility    Hidden devices and audience: `{ desktop, tablet, mobile, audience }`.
  * @param {Function} props.setAttributes Updates the attributes.
  * @return {Element} Panel.
  */
 function VisibilityPanel( { visibility, setAttributes } ) {
-	const toggle = ( key, hidden ) => {
-		const next = { ...visibility, [ key ]: hidden || undefined };
-		const isEmpty = DEVICES.every( ( item ) => ! next[ item.key ] );
+	const update = ( key, value ) => {
+		const next = { ...visibility, [ key ]: value || undefined };
+		const isEmpty = Object.values( next ).every( ( item ) => ! item );
 		setAttributes( { lumenaVisibility: isEmpty ? undefined : next } );
 	};
 
@@ -81,12 +93,28 @@ function VisibilityPanel( { visibility, setAttributes } ) {
 			initialOpen={ !! visibility }
 		>
 			<div style={ { display: 'grid', gap: '12px' } }>
+				<SelectControl
+					label={ __( 'Show to', 'lumena-blocks' ) }
+					value={ visibility?.audience || '' }
+					options={ AUDIENCES }
+					onChange={ ( audience ) => update( 'audience', audience ) }
+					help={
+						visibility?.audience
+							? __(
+									'The block is not sent to the other visitors at all.',
+									'lumena-blocks'
+								)
+							: undefined
+					}
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+				/>
 				{ DEVICES.map( ( item ) => (
 					<ToggleControl
 						key={ item.key }
 						label={ TOGGLE_LABELS[ item.key ] }
 						checked={ !! visibility?.[ item.key ] }
-						onChange={ ( hidden ) => toggle( item.key, hidden ) }
+						onChange={ ( hidden ) => update( item.key, hidden ) }
 						__nextHasNoMarginBottom
 					/>
 				) ) }

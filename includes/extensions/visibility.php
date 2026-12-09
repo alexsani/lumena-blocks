@@ -1,10 +1,17 @@
 <?php
 /**
- * Responsive visibility: hide the blocks of Lumena Blocks on desktop, tablet
- * or mobile.
+ * Visibility: hide the blocks of Lumena Blocks on desktop, tablet or mobile,
+ * or show them only to logged-in users or only to logged-out visitors.
  *
- * The hidden devices are stored in the `lumenaVisibility` attribute:
- * `{ desktop: true, tablet: true, mobile: true }`, only the hidden ones.
+ * Both are stored in the `lumenaVisibility` attribute:
+ * `{ desktop: true, tablet: true, mobile: true, audience: 'logged-in' }`,
+ * only the hidden devices, and `audience` (`logged-in` or `logged-out`)
+ * only when the block is not shown to everyone.
+ *
+ * The audience is checked on the server: a block that is not for the current
+ * visitor is not rendered at all, with no CSS. Pages served from a full-page
+ * cache show the same version to every visitor of that cache; most caches
+ * skip logged-in users, so the logged-out version is the one they keep.
  *
  * On the front end the block gets a class per hidden device and stays in the
  * page, hidden with CSS (from screen readers too). The rules are added as an
@@ -32,6 +39,22 @@ function lumena_blocks_visibility_media_queries() {
 }
 
 /**
+ * Whether a block is shown to the current visitor.
+ *
+ * @param mixed $audience Audience of the block: `logged-in`, `logged-out`, or anything else for everyone.
+ * @return bool
+ */
+function lumena_blocks_is_visible_to_visitor( $audience ) {
+	if ( 'logged-in' === $audience ) {
+		return is_user_logged_in();
+	}
+	if ( 'logged-out' === $audience ) {
+		return ! is_user_logged_in();
+	}
+	return true;
+}
+
+/**
  * Adds the `lumenaVisibility` attribute to the blocks of Lumena Blocks.
  *
  * @param array  $args       Block type arguments.
@@ -48,7 +71,7 @@ function lumena_blocks_visibility_attribute( $args, $block_name ) {
 add_filter( 'register_block_type_args', 'lumena_blocks_visibility_attribute', 10, 2 );
 
 /**
- * Hides a block on the devices chosen in its settings.
+ * Hides a block from the visitors and on the devices chosen in its settings.
  *
  * @param string $block_content Rendered block.
  * @param array  $block         Parsed block.
@@ -57,6 +80,10 @@ add_filter( 'register_block_type_args', 'lumena_blocks_visibility_attribute', 10
 function lumena_blocks_render_visibility( $block_content, $block ) {
 	if ( ! lumena_blocks_is_own_block( $block['blockName'] ?? '' ) || empty( $block['attrs']['lumenaVisibility'] ) || ! is_array( $block['attrs']['lumenaVisibility'] ) || '' === $block_content ) {
 		return $block_content;
+	}
+
+	if ( ! lumena_blocks_is_visible_to_visitor( $block['attrs']['lumenaVisibility']['audience'] ?? '' ) ) {
+		return '';
 	}
 
 	$hidden = array_intersect_key(

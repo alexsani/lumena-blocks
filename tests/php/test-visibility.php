@@ -80,6 +80,44 @@ class Lumena_Blocks_Visibility_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * A block for logged-in users is rendered only for them.
+	 */
+	public function test_block_for_logged_in_users() {
+		$this->assertSame( '', $this->render( array( 'audience' => 'logged-in' ) ) );
+
+		wp_set_current_user( self::factory()->user->create() );
+		$this->assertSame( '<p>Content</p>', $this->render( array( 'audience' => 'logged-in' ) ) );
+	}
+
+	/**
+	 * A block for logged-out visitors is not rendered for logged-in users.
+	 */
+	public function test_block_for_logged_out_visitors() {
+		$this->assertSame( '<p>Content</p>', $this->render( array( 'audience' => 'logged-out' ) ) );
+
+		wp_set_current_user( self::factory()->user->create() );
+		$this->assertSame( '', $this->render( array( 'audience' => 'logged-out' ) ) );
+	}
+
+	/**
+	 * The audience and the hidden devices work together; an unknown audience
+	 * means everyone.
+	 */
+	public function test_audience_with_devices() {
+		wp_set_current_user( self::factory()->user->create() );
+		$this->assertSame(
+			'<p class="lumena-hide-mobile">Content</p>',
+			$this->render(
+				array(
+					'audience' => 'logged-in',
+					'mobile'   => true,
+				)
+			)
+		);
+		$this->assertSame( '<p>Content</p>', $this->render( array( 'audience' => 'admins' ) ) );
+	}
+
+	/**
 	 * The filter runs when WordPress renders the blocks, and only on the
 	 * blocks of Lumena Blocks.
 	 */
